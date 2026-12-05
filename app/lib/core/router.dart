@@ -1,0 +1,86 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../features/auth/login_screen.dart';
+import '../features/auth/session.dart';
+import '../features/auth/splash_screen.dart';
+import '../features/home/home_page.dart';
+import '../features/home/home_shell.dart';
+import '../features/home/placeholder_page.dart';
+import '../features/home/settings_screen.dart';
+import '../features/profile/profile_setup_screen.dart';
+
+abstract class Routes {
+  static const splash = '/';
+  static const login = '/login';
+  static const setup = '/setup';
+  static const home = '/home';
+  static const compare = '/compare';
+  static const mandis = '/mandis';
+  static const pooling = '/pooling';
+  static const sales = '/sales';
+  static const settings = '/settings';
+  static const editProfile = '/settings/profile';
+}
+
+const _entryRoutes = {Routes.splash, Routes.login, Routes.setup};
+
+/// Pure redirect rule (unit-tested).
+String? redirectFor(SessionStatus status, String location) {
+  switch (status) {
+    case SessionStatus.loading:
+    case SessionStatus.error:
+    case SessionStatus.notConfigured:
+      return location == Routes.splash ? null : Routes.splash;
+    case SessionStatus.signedOut:
+      return location == Routes.login ? null : Routes.login;
+    case SessionStatus.needsProfile:
+      return location == Routes.setup ? null : Routes.setup;
+    case SessionStatus.ready:
+      return _entryRoutes.contains(location) ? Routes.home : null;
+  }
+}
+
+final routerProvider = Provider<GoRouter>((ref) {
+  final refresh = ValueNotifier<SessionStatus>(ref.read(sessionProvider).status);
+  ref.listen(sessionProvider, (_, next) => refresh.value = next.status);
+  ref.onDispose(refresh.dispose);
+
+  GoRoute tab(String path, Widget page) =>
+      GoRoute(path: path, pageBuilder: (_, _) => NoTransitionPage(child: page));
+
+  final router = GoRouter(
+    initialLocation: Routes.splash,
+    refreshListenable: refresh,
+    redirect: (context, state) =>
+        redirectFor(ref.read(sessionProvider).status, state.matchedLocation),
+    routes: [
+      GoRoute(path: Routes.splash, builder: (_, _) => const SplashScreen()),
+      GoRoute(path: Routes.login, builder: (_, _) => const LoginScreen()),
+      GoRoute(path: Routes.setup, builder: (_, _) => const ProfileSetupScreen()),
+      GoRoute(
+        path: Routes.settings,
+        builder: (_, _) => const SettingsScreen(),
+        routes: [
+          GoRoute(
+            path: 'profile',
+            builder: (_, _) => const ProfileSetupScreen(editing: true),
+          ),
+        ],
+      ),
+      StatefulShellRoute.indexedStack(
+        builder: (_, _, shell) => HomeShell(shell: shell),
+        branches: [
+          StatefulShellBranch(routes: [tab(Routes.home, const HomePage())]),
+          StatefulShellBranch(routes: [tab(Routes.compare, const PlaceholderPage(module: 4))]),
+          StatefulShellBranch(routes: [tab(Routes.mandis, const PlaceholderPage(module: 3))]),
+          StatefulShellBranch(routes: [tab(Routes.pooling, const PlaceholderPage(module: 8))]),
+          StatefulShellBranch(routes: [tab(Routes.sales, const PlaceholderPage(module: 5))]),
+        ],
+      ),
+    ],
+  );
+  ref.onDispose(router.dispose);
+  return router;
+});

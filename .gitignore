@@ -1,0 +1,31 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Data caches / outputs
+data_pipeline/cache/
+data_pipeline/output/
+data_pipeline/raw_history/*
+!data_pipeline/raw_history/.gitkeep
+
+# Flutter / Dart build dirs
+app/build/
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/android/.gradle/
+app/android/local.properties
+app/ios/Pods/
+*.iml
+.idea/
+
+# Local assistant config
+CLAUDE.md
+.claude/

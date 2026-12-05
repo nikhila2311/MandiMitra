@@ -1,0 +1,13 @@
+{
+  "title": "Current Daily Price of Various Commodities from Various Markets (Mandi)",
+  "total": 7, "count": 7, "limit": "1000", "offset": "0",
+  "records": [
+    {"state": "Andhra Pradesh", "district": "Guntur", "market": "Guntur", "commodity": "Dry Chillies", "variety": "Teja", "grade": "FAQ", "arrival_date": "04/12/2026", "min_price": "13000", "max_price": "16500", "modal_price": "15000"},
+    {"state": "Andhra Pradesh", "district": "Guntur", "market": "  guntur ", "commodity": "Dry Chillies", "variety": "Teja", "grade": "FAQ", "arrival_date": "04/12/2026", "min_price": "13100", "max_price": "16600", "modal_price": "15100"},
+    {"state": "Telangana", "district": "Warangal", "market": "Warangal", "commodity": "Cotton", "variety": "Other", "grade": "FAQ", "arrival_date": "04/12/2026", "min_price": "6800", "max_price": "7421", "modal_price": "7200"},
+    {"state": "Telangana", "district": "Hyderabad", "market": "Bowenpally", "commodity": "Tomato", "variety": "Hybrid", "grade": "FAQ", "arrival_date": "04/12/2026", "min_price": "800", "max_price": "1200", "modal_price": "0"},
+    {"state": "Andhra Pradesh", "district": "Kurnool", "market": "Kurnool", "commodity": "Onion", "variety": "Local", "grade": "FAQ", "arrival_date": "31/02/2026", "min_price": "1500", "max_price": "2200", "modal_price": "1900"},
+    {"state": "Andhra Pradesh", "district": "Kurnool", "market": "Kurnool", "commodity": "Bengal Gram", "variety": "Other", "grade": "FAQ", "arrival_date": "04/12/2026", "min_price": "5500", "max_price": "6000", "modal_price": "5800"},
+    {"state": "Andhra Pradesh", "district": "Krishna", "market": "Vijayawada", "commodity": "Onion", "variety": "Local", "grade": "FAQ", "arrival_date": "04/12/2026", "min_price": "", "max_price": "2,400", "modal_price": "2,100"}
+  ]
+}

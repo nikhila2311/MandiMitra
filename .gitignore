@@ -29,3 +29,4 @@ app/ios/Pods/
 # Local assistant config
 CLAUDE.md
 .claude/
+.env.example

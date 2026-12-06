@@ -1180,6 +1180,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No prices within {km} km in the last 14 days. Try a bigger distance.'**
   String noPricesInRadius(int km);
+
+  /// No description provided for @offlineMode.
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline. Showing saved prices — they update when the internet is back.'**
+  String get offlineMode;
+
+  /// No description provided for @errFirstLoginOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'MandiMitra needs an internet connection for the first sign-in. Please turn on mobile data or Wi-Fi.'**
+  String get errFirstLoginOffline;
 }
 
 class _AppLocalizationsDelegate

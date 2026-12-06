@@ -32,6 +32,18 @@ class HomePage extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
+          if (ref.watch(sessionProvider.select((s) => s.offline)))
+            Container(
+              key: const Key('app-offline'),
+              margin: const EdgeInsets.only(bottom: 16),
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(color: Colors.amber.shade100, borderRadius: BorderRadius.circular(8)),
+              child: Row(children: [
+                const Icon(Icons.cloud_off, size: 24),
+                const SizedBox(width: 10),
+                Expanded(child: Text(l.offlineMode, style: const TextStyle(fontSize: 16))),
+              ]),
+            ),
           Text(l.homeGreeting(p?.fullName ?? ''), style: t.headlineSmall),
           const SizedBox(height: 12),
           if (p != null)

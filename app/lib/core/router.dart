@@ -38,6 +38,7 @@ String? redirectFor(SessionStatus status, String location) {
     case SessionStatus.loading:
     case SessionStatus.error:
     case SessionStatus.notConfigured:
+    case SessionStatus.noInternet:
       return location == Routes.splash ? null : Routes.splash;
     case SessionStatus.signedOut:
       return location == Routes.login ? null : Routes.login;

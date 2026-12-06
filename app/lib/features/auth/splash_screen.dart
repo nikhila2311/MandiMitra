@@ -15,6 +15,7 @@ class SplashScreen extends ConsumerWidget {
     final String? message = switch (s.status) {
       SessionStatus.notConfigured => l.errNotConfigured,
       SessionStatus.error => friendlyError(l, s.error!),
+      SessionStatus.noInternet => l.errFirstLoginOffline,
       _ => null,
     };
     return Scaffold(
@@ -35,6 +36,14 @@ class SplashScreen extends ConsumerWidget {
                   Text(l.loading),
                 ] else ...[
                   Text(message, textAlign: TextAlign.center, style: const TextStyle(fontSize: 18)),
+                  if (s.status == SessionStatus.noInternet) ...[
+                    const SizedBox(height: 24),
+                    FilledButton(
+                      key: const Key('retry-connection'),
+                      onPressed: () => ref.read(sessionProvider.notifier).retry(),
+                      child: Text(l.retry),
+                    ),
+                  ],
                   if (s.status == SessionStatus.error) ...[
                     const SizedBox(height: 24),
                     FilledButton(

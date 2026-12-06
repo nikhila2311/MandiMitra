@@ -621,4 +621,12 @@ class AppLocalizationsTe extends AppLocalizations {
   String noPricesInRadius(int km) {
     return '$km కి.మీ లోపు గత 14 రోజుల్లో ధరలు లేవు. దూరం పెంచి చూడండి.';
   }
+
+  @override
+  String get offlineMode =>
+      'మీరు ఆఫ్‌లైన్‌లో ఉన్నారు. సేవ్ చేసిన ధరలు చూపిస్తున్నాం — ఇంటర్నెట్ వచ్చాక అప్‌డేట్ అవుతాయి.';
+
+  @override
+  String get errFirstLoginOffline =>
+      'మొదటిసారి సైన్ ఇన్ చేయడానికి ఇంటర్నెట్ కావాలి. మొబైల్ డేటా లేదా Wi-Fi ఆన్ చేయండి.';
 }

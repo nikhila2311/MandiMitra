@@ -619,4 +619,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String noPricesInRadius(int km) {
     return 'No prices within $km km in the last 14 days. Try a bigger distance.';
   }
+
+  @override
+  String get offlineMode =>
+      'You are offline. Showing saved prices — they update when the internet is back.';
+
+  @override
+  String get errFirstLoginOffline =>
+      'MandiMitra needs an internet connection for the first sign-in. Please turn on mobile data or Wi-Fi.';
 }

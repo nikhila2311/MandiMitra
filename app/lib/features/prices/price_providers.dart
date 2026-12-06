@@ -11,6 +11,17 @@ import 'price_repository.dart';
 
 final priceCacheProvider = Provider<PriceCache>((ref) => PriceCache(ref.watch(sharedPrefsProvider)));
 
+/// Ties a price query to the session's offline state: refetch when the connection
+/// returns; tell the session when a fetch fell back to the offline cache.
+Future<Cached<T>> _tracked<T>(Ref ref, Future<Cached<T>> Function() load) async {
+  ref.listen(sessionProvider.select((s) => s.offline), (was, now) {
+    if (was == true && now == false) ref.invalidateSelf();
+  });
+  final r = await load();
+  if (r.offline) Future.microtask(() => ref.read(sessionProvider.notifier).markOffline());
+  return r;
+}
+
 /// Where distances are measured from: the profile location, else the phone's GPS
 /// (asked once), else null (no distances, no radius filter).
 final originProvider = FutureProvider<(double, double)?>((ref) async {
@@ -83,14 +94,14 @@ typedef CropRadius = ({String crop, int? radiusKm});
 final varietiesProvider = FutureProvider.family<Cached<List<VarietyCount>>, CropRadius>((ref, q) async {
   final crop = q.crop;
   final o = await ref.watch(originProvider.future);
-  return ref.read(priceCacheProvider).load(
+  return _tracked(ref, () => ref.read(priceCacheProvider).load(
         key: PriceCache.key(['varieties', crop, q.radiusKm]),
         fetch: () => ref.read(priceRepositoryProvider).varieties(
             crop: crop, lat: o?.$1, lng: o?.$2, radiusKm: q.radiusKm?.toDouble() ?? kAllRadiusKm),
         encode: (v) => [for (final x in v) x.toJson()],
         decode: (j) => [for (final x in j as List) VarietyCount.fromJson(x as Map<String, dynamic>)],
         now: ref.read(clockProvider),
-      );
+      ));
 });
 
 /// [radiusKm] null = all of AP + TS.
@@ -100,7 +111,7 @@ typedef PriceQuery = ({String crop, String? variety, int? radiusKm});
 /// The database also returns mandis whose location is not verified (distance null).
 final nearbyPricesProvider = FutureProvider.family<Cached<List<PriceRow>>, PriceQuery>((ref, q) async {
   final o = await ref.watch(originProvider.future);
-  return ref.read(priceCacheProvider).load(
+  return _tracked(ref, () => ref.read(priceCacheProvider).load(
         key: PriceCache.key(['nearby', q.crop, q.variety, q.radiusKm]),
         fetch: () => ref.read(priceRepositoryProvider).nearby(
               crop: q.crop,
@@ -113,28 +124,28 @@ final nearbyPricesProvider = FutureProvider.family<Cached<List<PriceRow>>, Price
         encode: (v) => [for (final r in v) r.toJson()],
         decode: (j) => [for (final x in j as List) PriceRow.fromJson(x as Map<String, dynamic>)],
         now: ref.read(clockProvider),
-      );
+      ));
 });
 
 final mandiLatestProvider = FutureProvider.family<Cached<List<PriceRow>>, int>((ref, mandiId) {
-  return ref.read(priceCacheProvider).load(
+  return _tracked(ref, () => ref.read(priceCacheProvider).load(
         key: PriceCache.key(['mandi', mandiId]),
         fetch: () => ref.read(priceRepositoryProvider).mandiLatest(mandiId),
         encode: (v) => [for (final r in v) r.toJson()],
         decode: (j) => [for (final x in j as List) PriceRow.fromJson(x as Map<String, dynamic>)],
         now: ref.read(clockProvider),
-      );
+      ));
 });
 
 typedef HistoryQuery = ({int mandiId, String crop, String? variety});
 
 final historyProvider = FutureProvider.family<Cached<List<HistoryPoint>>, HistoryQuery>((ref, q) {
-  return ref.read(priceCacheProvider).load(
+  return _tracked(ref, () => ref.read(priceCacheProvider).load(
         key: PriceCache.key(['history', q.mandiId, q.crop, q.variety]),
         fetch: () =>
             ref.read(priceRepositoryProvider).history(mandiId: q.mandiId, crop: q.crop, variety: q.variety),
         encode: (v) => [for (final p in v) p.toJson()],
         decode: (j) => [for (final x in j as List) HistoryPoint.fromJson(x as Map<String, dynamic>)],
         now: ref.read(clockProvider),
-      );
+      ));
 });

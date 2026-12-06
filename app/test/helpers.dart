@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mandimitra/app.dart';
+import 'package:mandimitra/core/connectivity.dart';
 import 'package:mandimitra/core/locale.dart';
 import 'package:mandimitra/features/auth/auth_repository.dart';
 import 'package:mandimitra/features/auth/session.dart';
@@ -52,17 +53,39 @@ class FakeAuth implements AuthRepository {
 class FakeProfiles implements ProfileRepository {
   FakeProfiles([Map<String, Profile>? rows]) : rows = rows ?? {};
   final Map<String, Profile> rows;
+
+  /// Set to simulate being offline.
+  Object? failWith;
+  void _check() {
+    if (failWith != null) throw failWith!;
+  }
+
   @override
-  Future<Profile?> fetch(String userId) async => rows[userId];
+  Future<Profile?> fetch(String userId) async {
+    _check();
+    return rows[userId];
+  }
+
   @override
-  Future<void> upsert(Profile p) async => rows[p.id] = p;
+  Future<void> upsert(Profile p) async {
+    _check();
+    rows[p.id] = p;
+  }
   final savedVarieties = <Map<String, String?>>[];
   @override
   Future<void> saveCropVarieties(String userId, Map<String, String?> v) async {
+    _check();
     savedVarieties.add(v);
     final p = rows[userId];
     if (p != null) rows[userId] = p.copyWith(cropVarieties: v);
   }
+}
+
+class FakeConnectivity implements Connectivity {
+  FakeConnectivity({this.online = true});
+  bool online;
+  @override
+  Future<bool> isOnline() async => online;
 }
 
 class FakeLocation implements LocationService {
@@ -232,6 +255,7 @@ Future<ProviderContainer> pumpApp(
   PoolingRepository? pooling,
   Dialer? dialer,
   PriceRepository? prices,
+  Connectivity? connectivity,
   DateTime? now,
   Map<String, Object> prefs = const {'language': 'en'},
 }) async {
@@ -247,6 +271,8 @@ Future<ProviderContainer> pumpApp(
     poolingRepositoryProvider.overrideWithValue(pooling ?? FakePooling()),
     dialerProvider.overrideWithValue(dialer ?? FakeDialer()),
     priceRepositoryProvider.overrideWithValue(prices ?? FakePrices()),
+    connectivityProvider.overrideWithValue(connectivity ?? FakeConnectivity()),
+    reconnectIntervalProvider.overrideWithValue(null), // tests call checkConnection() themselves
     if (now != null) clockProvider.overrideWithValue(() => now),
   ], retry: (_, _) => null);
   addTearDown(container.dispose);

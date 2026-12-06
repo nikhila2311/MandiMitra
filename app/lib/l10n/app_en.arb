@@ -360,5 +360,7 @@
         "type": "int"
       }
     }
-  }
+  },
+  "offlineMode": "You are offline. Showing saved prices — they update when the internet is back.",
+  "errFirstLoginOffline": "MandiMitra needs an internet connection for the first sign-in. Please turn on mobile data or Wi-Fi."
 }

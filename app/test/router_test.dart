@@ -29,6 +29,8 @@ void main() {
     test('loading/error -> splash', () {
       expect(redirectFor(SessionStatus.loading, Routes.home), Routes.splash);
       expect(redirectFor(SessionStatus.error, Routes.splash), isNull);
+      expect(redirectFor(SessionStatus.noInternet, Routes.login), Routes.splash);
+      expect(redirectFor(SessionStatus.noInternet, Routes.splash), isNull);
     });
   });
 

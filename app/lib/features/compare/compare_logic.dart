@@ -84,15 +84,30 @@ class VehicleType {
     required this.capacityQ,
     required this.ratePerKm,
     this.minCharge = 0,
+    this.avgSpeedKmh = kEstimateKmph,
   });
 
   final String code, nameEn, nameTe;
   final double capacityQ, ratePerKm, minCharge;
 
+  /// Average loaded speed for travel times (placeholder in vehicle_types).
+  final double avgSpeedKmh;
+
   String name(String languageCode) => languageCode == 'te' ? nameTe : nameEn;
 
+  /// "tractor" / "ట్రాక్టర్" for "about 3 h by tractor".
+  String shortName(String languageCode) {
+    final te = languageCode == 'te';
+    if (code.startsWith('tractor')) return te ? 'ట్రాక్టర్' : 'tractor';
+    if (code.startsWith('mini')) return te ? 'మినీ ట్రక్' : 'mini truck';
+    if (code.startsWith('tempo')) return te ? 'టెంపో' : 'tempo';
+    if (code.startsWith('lorry')) return te ? 'లారీ' : 'lorry';
+    return name(languageCode);
+  }
+
   VehicleType withRate(double rate) => VehicleType(
-      code: code, nameEn: nameEn, nameTe: nameTe, capacityQ: capacityQ, ratePerKm: rate, minCharge: minCharge);
+      code: code, nameEn: nameEn, nameTe: nameTe, capacityQ: capacityQ, ratePerKm: rate, minCharge: minCharge,
+      avgSpeedKmh: avgSpeedKmh);
 
   factory VehicleType.fromJson(Map<String, dynamic> j) => VehicleType(
         code: j['code'] as String,
@@ -101,11 +116,14 @@ class VehicleType {
         capacityQ: _d(j['capacity_q'])!,
         ratePerKm: _d(j['rate_per_km'])!,
         minCharge: _d(j['min_charge']) ?? 0,
+        // older cached rows (before 007) have no speed
+        avgSpeedKmh: (_d(j['avg_speed_kmh']) ?? 0) > 0 ? _d(j['avg_speed_kmh'])! : kEstimateKmph,
       );
 
   Map<String, dynamic> toJson() => {
         'code': code, 'name_en': nameEn, 'name_te': nameTe,
         'capacity_q': capacityQ, 'rate_per_km': ratePerKm, 'min_charge': minCharge,
+        'avg_speed_kmh': avgSpeedKmh,
       };
 }
 
@@ -244,6 +262,20 @@ double? _valid(double? p) => p != null && p.isFinite && p > 0 ? p : null;
 
 /// Cost of one trip: distance x rate, but never below the minimum charge.
 double tripCost(VehicleType v, double km) => math.max(km * v.ratePerKm, v.minCharge);
+
+/// The vehicle that makes the trip (null for a typed-in transport cost).
+VehicleType? vehicleOf(Transport t) => switch (t) {
+      OwnVehicle(:final vehicle) => vehicle,
+      SharedTruck(:final vehicle) => vehicle,
+      FixedTransport() => null,
+    };
+
+/// Travel minutes for [km]: at the vehicle's average speed when there is one,
+/// else the routing service's (car) time.
+double travelMinutes(double km, double carMinutes, Transport t) {
+  final v = vehicleOf(t);
+  return v == null || v.avgSpeedKmh <= 0 ? carMinutes : km / v.avgSpeedKmh * 60;
+}
 
 /// Trips needed for [quantityQ] (a hair of tolerance so 40.0/40 is 1 trip).
 int tripsNeeded(double quantityQ, double capacityQ) => (quantityQ / capacityQ - 1e-9).ceil();
@@ -471,7 +503,8 @@ Comparison compareMandis(
   }
 
   final nearest = priced.reduce((a, b) => byKm(a, b) <= 0 ? a : b);
-  final nd = nearest.$1.distance;
+  double mins(Candidate c) => travelMinutes(c.distance.km, c.distance.minutes, transport);
+  final nearestMin = mins(nearest.$1);
   priced.sort((a, b) {
     final c = b.$2.net.compareTo(a.$2.net);
     return c != 0 ? c : byKm(a, b);
@@ -483,10 +516,10 @@ Comparison compareMandis(
           candidate: c,
           breakdown: b,
           km: c.distance.km,
-          minutes: c.distance.minutes,
+          minutes: mins(c),
           kind: c.distance.kind,
           moreThanNearest: b.net - nearest.$2.net,
-          extraMinutes: (c.distance.minutes - nd.minutes).round(),
+          extraMinutes: (mins(c) - nearestMin).round(),
           isNearest: identical(c, nearest.$1),
         ),
     ],

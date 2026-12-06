@@ -898,4 +898,19 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get costRateNote =>
       'Rate is per km from your village to the mandi (one way). The empty return trip is included in the rate.';
+
+  @override
+  String travelByVehicle(String time, String vehicle) {
+    return 'about $time by $vehicle';
+  }
+
+  @override
+  String travelByRoad(String time) {
+    return 'about $time by road';
+  }
+
+  @override
+  String durationHours(int h) {
+    return '$h h';
+  }
 }

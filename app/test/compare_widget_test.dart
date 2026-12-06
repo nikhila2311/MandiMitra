@@ -211,6 +211,35 @@ void main() {
     expect(find.byKey(const Key('placeholder-note')), findsOneWidget); // sheet still open
   });
 
+  testWidgets('travel time follows the vehicle: 89.8 km = about 3 h by tractor, not the 1 h 9 min car time',
+      (t) async {
+    final cmp = FakeCompare(candidates: [
+      cand(1, 'Kothavalasa', 9000, 38.6),
+      Candidate(mandiId: 2, mandiName: 'Narasannapet', district: 'Srikakulam', variety: 'Red', grade: 'FAQ',
+          arrivalDate: DateTime(2026, 12, 5), modalPrice: 9500, minPrice: 9000, maxPrice: 10000, daysOld: 1,
+          straightKm: 70, roadKm: 89.8, roadMinutes: 69, lat: 18.4, lng: 84.0),
+    ]);
+    await pumpApp(t, auth: FakeAuth(userId: 'u1'), profiles: FakeProfiles({'u1': located}), prices: varieties(),
+        compare: cmp, now: now);
+    await goCompare(t);
+    await enterQty(t, '20');
+    expect(textOf(t, 'time-2'), 'about 3 h by tractor'); // 89.8 km at 30 km/h
+    expect(textOf(t, 'time-1'), 'about 1 h 17 min by tractor'); // 38.6 km
+    expect(find.text('1 h 42 min more travel'), findsOneWidget); // 179.6 - 77.2 min at tractor speed
+
+    await tapKey(t, 'transport-menu');
+    await t.tap(find.byKey(const Key('transport-own-lorry_10w')));
+    await t.pumpAndSettle();
+    expect(textOf(t, 'time-2'), 'about 1 h 48 min by lorry'); // 50 km/h
+
+    await tapKey(t, 'transport-menu');
+    await t.tap(find.byKey(const Key('transport-fixed')));
+    await t.pumpAndSettle();
+    await t.enterText(find.byKey(const Key('fixed-field')), '2000');
+    await t.pumpAndSettle();
+    expect(textOf(t, 'time-2'), 'about 1 h 9 min by road'); // no vehicle: routing time
+  });
+
   testWidgets('fixed transport and shared truck (shows both numbers); choice is saved', (t) async {
     final profiles = FakeProfiles({'u1': located});
     await pumpApp(t, auth: FakeAuth(userId: 'u1'), profiles: profiles, prices: varieties(),
@@ -266,8 +295,11 @@ void main() {
     await goCompare(t);
     await enterQty(t, '10');
     expect(cmp.roadCalls, [[1, 2]]);
-    expect(textOf(t, 'dist-1'), 'Near Dt · 27.4 km · 41 min');
-    expect(textOf(t, 'dist-2'), 'Far Dt · 52.0 km (approx.) · 1 h 18 min');
+    expect(textOf(t, 'dist-1'), 'Near Dt · 27.4 km');
+    expect(textOf(t, 'dist-2'), 'Far Dt · 52.0 km (approx.)');
+    // travel time at the tractor's average speed (30 km/h), not the car time from ORS
+    expect(textOf(t, 'time-1'), 'about 55 min by tractor');
+    expect(textOf(t, 'time-2'), 'about 1 h 44 min by tractor');
   });
 
   testWidgets('offline: cached results with banner; uncached distances shown as approx.', (t) async {
@@ -278,7 +310,7 @@ void main() {
     final c = await pumpApp(t, auth: FakeAuth(userId: 'u1'), profiles: profiles, prices: prices, compare: cmp, now: now);
     await goCompare(t);
     await enterQty(t, '10');
-    expect(textOf(t, 'dist-2'), 'Unrouted Dt · 52.0 km (approx.) · 1 h 18 min');
+    expect(textOf(t, 'dist-2'), 'Unrouted Dt · 52.0 km (approx.)');
     expect(find.byKey(const Key('offline-banner')), findsNothing);
 
     // now everything is offline; pull to refresh -> saved copy
@@ -289,8 +321,9 @@ void main() {
     await t.pumpAndSettle();
     expect(find.byKey(const Key('offline-banner')), findsOneWidget);
     expect(find.textContaining('(offline)'), findsOneWidget);
-    expect(textOf(t, 'dist-1'), 'Near Dt · 30.0 km · 45 min');
-    expect(textOf(t, 'dist-2'), 'Unrouted Dt · 52.0 km (approx.) · 1 h 18 min');
+    expect(textOf(t, 'dist-1'), 'Near Dt · 30.0 km');
+    expect(textOf(t, 'time-1'), 'about 1 h by tractor');
+    expect(textOf(t, 'dist-2'), 'Unrouted Dt · 52.0 km (approx.)');
     expect(find.byKey(const Key('result-1')), findsOneWidget);
     expect(find.byKey(const Key('estimate-note')), findsOneWidget);
     expect(c.read(sessionProvider).offline, isTrue);
@@ -352,3 +385,4 @@ void main() {
     }
   });
 }
+

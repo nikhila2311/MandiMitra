@@ -622,5 +622,32 @@
   },
   "compareNoVariety": "No recent prices for this crop near you.",
   "compareDistanceNote": "Road distances from OpenRouteService. \"approx.\" = straight line × 1.3.",
-  "costRateNote": "Rate is per km from your village to the mandi (one way). The empty return trip is included in the rate."
+  "costRateNote": "Rate is per km from your village to the mandi (one way). The empty return trip is included in the rate.",
+  "travelByVehicle": "about {time} by {vehicle}",
+  "travelByRoad": "about {time} by road",
+  "@travelByVehicle": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "@travelByRoad": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "durationHours": "{h} h",
+  "@durationHours": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      }
+    }
+  }
 }

@@ -227,9 +227,9 @@ class FakePrices implements PriceRepository {
 
 const testVehicles = [
   VehicleType(code: 'tractor_trolley', nameEn: 'Tractor with trolley', nameTe: 'ట్రాక్టర్ ట్రాలీ',
-      capacityQ: 40, ratePerKm: 35, minCharge: 1500),
+      capacityQ: 40, ratePerKm: 35, minCharge: 1500, avgSpeedKmh: 30),
   VehicleType(code: 'lorry_10w', nameEn: '10-wheel lorry', nameTe: '10 చక్రాల లారీ',
-      capacityQ: 160, ratePerKm: 60, minCharge: 5000),
+      capacityQ: 160, ratePerKm: 60, minCharge: 5000, avgSpeedKmh: 50),
 ];
 
 class FakeCompare implements CompareRepository {

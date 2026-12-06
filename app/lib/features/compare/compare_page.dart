@@ -26,7 +26,8 @@ String rupeesSigned(int v) => v < 0 ? '−${formatRupees(-v)}' : formatRupees(v)
 
 String durationText(AppLocalizations l, double minutes) {
   final d = splitDuration(minutes);
-  return d.hours > 0 ? l.durationHoursMinutes(d.hours, d.minutes) : l.durationMinutes(d.minutes);
+  if (d.hours == 0) return l.durationMinutes(d.minutes);
+  return d.minutes == 0 ? l.durationHours(d.hours) : l.durationHoursMinutes(d.hours, d.minutes);
 }
 
 String _num(double v) => v == v.roundToDouble() ? v.toInt().toString() : v.toStringAsFixed(2).replaceFirst(RegExp(r'0$'), '');
@@ -438,6 +439,7 @@ class _ResultCardState extends ConsumerState<ResultCard> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
+    final lang = Localizations.localeOf(context).languageCode;
     final r = widget.result;
     final c = r.candidate;
     final b = r.breakdown;
@@ -469,8 +471,16 @@ class _ResultCardState extends ConsumerState<ResultCard> {
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(c.mandiName, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.bold)),
-                  Text('${c.district} · $dist · ${durationText(l, r.minutes)}',
-                      key: Key('dist-$id'), style: TextStyle(fontSize: 15, color: Colors.grey.shade800)),
+                  Text('${c.district} · $dist', key: Key('dist-$id'),
+                      style: TextStyle(fontSize: 15, color: Colors.grey.shade800)),
+                  Text(
+                    switch (vehicleOf(widget.transport)) {
+                      final v? => l.travelByVehicle(durationText(l, r.minutes), v.shortName(lang)),
+                      null => l.travelByRoad(durationText(l, r.minutes)),
+                    },
+                    key: Key('time-$id'),
+                    style: TextStyle(fontSize: 15, color: Colors.grey.shade800),
+                  ),
                 ]),
               ),
             ]),

@@ -901,4 +901,19 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get costRateNote =>
       'రేటు మీ గ్రామం నుండి మండీ వరకు (ఒక వైపు) కి.మీ.కు. ఖాళీగా తిరిగి వచ్చే ప్రయాణం ఈ రేటులోనే కలిసి ఉంది.';
+
+  @override
+  String travelByVehicle(String time, String vehicle) {
+    return '$vehicleలో సుమారు $time';
+  }
+
+  @override
+  String travelByRoad(String time) {
+    return 'రోడ్డు మార్గంలో సుమారు $time';
+  }
+
+  @override
+  String durationHours(int h) {
+    return '$h గం';
+  }
 }

@@ -1618,6 +1618,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rate is per km from your village to the mandi (one way). The empty return trip is included in the rate.'**
   String get costRateNote;
+
+  /// No description provided for @travelByVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'about {time} by {vehicle}'**
+  String travelByVehicle(String time, String vehicle);
+
+  /// No description provided for @travelByRoad.
+  ///
+  /// In en, this message translates to:
+  /// **'about {time} by road'**
+  String travelByRoad(String time);
+
+  /// No description provided for @durationHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{h} h'**
+  String durationHours(int h);
 }
 
 class _AppLocalizationsDelegate

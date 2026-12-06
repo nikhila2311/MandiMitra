@@ -1,8 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mandimitra/features/compare/compare_logic.dart';
 
-const lorry = VehicleType(code: 'lorry_10w', nameEn: 'Lorry', nameTe: 'లారీ', capacityQ: 160, ratePerKm: 60, minCharge: 5000);
-const tractor = VehicleType(code: 'tractor', nameEn: 'Tractor', nameTe: 'ట్రాక్టర్', capacityQ: 40, ratePerKm: 35, minCharge: 1500);
+const lorry = VehicleType(code: 'lorry_10w', nameEn: 'Lorry', nameTe: 'లారీ', capacityQ: 160, ratePerKm: 60, minCharge: 5000,
+    avgSpeedKmh: 50);
+const tractor = VehicleType(code: 'tractor', nameEn: 'Tractor', nameTe: 'ట్రాక్టర్', capacityQ: 40, ratePerKm: 35, minCharge: 1500,
+    avgSpeedKmh: 30);
 
 Candidate cand(int id, String name, double price, double km, {double? min, double? max, int daysOld = 0,
         double? roadMinutes}) =>
@@ -259,6 +261,34 @@ void main() {
           'https://www.google.com/maps/dir/?api=1&origin=16.3%2C80.44&destination=16.51%2C80.62&travelmode=driving');
       expect(splitDuration(80.4), (hours: 1, minutes: 20));
       expect(splitDuration(45), (hours: 0, minutes: 45));
+    });
+  });
+
+  group('travel time by vehicle', () {
+    test('vehicle average speed, else the routing (car) time', () {
+      expect(travelMinutes(89.8, 69, const OwnVehicle(tractor)), closeTo(179.6, 1e-9)); // ~3 h
+      expect(travelMinutes(89.8, 69, const SharedTruck(lorry)), closeTo(89.8 / 50 * 60, 1e-9));
+      expect(travelMinutes(89.8, 69, const FixedTransport(500)), 69);
+      expect(splitDuration(179.6), (hours: 3, minutes: 0));
+    });
+
+    test('ranking: extra travel uses the vehicle time', () {
+      final c = compareMandis([cand(1, 'Near', 9000, 30, roadMinutes: 25), cand(2, 'Far', 10000, 90, roadMinutes: 70)],
+          quantityQ: 10, costs: const CostSettings(), transport: const OwnVehicle(tractor));
+      final far = c.ranked.firstWhere((r) => r.candidate.mandiName == 'Far');
+      expect(far.minutes, 180);
+      expect(far.extraMinutes, 120); // 180 - 60 at 30 km/h (car times would say 45)
+    });
+
+    test('speed read from vehicle_types; old cache without it falls back to 40 km/h', () {
+      final v = VehicleType.fromJson({'code': 'lorry_10w', 'name_en': 'L', 'name_te': 'L', 'capacity_q': 160,
+          'rate_per_km': 60, 'min_charge': 5000, 'avg_speed_kmh': 50});
+      expect(v.avgSpeedKmh, 50);
+      expect(VehicleType.fromJson(v.toJson()).avgSpeedKmh, 50);
+      final old = VehicleType.fromJson({'code': 'x', 'name_en': 'X', 'name_te': 'X', 'capacity_q': 10, 'rate_per_km': 1});
+      expect(old.avgSpeedKmh, kEstimateKmph);
+      expect(v.withRate(70).avgSpeedKmh, 50);
+      expect((v.shortName('en'), v.shortName('te')), ('lorry', 'లారీ'));
     });
   });
 }

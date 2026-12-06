@@ -394,6 +394,576 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign out'**
   String get signOut;
+
+  /// No description provided for @poolTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Truck pooling'**
+  String get poolTitle;
+
+  /// No description provided for @poolPostTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'I have a vehicle / I\'m going — post a trip'**
+  String get poolPostTrip;
+
+  /// No description provided for @poolFindTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a shared trip'**
+  String get poolFindTrip;
+
+  /// No description provided for @poolMyTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'My trips'**
+  String get poolMyTrips;
+
+  /// No description provided for @poolMyRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'My requests'**
+  String get poolMyRequests;
+
+  /// No description provided for @poolNoTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not posted any trips yet.'**
+  String get poolNoTrips;
+
+  /// No description provided for @poolNoRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not asked to join any trip yet.'**
+  String get poolNoRequests;
+
+  /// No description provided for @poolPendingCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} waiting'**
+  String poolPendingCount(int n);
+
+  /// No description provided for @tripStatusOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get tripStatusOpen;
+
+  /// No description provided for @tripStatusFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full'**
+  String get tripStatusFull;
+
+  /// No description provided for @tripStatusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get tripStatusCompleted;
+
+  /// No description provided for @tripStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get tripStatusCancelled;
+
+  /// No description provided for @reqStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get reqStatusPending;
+
+  /// No description provided for @reqStatusAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get reqStatusAccepted;
+
+  /// No description provided for @reqStatusRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not accepted'**
+  String get reqStatusRejected;
+
+  /// No description provided for @reqStatusCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get reqStatusCancelled;
+
+  /// No description provided for @postTripTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Post a trip'**
+  String get postTripTitle;
+
+  /// No description provided for @fieldCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop'**
+  String get fieldCrop;
+
+  /// No description provided for @fieldMyQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'My quantity (quintals)'**
+  String get fieldMyQuantity;
+
+  /// No description provided for @fieldMandi.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination mandi'**
+  String get fieldMandi;
+
+  /// No description provided for @chooseMandi.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose mandi'**
+  String get chooseMandi;
+
+  /// No description provided for @searchMandi.
+  ///
+  /// In en, this message translates to:
+  /// **'Search mandi or district'**
+  String get searchMandi;
+
+  /// No description provided for @noMandis.
+  ///
+  /// In en, this message translates to:
+  /// **'No mandis found.'**
+  String get noMandis;
+
+  /// No description provided for @fieldDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel date'**
+  String get fieldDate;
+
+  /// No description provided for @fieldWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Time window'**
+  String get fieldWindow;
+
+  /// No description provided for @windowFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get windowFrom;
+
+  /// No description provided for @windowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get windowTo;
+
+  /// No description provided for @fieldPickupVillage.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup village'**
+  String get fieldPickupVillage;
+
+  /// No description provided for @fieldVehicleType.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle'**
+  String get fieldVehicleType;
+
+  /// No description provided for @vehTractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Tractor'**
+  String get vehTractor;
+
+  /// No description provided for @vehAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get vehAuto;
+
+  /// No description provided for @vehMiniTruck.
+  ///
+  /// In en, this message translates to:
+  /// **'Mini truck'**
+  String get vehMiniTruck;
+
+  /// No description provided for @vehLorry.
+  ///
+  /// In en, this message translates to:
+  /// **'Lorry'**
+  String get vehLorry;
+
+  /// No description provided for @vehOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get vehOther;
+
+  /// No description provided for @fieldCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle capacity (quintals)'**
+  String get fieldCapacity;
+
+  /// No description provided for @fieldCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle cost (₹) — leave empty if not hired yet'**
+  String get fieldCost;
+
+  /// No description provided for @fieldPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact phone'**
+  String get fieldPhone;
+
+  /// No description provided for @phoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown only to people on a confirmed trip with you'**
+  String get phoneHint;
+
+  /// No description provided for @fieldNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get fieldNotes;
+
+  /// No description provided for @postTripButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Post trip'**
+  String get postTripButton;
+
+  /// No description provided for @tripPosted.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip posted'**
+  String get tripPosted;
+
+  /// No description provided for @errQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a quantity more than 0'**
+  String get errQuantity;
+
+  /// No description provided for @errCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the vehicle capacity'**
+  String get errCapacity;
+
+  /// No description provided for @errCapacityBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'Capacity must be at least your own quantity'**
+  String get errCapacityBelow;
+
+  /// No description provided for @errWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'End time must be after start time'**
+  String get errWindow;
+
+  /// No description provided for @errCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter cost in whole rupees, or leave empty'**
+  String get errCost;
+
+  /// No description provided for @errPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a 10-digit mobile number'**
+  String get errPhone;
+
+  /// No description provided for @errMandi.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose a mandi'**
+  String get errMandi;
+
+  /// No description provided for @findRadius.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup within {km} km'**
+  String findRadius(int km);
+
+  /// No description provided for @findSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get findSearch;
+
+  /// No description provided for @findNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching trips yet. Try another date, a wider distance, or post your own trip.'**
+  String get findNoResults;
+
+  /// No description provided for @findNeedLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your location in your profile to see trips near you.'**
+  String get findNeedLocation;
+
+  /// No description provided for @spaceLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{q} q space left'**
+  String spaceLeft(String q);
+
+  /// No description provided for @yourShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Your share about ₹{amount}'**
+  String yourShare(String amount);
+
+  /// No description provided for @costNotFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle cost not fixed yet'**
+  String get costNotFixed;
+
+  /// No description provided for @distanceKm.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km'**
+  String distanceKm(String km);
+
+  /// No description provided for @quintals.
+  ///
+  /// In en, this message translates to:
+  /// **'{q} q'**
+  String quintals(String q);
+
+  /// No description provided for @tripTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip'**
+  String get tripTitle;
+
+  /// No description provided for @tripPostedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Posted by {name}'**
+  String tripPostedBy(String name);
+
+  /// No description provided for @membersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'On this trip'**
+  String get membersTitle;
+
+  /// No description provided for @colName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get colName;
+
+  /// No description provided for @colQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get colQuantity;
+
+  /// No description provided for @colPickup.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickup'**
+  String get colPickup;
+
+  /// No description provided for @colShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share (₹)'**
+  String get colShare;
+
+  /// No description provided for @costSplitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost split (total ₹{total})'**
+  String costSplitTitle(String total);
+
+  /// No description provided for @ownerTag.
+  ///
+  /// In en, this message translates to:
+  /// **'owner'**
+  String get ownerTag;
+
+  /// No description provided for @requestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask to join'**
+  String get requestTitle;
+
+  /// No description provided for @requestMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Message (optional)'**
+  String get requestMessage;
+
+  /// No description provided for @requestSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get requestSend;
+
+  /// No description provided for @requestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent'**
+  String get requestSent;
+
+  /// No description provided for @requestWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request is waiting for the owner.'**
+  String get requestWaiting;
+
+  /// No description provided for @requestRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'The owner did not accept your request.'**
+  String get requestRejected;
+
+  /// No description provided for @requestCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel my request'**
+  String get requestCancel;
+
+  /// No description provided for @requestCancelledInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'You cancelled your request. You can send it again.'**
+  String get requestCancelledInfo;
+
+  /// No description provided for @pendingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests waiting for you'**
+  String get pendingTitle;
+
+  /// No description provided for @noPending.
+  ///
+  /// In en, this message translates to:
+  /// **'No new requests.'**
+  String get noPending;
+
+  /// No description provided for @accept.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get accept;
+
+  /// No description provided for @reject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get reject;
+
+  /// No description provided for @confirmedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed trip'**
+  String get confirmedTitle;
+
+  /// No description provided for @confirmedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Call each other to fix the exact pickup time.'**
+  String get confirmedHint;
+
+  /// No description provided for @call.
+  ///
+  /// In en, this message translates to:
+  /// **'Call'**
+  String get call;
+
+  /// No description provided for @phoneHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone numbers are shared only after the owner accepts.'**
+  String get phoneHidden;
+
+  /// No description provided for @cancelTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel trip'**
+  String get cancelTrip;
+
+  /// No description provided for @cancelTripConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this trip? Pending requests will be turned down.'**
+  String get cancelTripConfirm;
+
+  /// No description provided for @markCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as completed'**
+  String get markCompleted;
+
+  /// No description provided for @yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get yes;
+
+  /// No description provided for @no.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get no;
+
+  /// No description provided for @errOwnTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'This is your own trip.'**
+  String get errOwnTrip;
+
+  /// No description provided for @errTripNotOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'This trip is no longer taking requests.'**
+  String get errTripNotOpen;
+
+  /// No description provided for @errOverCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough space left in the vehicle.'**
+  String get errOverCapacity;
+
+  /// No description provided for @errNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not allowed to do that.'**
+  String get errNotAllowed;
+
+  /// No description provided for @errTripClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'This trip is closed.'**
+  String get errTripClosed;
+
+  /// No description provided for @errNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip not found.'**
+  String get errNotFound;
+
+  /// No description provided for @youTag.
+  ///
+  /// In en, this message translates to:
+  /// **'you'**
+  String get youTag;
+
+  /// No description provided for @tripHappenedQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Did this trip happen?'**
+  String get tripHappenedQ;
 }
 
 class _AppLocalizationsDelegate

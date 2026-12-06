@@ -171,4 +171,310 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signOut => 'Sign out';
+
+  @override
+  String get poolTitle => 'Truck pooling';
+
+  @override
+  String get poolPostTrip => 'I have a vehicle / I\'m going — post a trip';
+
+  @override
+  String get poolFindTrip => 'Find a shared trip';
+
+  @override
+  String get poolMyTrips => 'My trips';
+
+  @override
+  String get poolMyRequests => 'My requests';
+
+  @override
+  String get poolNoTrips => 'You have not posted any trips yet.';
+
+  @override
+  String get poolNoRequests => 'You have not asked to join any trip yet.';
+
+  @override
+  String poolPendingCount(int n) {
+    return '$n waiting';
+  }
+
+  @override
+  String get tripStatusOpen => 'Open';
+
+  @override
+  String get tripStatusFull => 'Full';
+
+  @override
+  String get tripStatusCompleted => 'Completed';
+
+  @override
+  String get tripStatusCancelled => 'Cancelled';
+
+  @override
+  String get reqStatusPending => 'Waiting';
+
+  @override
+  String get reqStatusAccepted => 'Accepted';
+
+  @override
+  String get reqStatusRejected => 'Not accepted';
+
+  @override
+  String get reqStatusCancelled => 'Cancelled';
+
+  @override
+  String get postTripTitle => 'Post a trip';
+
+  @override
+  String get fieldCrop => 'Crop';
+
+  @override
+  String get fieldMyQuantity => 'My quantity (quintals)';
+
+  @override
+  String get fieldMandi => 'Destination mandi';
+
+  @override
+  String get chooseMandi => 'Choose mandi';
+
+  @override
+  String get searchMandi => 'Search mandi or district';
+
+  @override
+  String get noMandis => 'No mandis found.';
+
+  @override
+  String get fieldDate => 'Travel date';
+
+  @override
+  String get fieldWindow => 'Time window';
+
+  @override
+  String get windowFrom => 'From';
+
+  @override
+  String get windowTo => 'To';
+
+  @override
+  String get fieldPickupVillage => 'Pickup village';
+
+  @override
+  String get fieldVehicleType => 'Vehicle';
+
+  @override
+  String get vehTractor => 'Tractor';
+
+  @override
+  String get vehAuto => 'Auto';
+
+  @override
+  String get vehMiniTruck => 'Mini truck';
+
+  @override
+  String get vehLorry => 'Lorry';
+
+  @override
+  String get vehOther => 'Other';
+
+  @override
+  String get fieldCapacity => 'Vehicle capacity (quintals)';
+
+  @override
+  String get fieldCost => 'Vehicle cost (₹) — leave empty if not hired yet';
+
+  @override
+  String get fieldPhone => 'Contact phone';
+
+  @override
+  String get phoneHint => 'Shown only to people on a confirmed trip with you';
+
+  @override
+  String get fieldNotes => 'Notes (optional)';
+
+  @override
+  String get postTripButton => 'Post trip';
+
+  @override
+  String get tripPosted => 'Trip posted';
+
+  @override
+  String get errQuantity => 'Enter a quantity more than 0';
+
+  @override
+  String get errCapacity => 'Enter the vehicle capacity';
+
+  @override
+  String get errCapacityBelow => 'Capacity must be at least your own quantity';
+
+  @override
+  String get errWindow => 'End time must be after start time';
+
+  @override
+  String get errCost => 'Enter cost in whole rupees, or leave empty';
+
+  @override
+  String get errPhone => 'Enter a 10-digit mobile number';
+
+  @override
+  String get errMandi => 'Please choose a mandi';
+
+  @override
+  String findRadius(int km) {
+    return 'Pickup within $km km';
+  }
+
+  @override
+  String get findSearch => 'Search';
+
+  @override
+  String get findNoResults =>
+      'No matching trips yet. Try another date, a wider distance, or post your own trip.';
+
+  @override
+  String get findNeedLocation =>
+      'Add your location in your profile to see trips near you.';
+
+  @override
+  String spaceLeft(String q) {
+    return '$q q space left';
+  }
+
+  @override
+  String yourShare(String amount) {
+    return 'Your share about ₹$amount';
+  }
+
+  @override
+  String get costNotFixed => 'Vehicle cost not fixed yet';
+
+  @override
+  String distanceKm(String km) {
+    return '$km km';
+  }
+
+  @override
+  String quintals(String q) {
+    return '$q q';
+  }
+
+  @override
+  String get tripTitle => 'Trip';
+
+  @override
+  String tripPostedBy(String name) {
+    return 'Posted by $name';
+  }
+
+  @override
+  String get membersTitle => 'On this trip';
+
+  @override
+  String get colName => 'Name';
+
+  @override
+  String get colQuantity => 'Quantity';
+
+  @override
+  String get colPickup => 'Pickup';
+
+  @override
+  String get colShare => 'Share (₹)';
+
+  @override
+  String costSplitTitle(String total) {
+    return 'Cost split (total ₹$total)';
+  }
+
+  @override
+  String get ownerTag => 'owner';
+
+  @override
+  String get requestTitle => 'Ask to join';
+
+  @override
+  String get requestMessage => 'Message (optional)';
+
+  @override
+  String get requestSend => 'Send request';
+
+  @override
+  String get requestSent => 'Request sent';
+
+  @override
+  String get requestWaiting => 'Your request is waiting for the owner.';
+
+  @override
+  String get requestRejected => 'The owner did not accept your request.';
+
+  @override
+  String get requestCancel => 'Cancel my request';
+
+  @override
+  String get requestCancelledInfo =>
+      'You cancelled your request. You can send it again.';
+
+  @override
+  String get pendingTitle => 'Requests waiting for you';
+
+  @override
+  String get noPending => 'No new requests.';
+
+  @override
+  String get accept => 'Accept';
+
+  @override
+  String get reject => 'Reject';
+
+  @override
+  String get confirmedTitle => 'Confirmed trip';
+
+  @override
+  String get confirmedHint => 'Call each other to fix the exact pickup time.';
+
+  @override
+  String get call => 'Call';
+
+  @override
+  String get phoneHidden =>
+      'Phone numbers are shared only after the owner accepts.';
+
+  @override
+  String get cancelTrip => 'Cancel trip';
+
+  @override
+  String get cancelTripConfirm =>
+      'Cancel this trip? Pending requests will be turned down.';
+
+  @override
+  String get markCompleted => 'Mark as completed';
+
+  @override
+  String get yes => 'Yes';
+
+  @override
+  String get no => 'No';
+
+  @override
+  String get errOwnTrip => 'This is your own trip.';
+
+  @override
+  String get errTripNotOpen => 'This trip is no longer taking requests.';
+
+  @override
+  String get errOverCapacity => 'Not enough space left in the vehicle.';
+
+  @override
+  String get errNotAllowed => 'You are not allowed to do that.';
+
+  @override
+  String get errTripClosed => 'This trip is closed.';
+
+  @override
+  String get errNotFound => 'Trip not found.';
+
+  @override
+  String get youTag => 'you';
+
+  @override
+  String get tripHappenedQ => 'Did this trip happen?';
 }

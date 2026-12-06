@@ -5,6 +5,7 @@ data.gov.in (Agmarknet) mandi prices for AP + Telangana, 6 crops → Supabase.
 | Script | What it does |
 |---|---|
 | `src/check_freshness.py` | One page per state (newest first) from the variety-wise resource; prints latest date + commodity names. |
+| `src/seed_mandis.py [--dry-run]` | Module 8: makes sure ~32 major AP/TS markets exist (exact Agmarknet spellings); inserts only ones the real data lacks, then geocodes them. Safe to re-run. |
 | `src/fetch_prices.py [--days 3]` | Daily job. Primary: variety-wise resource, one query per state × day (`Arrival_Date` filter, dd-MM-yyyy), filtered to our crops locally. Fallback: current-daily resource. 1000-row pages, 30 s timeout, 3 tries, then fails (exit 1) and logs to `fetch_runs`. |
 | `src/geocode_mandis.py` | Nominatim (≤1 req/s, cached in `cache/geocode.json`) for `pending` mandis; writes `output/mandis_review.csv`. |
 | `src/backfill_history.py --mode api` | Pages the variety-wise resource per state × district × commodity, newest first (`sort[Arrival_Date]=desc`), until rows are older than 3 years. Resumable (`cache/backfill_progress_v2.json`). |

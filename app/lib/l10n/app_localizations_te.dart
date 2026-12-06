@@ -146,10 +146,10 @@ class AppLocalizationsTe extends AppLocalizations {
   String get navMandis => 'మండీలు';
 
   @override
-  String get navPooling => 'కలిసి రవాణా';
+  String get navPooling => 'రవాణా';
 
   @override
-  String get navMySales => 'నా అమ్మకాలు';
+  String get navMySales => 'అమ్మకాలు';
 
   @override
   String comingInModule(int n) {
@@ -169,4 +169,314 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get signOut => 'సైన్ అవుట్';
+
+  @override
+  String get poolTitle => 'లారీ పంచుకోవడం';
+
+  @override
+  String get poolPostTrip =>
+      'నా దగ్గర వాహనం ఉంది / నేను వెళ్తున్నా — ట్రిప్ పెట్టండి';
+
+  @override
+  String get poolFindTrip => 'కలిసి వెళ్ళే ట్రిప్ వెతకండి';
+
+  @override
+  String get poolMyTrips => 'నా ట్రిప్‌లు';
+
+  @override
+  String get poolMyRequests => 'నా అభ్యర్థనలు';
+
+  @override
+  String get poolNoTrips => 'మీరు ఇంకా ఏ ట్రిప్ పెట్టలేదు.';
+
+  @override
+  String get poolNoRequests => 'మీరు ఇంకా ఏ ట్రిప్‌లో చేరమని అడగలేదు.';
+
+  @override
+  String poolPendingCount(int n) {
+    return '$n ఎదురుచూస్తున్నాయి';
+  }
+
+  @override
+  String get tripStatusOpen => 'ఖాళీ ఉంది';
+
+  @override
+  String get tripStatusFull => 'నిండింది';
+
+  @override
+  String get tripStatusCompleted => 'పూర్తయింది';
+
+  @override
+  String get tripStatusCancelled => 'రద్దయింది';
+
+  @override
+  String get reqStatusPending => 'ఎదురుచూస్తోంది';
+
+  @override
+  String get reqStatusAccepted => 'అంగీకరించారు';
+
+  @override
+  String get reqStatusRejected => 'అంగీకరించలేదు';
+
+  @override
+  String get reqStatusCancelled => 'రద్దయింది';
+
+  @override
+  String get postTripTitle => 'ట్రిప్ పెట్టండి';
+
+  @override
+  String get fieldCrop => 'పంట';
+
+  @override
+  String get fieldMyQuantity => 'నా సరుకు (క్వింటాళ్లు)';
+
+  @override
+  String get fieldMandi => 'వెళ్ళే మార్కెట్';
+
+  @override
+  String get chooseMandi => 'మార్కెట్ ఎంచుకోండి';
+
+  @override
+  String get searchMandi => 'మార్కెట్ లేదా జిల్లా వెతకండి';
+
+  @override
+  String get noMandis => 'మార్కెట్లు దొరకలేదు.';
+
+  @override
+  String get fieldDate => 'ప్రయాణ తేదీ';
+
+  @override
+  String get fieldWindow => 'సమయం';
+
+  @override
+  String get windowFrom => 'నుండి';
+
+  @override
+  String get windowTo => 'వరకు';
+
+  @override
+  String get fieldPickupVillage => 'ఎక్కించుకునే గ్రామం';
+
+  @override
+  String get fieldVehicleType => 'వాహనం';
+
+  @override
+  String get vehTractor => 'ట్రాక్టర్';
+
+  @override
+  String get vehAuto => 'ఆటో';
+
+  @override
+  String get vehMiniTruck => 'మినీ లారీ';
+
+  @override
+  String get vehLorry => 'లారీ';
+
+  @override
+  String get vehOther => 'ఇతర';
+
+  @override
+  String get fieldCapacity => 'వాహనం సామర్థ్యం (క్వింటాళ్లు)';
+
+  @override
+  String get fieldCost =>
+      'వాహనం ఖర్చు (₹) — ఇంకా మాట్లాడకపోతే ఖాళీగా వదిలేయండి';
+
+  @override
+  String get fieldPhone => 'ఫోన్ నంబర్';
+
+  @override
+  String get phoneHint =>
+      'మీతో ఖరారైన ట్రిప్‌లో ఉన్నవారికి మాత్రమే కనిపిస్తుంది';
+
+  @override
+  String get fieldNotes => 'గమనికలు (ఐచ్ఛికం)';
+
+  @override
+  String get postTripButton => 'ట్రిప్ పెట్టండి';
+
+  @override
+  String get tripPosted => 'ట్రిప్ పెట్టబడింది';
+
+  @override
+  String get errQuantity => '0 కంటే ఎక్కువ సరుకు రాయండి';
+
+  @override
+  String get errCapacity => 'వాహనం సామర్థ్యం రాయండి';
+
+  @override
+  String get errCapacityBelow => 'సామర్థ్యం మీ సరుకు కంటే తక్కువ ఉండకూడదు';
+
+  @override
+  String get errWindow => 'ముగింపు సమయం మొదలు సమయం తర్వాత ఉండాలి';
+
+  @override
+  String get errCost => 'ఖర్చు రూపాయల్లో రాయండి, లేదా ఖాళీగా వదిలేయండి';
+
+  @override
+  String get errPhone => '10 అంకెల మొబైల్ నంబర్ రాయండి';
+
+  @override
+  String get errMandi => 'దయచేసి మార్కెట్ ఎంచుకోండి';
+
+  @override
+  String findRadius(int km) {
+    return '$km కి.మీ. లోపు ఎక్కించుకోవాలి';
+  }
+
+  @override
+  String get findSearch => 'వెతకండి';
+
+  @override
+  String get findNoResults =>
+      'సరిపోయే ట్రిప్‌లు ఇంకా లేవు. వేరే తేదీ, ఎక్కువ దూరం ప్రయత్నించండి, లేదా మీరే ట్రిప్ పెట్టండి.';
+
+  @override
+  String get findNeedLocation =>
+      'దగ్గర్లోని ట్రిప్‌లు చూడటానికి ప్రొఫైల్‌లో మీ లొకేషన్ చేర్చండి.';
+
+  @override
+  String spaceLeft(String q) {
+    return '$q క్వి. ఖాళీ ఉంది';
+  }
+
+  @override
+  String yourShare(String amount) {
+    return 'మీ వాటా సుమారు ₹$amount';
+  }
+
+  @override
+  String get costNotFixed => 'వాహనం ఖర్చు ఇంకా ఖరారు కాలేదు';
+
+  @override
+  String distanceKm(String km) {
+    return '$km కి.మీ.';
+  }
+
+  @override
+  String quintals(String q) {
+    return '$q క్వి.';
+  }
+
+  @override
+  String get tripTitle => 'ట్రిప్';
+
+  @override
+  String tripPostedBy(String name) {
+    return '$name పెట్టిన ట్రిప్';
+  }
+
+  @override
+  String get membersTitle => 'ఈ ట్రిప్‌లో ఉన్నవారు';
+
+  @override
+  String get colName => 'పేరు';
+
+  @override
+  String get colQuantity => 'సరుకు';
+
+  @override
+  String get colPickup => 'ఎక్కించుకునే చోటు';
+
+  @override
+  String get colShare => 'వాటా (₹)';
+
+  @override
+  String costSplitTitle(String total) {
+    return 'ఖర్చు పంపకం (మొత్తం ₹$total)';
+  }
+
+  @override
+  String get ownerTag => 'యజమాని';
+
+  @override
+  String get requestTitle => 'చేరమని అడగండి';
+
+  @override
+  String get requestMessage => 'సందేశం (ఐచ్ఛికం)';
+
+  @override
+  String get requestSend => 'అభ్యర్థన పంపండి';
+
+  @override
+  String get requestSent => 'అభ్యర్థన పంపబడింది';
+
+  @override
+  String get requestWaiting => 'మీ అభ్యర్థన యజమాని కోసం ఎదురుచూస్తోంది.';
+
+  @override
+  String get requestRejected => 'యజమాని మీ అభ్యర్థనను అంగీకరించలేదు.';
+
+  @override
+  String get requestCancel => 'నా అభ్యర్థన రద్దు చేయండి';
+
+  @override
+  String get requestCancelledInfo =>
+      'మీరు అభ్యర్థన రద్దు చేశారు. మళ్ళీ పంపవచ్చు.';
+
+  @override
+  String get pendingTitle => 'మీ కోసం ఎదురుచూస్తున్న అభ్యర్థనలు';
+
+  @override
+  String get noPending => 'కొత్త అభ్యర్థనలు లేవు.';
+
+  @override
+  String get accept => 'అంగీకరించండి';
+
+  @override
+  String get reject => 'తిరస్కరించండి';
+
+  @override
+  String get confirmedTitle => 'ఖరారైన ట్రిప్';
+
+  @override
+  String get confirmedHint =>
+      'ఎక్కించుకునే సమయం కోసం ఒకరికొకరు ఫోన్ చేసుకోండి.';
+
+  @override
+  String get call => 'ఫోన్ చేయండి';
+
+  @override
+  String get phoneHidden =>
+      'యజమాని అంగీకరించిన తర్వాతే ఫోన్ నంబర్లు కనిపిస్తాయి.';
+
+  @override
+  String get cancelTrip => 'ట్రిప్ రద్దు చేయండి';
+
+  @override
+  String get cancelTripConfirm =>
+      'ఈ ట్రిప్ రద్దు చేయాలా? ఎదురుచూస్తున్న అభ్యర్థనలు తిరస్కరించబడతాయి.';
+
+  @override
+  String get markCompleted => 'పూర్తయినట్లు గుర్తించండి';
+
+  @override
+  String get yes => 'అవును';
+
+  @override
+  String get no => 'వద్దు';
+
+  @override
+  String get errOwnTrip => 'ఇది మీ స్వంత ట్రిప్.';
+
+  @override
+  String get errTripNotOpen => 'ఈ ట్రిప్ ఇక అభ్యర్థనలు తీసుకోవడం లేదు.';
+
+  @override
+  String get errOverCapacity => 'వాహనంలో సరిపడా ఖాళీ లేదు.';
+
+  @override
+  String get errNotAllowed => 'మీకు ఆ అనుమతి లేదు.';
+
+  @override
+  String get errTripClosed => 'ఈ ట్రిప్ ముగిసింది.';
+
+  @override
+  String get errNotFound => 'ట్రిప్ దొరకలేదు.';
+
+  @override
+  String get youTag => 'మీరు';
+
+  @override
+  String get tripHappenedQ => 'ఈ ట్రిప్ జరిగిందా?';
 }

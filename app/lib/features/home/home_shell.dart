@@ -12,7 +12,10 @@ class HomeShell extends StatelessWidget {
     final l = AppLocalizations.of(context);
     return Scaffold(
       body: shell,
-      bottomNavigationBar: NavigationBar(
+      // Labels are short; clamp the phone's text size here so they never wrap or overlap.
+      bottomNavigationBar: MediaQuery.withClampedTextScaling(
+        maxScaleFactor: 1.1,
+        child: NavigationBar(
         selectedIndex: shell.currentIndex,
         onDestinationSelected: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
         destinations: [
@@ -26,6 +29,7 @@ class HomeShell extends StatelessWidget {
           NavigationDestination(icon: const Icon(Icons.receipt_long_outlined, size: 28),
               selectedIcon: const Icon(Icons.receipt_long, size: 28), label: l.navMySales),
         ],
+        ),
       ),
     );
   }

@@ -26,7 +26,16 @@
   "stateTS": "Telangana",
   "useMyLocation": "Use my location",
   "locationSaved": "Location saved ({lat}, {lng})",
-  "@locationSaved": {"placeholders": {"lat": {"type": "String"}, "lng": {"type": "String"}}},
+  "@locationSaved": {
+    "placeholders": {
+      "lat": {
+        "type": "String"
+      },
+      "lng": {
+        "type": "String"
+      }
+    }
+  },
   "locationDenied": "Location permission denied. You can still type your village.",
   "locationOff": "Location is turned off. Turn it on, or just type your village.",
   "locationFailed": "Could not get location. You can still type your village.",
@@ -47,10 +56,173 @@
   "navPooling": "Pooling",
   "navMySales": "My Sales",
   "comingInModule": "Coming in Module {n}",
-  "@comingInModule": {"placeholders": {"n": {"type": "int"}}},
+  "@comingInModule": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "homeGreeting": "Namaste, {name}!",
-  "@homeGreeting": {"placeholders": {"name": {"type": "String"}}},
+  "@homeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "yourCrops": "Your crops",
   "settingsTitle": "Settings",
-  "signOut": "Sign out"
+  "signOut": "Sign out",
+  "poolTitle": "Truck pooling",
+  "poolPostTrip": "I have a vehicle / I'm going — post a trip",
+  "poolFindTrip": "Find a shared trip",
+  "poolMyTrips": "My trips",
+  "poolMyRequests": "My requests",
+  "poolNoTrips": "You have not posted any trips yet.",
+  "poolNoRequests": "You have not asked to join any trip yet.",
+  "poolPendingCount": "{n} waiting",
+  "@poolPendingCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tripStatusOpen": "Open",
+  "tripStatusFull": "Full",
+  "tripStatusCompleted": "Completed",
+  "tripStatusCancelled": "Cancelled",
+  "reqStatusPending": "Waiting",
+  "reqStatusAccepted": "Accepted",
+  "reqStatusRejected": "Not accepted",
+  "reqStatusCancelled": "Cancelled",
+  "postTripTitle": "Post a trip",
+  "fieldCrop": "Crop",
+  "fieldMyQuantity": "My quantity (quintals)",
+  "fieldMandi": "Destination mandi",
+  "chooseMandi": "Choose mandi",
+  "searchMandi": "Search mandi or district",
+  "noMandis": "No mandis found.",
+  "fieldDate": "Travel date",
+  "fieldWindow": "Time window",
+  "windowFrom": "From",
+  "windowTo": "To",
+  "fieldPickupVillage": "Pickup village",
+  "fieldVehicleType": "Vehicle",
+  "vehTractor": "Tractor",
+  "vehAuto": "Auto",
+  "vehMiniTruck": "Mini truck",
+  "vehLorry": "Lorry",
+  "vehOther": "Other",
+  "fieldCapacity": "Vehicle capacity (quintals)",
+  "fieldCost": "Vehicle cost (₹) — leave empty if not hired yet",
+  "fieldPhone": "Contact phone",
+  "phoneHint": "Shown only to people on a confirmed trip with you",
+  "fieldNotes": "Notes (optional)",
+  "postTripButton": "Post trip",
+  "tripPosted": "Trip posted",
+  "errQuantity": "Enter a quantity more than 0",
+  "errCapacity": "Enter the vehicle capacity",
+  "errCapacityBelow": "Capacity must be at least your own quantity",
+  "errWindow": "End time must be after start time",
+  "errCost": "Enter cost in whole rupees, or leave empty",
+  "errPhone": "Enter a 10-digit mobile number",
+  "errMandi": "Please choose a mandi",
+  "findRadius": "Pickup within {km} km",
+  "@findRadius": {
+    "placeholders": {
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "findSearch": "Search",
+  "findNoResults": "No matching trips yet. Try another date, a wider distance, or post your own trip.",
+  "findNeedLocation": "Add your location in your profile to see trips near you.",
+  "spaceLeft": "{q} q space left",
+  "@spaceLeft": {
+    "placeholders": {
+      "q": {
+        "type": "String"
+      }
+    }
+  },
+  "yourShare": "Your share about ₹{amount}",
+  "@yourShare": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "costNotFixed": "Vehicle cost not fixed yet",
+  "distanceKm": "{km} km",
+  "@distanceKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "quintals": "{q} q",
+  "@quintals": {
+    "placeholders": {
+      "q": {
+        "type": "String"
+      }
+    }
+  },
+  "tripTitle": "Trip",
+  "tripPostedBy": "Posted by {name}",
+  "@tripPostedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "membersTitle": "On this trip",
+  "colName": "Name",
+  "colQuantity": "Quantity",
+  "colPickup": "Pickup",
+  "colShare": "Share (₹)",
+  "costSplitTitle": "Cost split (total ₹{total})",
+  "@costSplitTitle": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "ownerTag": "owner",
+  "requestTitle": "Ask to join",
+  "requestMessage": "Message (optional)",
+  "requestSend": "Send request",
+  "requestSent": "Request sent",
+  "requestWaiting": "Your request is waiting for the owner.",
+  "requestRejected": "The owner did not accept your request.",
+  "requestCancel": "Cancel my request",
+  "requestCancelledInfo": "You cancelled your request. You can send it again.",
+  "pendingTitle": "Requests waiting for you",
+  "noPending": "No new requests.",
+  "accept": "Accept",
+  "reject": "Reject",
+  "confirmedTitle": "Confirmed trip",
+  "confirmedHint": "Call each other to fix the exact pickup time.",
+  "call": "Call",
+  "phoneHidden": "Phone numbers are shared only after the owner accepts.",
+  "cancelTrip": "Cancel trip",
+  "cancelTripConfirm": "Cancel this trip? Pending requests will be turned down.",
+  "markCompleted": "Mark as completed",
+  "yes": "Yes",
+  "no": "No",
+  "errOwnTrip": "This is your own trip.",
+  "errTripNotOpen": "This trip is no longer taking requests.",
+  "errOverCapacity": "Not enough space left in the vehicle.",
+  "errNotAllowed": "You are not allowed to do that.",
+  "errTripClosed": "This trip is closed.",
+  "errNotFound": "Trip not found.",
+  "youTag": "you",
+  "tripHappenedQ": "Did this trip happen?"
 }

@@ -9,6 +9,10 @@ import '../features/home/home_page.dart';
 import '../features/home/home_shell.dart';
 import '../features/home/placeholder_page.dart';
 import '../features/home/settings_screen.dart';
+import '../features/pooling/find_trips_screen.dart';
+import '../features/pooling/pooling_home.dart';
+import '../features/pooling/post_trip_screen.dart';
+import '../features/pooling/trip_detail_screen.dart';
 import '../features/profile/profile_setup_screen.dart';
 
 abstract class Routes {
@@ -75,7 +79,23 @@ final routerProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(routes: [tab(Routes.home, const HomePage())]),
           StatefulShellBranch(routes: [tab(Routes.compare, const PlaceholderPage(module: 4))]),
           StatefulShellBranch(routes: [tab(Routes.mandis, const PlaceholderPage(module: 3))]),
-          StatefulShellBranch(routes: [tab(Routes.pooling, const PlaceholderPage(module: 8))]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: Routes.pooling,
+              pageBuilder: (_, _) => const NoTransitionPage(child: PoolingHome()),
+              routes: [
+                GoRoute(path: 'post', builder: (_, _) => const PostTripScreen()),
+                GoRoute(path: 'find', builder: (_, _) => const FindTripsScreen()),
+                GoRoute(
+                  path: 'trip/:id',
+                  builder: (_, s) => TripDetailScreen(
+                    tripId: int.parse(s.pathParameters['id']!),
+                    myQuantity: s.extra is double ? s.extra as double : null,
+                  ),
+                ),
+              ],
+            ),
+          ]),
           StatefulShellBranch(routes: [tab(Routes.sales, const PlaceholderPage(module: 5))]),
         ],
       ),

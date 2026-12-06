@@ -248,7 +248,7 @@ void main() {
     await t.tap(find.byKey(const Key('latest-cotton-Bunny-FAQ')));
     await t.pumpAndSettle();
     await t.scrollUntilVisible(find.byKey(const Key('empty-state')), -200, scrollable: detailList());
-    expect(find.text('No prices for this variety in the last 30 days.'), findsOneWidget);
+    expect(find.text('No cotton prices at Guntur in the last 30 days.'), findsOneWidget);
   });
 
   testWidgets('no location: banner, prices still listed', (t) async {

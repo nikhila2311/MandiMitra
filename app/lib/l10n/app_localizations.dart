@@ -1091,12 +1091,6 @@ abstract class AppLocalizations {
   /// **'Line = modal price · shaded band = min–max'**
   String get chartLegend;
 
-  /// No description provided for @chartEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No prices for this variety in the last 30 days.'**
-  String get chartEmpty;
-
   /// No description provided for @chartTapHint.
   ///
   /// In en, this message translates to:
@@ -1216,6 +1210,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No internet — showing saved prices. Refreshing needs an internet connection.'**
   String get refreshNeedsInternet;
+
+  /// No description provided for @chartEmptyFor.
+  ///
+  /// In en, this message translates to:
+  /// **'No {crop} prices at {mandi} in the last 30 days.'**
+  String chartEmptyFor(String crop, String mandi);
+
+  /// No description provided for @chipNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'no data'**
+  String get chipNoData;
 }
 
 class _AppLocalizationsDelegate

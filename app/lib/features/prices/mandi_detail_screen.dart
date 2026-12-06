@@ -23,8 +23,12 @@ class MandiDetailScreen extends ConsumerStatefulWidget {
 }
 
 class _MandiDetailScreenState extends ConsumerState<MandiDetailScreen> {
-  late String crop = widget.args?.crop ?? ref.read(currentCropProvider);
-  late String? variety = widget.args?.variety;
+  /// Crop the farmer came with (from the list / home / their profile order).
+  late final String preferredCrop = widget.args?.crop ?? ref.read(currentCropProvider);
+
+  /// Set once the farmer taps a crop / variety / table row here.
+  String? _crop;
+  String? _variety;
 
   @override
   Widget build(BuildContext context) {
@@ -38,9 +42,14 @@ class _MandiDetailScreenState extends ConsumerState<MandiDetailScreen> {
         ? null
         : MandiInfo.fromRow(rows.first);
 
+    // chart crop: tapped one, else the farmer's crop if it has data here, else the
+    // crop with the most recent price here (never open on an empty chart needlessly)
+    final crop = _crop ?? (latest.hasValue ? pickChartCrop(rows, preferredCrop) : preferredCrop);
+    final variety = _crop != null ? _variety : (crop == widget.args?.crop ? widget.args?.variety : null);
     // chart series: chosen variety, else the most traded one at this mandi for the crop
     final cropRows = rows.where((r) => r.crop == crop).toList();
     final chartVariety = variety ?? (cropRows.isEmpty ? null : cropRows.first.variety);
+    final emptyText = l.chartEmptyFor(cropLabel(l, crop).toLowerCase(), header?.name ?? '');
 
     // offline and nothing saved for this mandi: say so once, skip the chart
     final notSaved = latest.hasError && !latest.hasValue && isNetworkError(latest.error!);
@@ -78,12 +87,14 @@ class _MandiDetailScreenState extends ConsumerState<MandiDetailScreen> {
               ),
               ChipRow<String>(
                 keyPrefix: 'detail-crop',
-                items: kCrops.where((c) => c == crop || rows.any((r) => r.crop == c)).toList(),
+                items: ref.watch(cropOrderProvider),
                 selected: crop,
                 label: (c) => cropLabel(l, c),
+                dimmed: (c) => latest.hasValue && !rows.any((r) => r.crop == c),
+                dimmedSuffix: l.chipNoData,
                 onSelected: (c) => setState(() {
-                  crop = c;
-                  variety = null;
+                  _crop = c;
+                  _variety = null;
                 }),
               ),
               if (chartVariety != null)
@@ -92,12 +103,17 @@ class _MandiDetailScreenState extends ConsumerState<MandiDetailScreen> {
                   items: {...cropRows.map((r) => r.variety), chartVariety}.toList(),
                   selected: chartVariety,
                   label: (v) => v,
-                  onSelected: (v) => setState(() => variety = v),
+                  onSelected: (v) => setState(() {
+                    _crop = crop;
+                    _variety = v;
+                  }),
                 ),
-              if (chartVariety == null)
-                _Empty(l.chartEmpty)
+              if (latest.isLoading && !latest.hasValue)
+                const SizedBox(height: 120, child: Center(child: CircularProgressIndicator()))
+              else if (chartVariety == null)
+                _Empty(emptyText)
               else
-                _ChartSection(q: (mandiId: widget.mandiId, crop: crop, variety: chartVariety)),
+                _ChartSection(q: (mandiId: widget.mandiId, crop: crop, variety: chartVariety), emptyText: emptyText),
               const Divider(height: 24),
               // ---------------- latest prices, all crops
               Padding(
@@ -111,8 +127,8 @@ class _MandiDetailScreenState extends ConsumerState<MandiDetailScreen> {
                 AsyncValue(hasValue: true) => _LatestTable(
                   rows: rows,
                   onPick: (r) => setState(() {
-                    crop = r.crop;
-                    variety = r.variety;
+                    _crop = r.crop;
+                    _variety = r.variety;
                   }),
                 ),
                 AsyncValue(:final error?) => ErrorRetry(
@@ -297,8 +313,9 @@ class _LatestTable extends StatelessWidget {
 }
 
 class _ChartSection extends ConsumerStatefulWidget {
-  const _ChartSection({required this.q});
+  const _ChartSection({required this.q, required this.emptyText});
   final HistoryQuery q;
+  final String emptyText;
 
   @override
   ConsumerState<_ChartSection> createState() => _ChartSectionState();
@@ -318,7 +335,7 @@ class _ChartSectionState extends ConsumerState<_ChartSection> {
     final l = AppLocalizations.of(context);
     final h = ref.watch(historyProvider(widget.q));
     return switch (h) {
-      AsyncValue(:final value?) when value.value.isEmpty => _Empty(l.chartEmpty),
+      AsyncValue(:final value?) when value.value.isEmpty => _Empty(widget.emptyText),
       AsyncValue(:final value?) => _chart(context, value.value),
       AsyncValue(:final error?) when isNetworkError(error) => _NotSaved(
         text: l.chartNotCached,

@@ -106,18 +106,33 @@ class CachedBanner extends StatelessWidget {
 /// Horizontal row of large single-choice chips; the selected chip is scrolled into view.
 class ChipRow<T> extends StatefulWidget {
   const ChipRow({super.key, required this.items, required this.selected, required this.label,
-      required this.onSelected, this.keyPrefix = 'chip'});
+      required this.onSelected, this.keyPrefix = 'chip', this.dimmed, this.dimmedSuffix});
   final List<T> items;
   final T selected;
   final String Function(T) label;
   final ValueChanged<T> onSelected;
   final String keyPrefix;
 
+  /// Items shown greyed with [dimmedSuffix] (e.g. "no data"); still tappable.
+  final bool Function(T)? dimmed;
+  final String? dimmedSuffix;
+
   @override
   State<ChipRow<T>> createState() => _ChipRowState<T>();
 }
 
 class _ChipRowState<T> extends State<ChipRow<T>> {
+  bool _isDim(T item) => widget.dimmed?.call(item) ?? false;
+
+  Widget _label(T item) {
+    final text = widget.label(item);
+    if (!_isDim(item)) return Text(text);
+    final suffix = widget.dimmedSuffix == null ? '' : ' · ${widget.dimmedSuffix}';
+    // grey 0xFF616161 on white = 6.2:1, still readable
+    return Text('$text$suffix',
+        style: item == widget.selected ? null : const TextStyle(color: Color(0xFF616161), fontStyle: FontStyle.italic));
+  }
+
   final _selectedKey = GlobalKey();
   Object? _shown;
 
@@ -149,7 +164,10 @@ class _ChipRowState<T> extends State<ChipRow<T>> {
               key: item == widget.selected ? _selectedKey : null,
               child: ChoiceChip(
                 key: Key('${widget.keyPrefix}-${item ?? 'all'}'),
-                label: Text(widget.label(item)),
+                label: _label(item),
+                side: _isDim(item) && item != widget.selected
+                    ? BorderSide(color: Colors.grey.shade400, width: 1.5)
+                    : null,
                 selected: item == widget.selected,
                 onSelected: (_) => widget.onSelected(item),
               ),

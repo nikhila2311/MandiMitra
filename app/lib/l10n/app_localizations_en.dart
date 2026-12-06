@@ -562,9 +562,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chartLegend => 'Line = modal price · shaded band = min–max';
 
   @override
-  String get chartEmpty => 'No prices for this variety in the last 30 days.';
-
-  @override
   String get chartTapHint => 'Tap a point to see that day\'s prices.';
 
   @override
@@ -643,4 +640,12 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refreshNeedsInternet =>
       'No internet — showing saved prices. Refreshing needs an internet connection.';
+
+  @override
+  String chartEmptyFor(String crop, String mandi) {
+    return 'No $crop prices at $mandi in the last 30 days.';
+  }
+
+  @override
+  String get chipNoData => 'no data';
 }

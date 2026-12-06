@@ -106,6 +106,16 @@ void main() {
     expect(summarize(const <PriceRow>[]).nearest, isNull);
   });
 
+  test('chart crop: the farmer crop if it has data here, else most recent crop here', () {
+    final rows = [
+      priceRow(crop: 'red_chilli', date: DateTime(2026, 12, 4)),
+      priceRow(crop: 'cotton', variety: 'Bunny', date: DateTime(2026, 12, 5)),
+    ];
+    expect(pickChartCrop(rows, 'red_chilli'), 'red_chilli');
+    expect(pickChartCrop(rows, 'paddy'), 'cotton'); // no paddy here -> newest data
+    expect(pickChartCrop(const [], 'paddy'), 'paddy'); // nothing at all -> keep (empty message)
+  });
+
   test('crop order: profile crops first', () {
     expect(orderedCrops(['onion', 'cotton'], ['red_chilli', 'cotton', 'paddy', 'onion']),
         ['onion', 'cotton', 'red_chilli', 'paddy']);

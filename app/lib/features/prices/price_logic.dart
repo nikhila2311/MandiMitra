@@ -143,6 +143,13 @@ List<MandiGroup> groupByMandi(List<PriceRow> rows, PriceSort sort) {
   return [for (final r in order) byId[r.mandiId]!];
 }
 
+/// Which crop the mandi chart opens on: the farmer's crop if this mandi has a
+/// recent price for it, else the crop with the most recent price here.
+String pickChartCrop(List<PriceRow> mandiRows, String preferred) {
+  if (mandiRows.isEmpty || mandiRows.any((r) => r.crop == preferred)) return preferred;
+  return mandiRows.reduce((a, b) => b.arrivalDate.isAfter(a.arrivalDate) ? b : a).crop;
+}
+
 /// Crop list for the selector: the farmer's crops first (their order), then the rest.
 List<String> orderedCrops(List<String> profileCrops, List<String> all) =>
     [...profileCrops.where(all.contains), ...all.where((c) => !profileCrops.contains(c))];

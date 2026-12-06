@@ -564,9 +564,6 @@ class AppLocalizationsTe extends AppLocalizations {
   String get chartLegend => 'గీత = మోడల్ ధర · రంగు పట్టీ = కనిష్ఠ–గరిష్ఠ';
 
   @override
-  String get chartEmpty => 'ఈ రకానికి గత 30 రోజుల్లో ధరలు లేవు.';
-
-  @override
   String get chartTapHint => 'ఆ రోజు ధరల కోసం గీతపై ఒక చుక్కను తాకండి.';
 
   @override
@@ -645,4 +642,12 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get refreshNeedsInternet =>
       'ఇంటర్నెట్ లేదు — సేవ్ చేసిన ధరలు చూపిస్తున్నాం. రిఫ్రెష్ చేయడానికి ఇంటర్నెట్ కావాలి.';
+
+  @override
+  String chartEmptyFor(String crop, String mandi) {
+    return 'గత 30 రోజుల్లో $mandiలో $crop ధరలు లేవు.';
+  }
+
+  @override
+  String get chipNoData => 'డేటా లేదు';
 }

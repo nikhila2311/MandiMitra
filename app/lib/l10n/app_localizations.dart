@@ -1192,6 +1192,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'MandiMitra needs an internet connection for the first sign-in. Please turn on mobile data or Wi-Fi.'**
   String get errFirstLoginOffline;
+
+  /// No description provided for @mandiNotCached.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices for this mandi aren\'t saved on your phone. Connect to the internet to load them.'**
+  String get mandiNotCached;
+
+  /// No description provided for @chartNotCached.
+  ///
+  /// In en, this message translates to:
+  /// **'The 30-day chart for this variety isn\'t saved on your phone. Connect to the internet to load it.'**
+  String get chartNotCached;
+
+  /// No description provided for @searchNeedsInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'The mandi list isn\'t saved on your phone yet. Connect to the internet once to search mandis.'**
+  String get searchNeedsInternet;
+
+  /// No description provided for @refreshNeedsInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet — showing saved prices. Refreshing needs an internet connection.'**
+  String get refreshNeedsInternet;
 }
 
 class _AppLocalizationsDelegate

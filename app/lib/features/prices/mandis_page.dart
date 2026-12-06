@@ -9,7 +9,7 @@ import '../../l10n/app_localizations.dart';
 import '../auth/session.dart';
 import '../pooling/pooling_logic.dart' show sortMandisByDistance;
 import '../pooling/pooling_models.dart' show Mandi;
-import '../pooling/pooling_providers.dart' show mandisProvider;
+import '../pooling/pooling_providers.dart' show mandiDirectoryProvider;
 import '../pooling/pooling_ui.dart' show pickMandi;
 import 'price_logic.dart';
 import 'price_models.dart';
@@ -36,7 +36,8 @@ class MandisPage extends ConsumerWidget {
       ref.invalidate(varietiesProvider((crop: crop, radiusKm: radius)));
       ref.invalidate(nearbyPricesProvider(q));
       try {
-        await ref.read(nearbyPricesProvider(q).future);
+        final r = await ref.read(nearbyPricesProvider(q).future);
+        if (r.offline && context.mounted) showNotice(context, l.refreshNeedsInternet);
       } catch (_) {}
     }
 
@@ -196,7 +197,8 @@ class MandiSearchBox extends ConsumerWidget {
   Future<void> _open(BuildContext context, WidgetRef ref) async {
     final l = AppLocalizations.of(context);
     try {
-      final all = await ref.read(mandisProvider.future);
+      // saved list on the phone (refetched at most daily) -> works offline
+      final all = (await ref.read(mandiDirectoryProvider.future)).mandis;
       final o = ref.read(originProvider).value;
       if (!context.mounted) return;
       final m = await pickMandi(context, sortMandisByDistance(all, o?.$1, o?.$2), lat: o?.$1, lng: o?.$2);
@@ -204,9 +206,9 @@ class MandiSearchBox extends ConsumerWidget {
       final km = m.locationVerified && o != null ? haversineKm(o.$1, o.$2, m.lat!, m.lng!) : null;
       context.push('${Routes.mandis}/mandi/${m.id}', extra: MandiDetailArgs.fromMandi(m, crop: crop, distanceKm: km));
     } catch (e) {
-      ref.invalidate(mandisProvider);
+      ref.invalidate(mandiDirectoryProvider);
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(friendlyError(l, e))));
+        showNotice(context, isNetworkError(e) ? l.searchNeedsInternet : friendlyError(l, e));
       }
     }
   }

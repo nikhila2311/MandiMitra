@@ -627,4 +627,20 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errFirstLoginOffline =>
       'MandiMitra needs an internet connection for the first sign-in. Please turn on mobile data or Wi-Fi.';
+
+  @override
+  String get mandiNotCached =>
+      'Prices for this mandi aren\'t saved on your phone. Connect to the internet to load them.';
+
+  @override
+  String get chartNotCached =>
+      'The 30-day chart for this variety isn\'t saved on your phone. Connect to the internet to load it.';
+
+  @override
+  String get searchNeedsInternet =>
+      'The mandi list isn\'t saved on your phone yet. Connect to the internet once to search mandis.';
+
+  @override
+  String get refreshNeedsInternet =>
+      'No internet — showing saved prices. Refreshing needs an internet connection.';
 }

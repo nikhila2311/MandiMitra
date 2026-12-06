@@ -114,8 +114,14 @@ class FakePooling implements PoolingRepository {
     if (failWith != null) throw failWith!;
   }
 
+  Object? mandisFailWith;
+  int mandisCalls = 0;
   @override
-  Future<List<Mandi>> mandis() async => mandisValue;
+  Future<List<Mandi>> mandis() async {
+    mandisCalls++;
+    if (mandisFailWith != null) throw mandisFailWith!;
+    return mandisValue;
+  }
   @override
   Future<PoolingOverview> overview(String userId) async {
     _check();

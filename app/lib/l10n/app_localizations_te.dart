@@ -629,4 +629,20 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get errFirstLoginOffline =>
       'మొదటిసారి సైన్ ఇన్ చేయడానికి ఇంటర్నెట్ కావాలి. మొబైల్ డేటా లేదా Wi-Fi ఆన్ చేయండి.';
+
+  @override
+  String get mandiNotCached =>
+      'ఈ మండీ ధరలు మీ ఫోన్‌లో సేవ్ కాలేదు. వాటిని చూడటానికి ఇంటర్నెట్‌కు కనెక్ట్ అవ్వండి.';
+
+  @override
+  String get chartNotCached =>
+      'ఈ రకం 30 రోజుల చార్ట్ మీ ఫోన్‌లో సేవ్ కాలేదు. చూడటానికి ఇంటర్నెట్‌కు కనెక్ట్ అవ్వండి.';
+
+  @override
+  String get searchNeedsInternet =>
+      'మండీల జాబితా ఇంకా మీ ఫోన్‌లో సేవ్ కాలేదు. మండీలు వెతకడానికి ఒకసారి ఇంటర్నెట్‌కు కనెక్ట్ అవ్వండి.';
+
+  @override
+  String get refreshNeedsInternet =>
+      'ఇంటర్నెట్ లేదు — సేవ్ చేసిన ధరలు చూపిస్తున్నాం. రిఫ్రెష్ చేయడానికి ఇంటర్నెట్ కావాలి.';
 }

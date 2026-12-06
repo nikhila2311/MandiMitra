@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -12,8 +14,53 @@ final poolingChangesProvider = StreamProvider.autoDispose<int>(
   (ref) => ref.watch(poolingRepositoryProvider).changes(),
 );
 
+/// Full mandi list, kept on the phone so mandi search works offline.
+/// Used from the phone for up to [kMandiListMaxAge]; then refetched when online
+/// (falls back to the saved copy if the fetch fails).
+const kMandiListMaxAge = Duration(days: 1);
+const _mandiListKey = 'mandi_list_v1';
+
+class MandiDirectory {
+  const MandiDirectory(this.mandis, this.savedAt, {this.offline = false});
+  final List<Mandi> mandis;
+  final DateTime savedAt;
+
+  /// Fetch failed; [mandis] is the saved copy.
+  final bool offline;
+}
+
+final mandiDirectoryProvider = FutureProvider<MandiDirectory>((ref) async {
+  final prefs = ref.watch(sharedPrefsProvider);
+  final now = ref.read(clockProvider)();
+  MandiDirectory? saved;
+  final raw = prefs.getString(_mandiListKey);
+  if (raw != null) {
+    try {
+      final m = jsonDecode(raw) as Map<String, dynamic>;
+      saved = MandiDirectory(
+        [for (final j in m['data'] as List) Mandi.fromJson(j as Map<String, dynamic>)],
+        DateTime.parse(m['at'] as String),
+      );
+    } catch (_) {}
+  }
+  if (saved != null && saved.mandis.isNotEmpty && now.difference(saved.savedAt) < kMandiListMaxAge) return saved;
+  try {
+    final fresh = await ref.read(poolingRepositoryProvider).mandis();
+    await prefs.setString(_mandiListKey, jsonEncode({
+      'at': now.toIso8601String(),
+      'data': [for (final m in fresh) m.toJson()],
+    }));
+    return MandiDirectory(fresh, now);
+  } catch (e) {
+    if (saved != null && saved.mandis.isNotEmpty) {
+      return MandiDirectory(saved.mandis, saved.savedAt, offline: true);
+    }
+    rethrow;
+  }
+});
+
 final mandisProvider = FutureProvider<List<Mandi>>(
-  (ref) => ref.watch(poolingRepositoryProvider).mandis(),
+  (ref) async => (await ref.watch(mandiDirectoryProvider.future)).mandis,
 );
 
 final poolingOverviewProvider = FutureProvider.autoDispose<PoolingOverview>((ref) async {

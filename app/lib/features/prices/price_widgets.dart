@@ -161,6 +161,17 @@ class _ChipRowState<T> extends State<ChipRow<T>> {
   }
 }
 
+/// Short message at the bottom of the screen (e.g. "this needs internet").
+void showNotice(BuildContext context, String text) {
+  ScaffoldMessenger.of(context)
+    ..hideCurrentSnackBar()
+    ..showSnackBar(SnackBar(
+      key: const Key('notice'),
+      content: Text(text, style: const TextStyle(fontSize: 16)),
+      duration: const Duration(seconds: 4),
+    ));
+}
+
 class ErrorRetry extends StatelessWidget {
   const ErrorRetry({super.key, required this.message, required this.onRetry});
   final String message;

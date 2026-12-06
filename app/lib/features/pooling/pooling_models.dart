@@ -49,6 +49,11 @@ class Mandi {
         geocodeStatus: j['geocode_status'] as String?,
       );
 
+  Map<String, dynamic> toJson() => {
+        'id': id, 'name': name, 'district': district, 'state': state,
+        'lat': lat, 'lng': lng, 'geocode_status': geocodeStatus,
+      };
+
   String get label => '$name ($district)';
 }
 

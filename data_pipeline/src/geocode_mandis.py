@@ -85,6 +85,29 @@ class Nominatim:
         return self.cache[q]
 
 
+def _search_many(self, q: str, limit: int = 5) -> list[dict]:
+    """Up to `limit` hits (same rate limit + disk cache as search())."""
+    key = f"{q}|limit={limit}"
+    if key in self.cache:
+        return self.cache[key]
+    wait = 1.1 - (time.monotonic() - self.last)
+    if wait > 0:
+        time.sleep(wait)
+    r = self.s.get(URL, params={"q": q, "format": "jsonv2", "addressdetails": 1,
+                                "limit": limit, "countrycodes": "in"}, timeout=30)
+    self.last = time.monotonic()
+    r.raise_for_status()
+    self.cache[key] = [{"lat": float(h["lat"]), "lng": float(h["lon"]), "address": h.get("address", {}),
+                        "display_name": h.get("display_name"), "name": h.get("name"),
+                        "type": h.get("type")} for h in (r.json() or [])]
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    CACHE_FILE.write_text(json.dumps(self.cache, ensure_ascii=False, indent=0), "utf-8")
+    return self.cache[key]
+
+
+Nominatim.search_many = _search_many
+
+
 def geocode_one(nom: Nominatim, m: dict) -> tuple[float | None, float | None, str]:
     best = None
     for q in queries(m["name"], m["district"], m["state"]):

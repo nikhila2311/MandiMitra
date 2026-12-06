@@ -116,9 +116,9 @@ Each module has: **Goal → Build → Done when (tests)**. Do not start the next
 ### Module 3 — Price explorer
 - **Build:** Pick crop → list of nearby mandis with today's modal/min/max price and distance; mandi detail page with a 30-day price chart; cache last results for offline use.
 - **Done when:**
-  - [ ] Prices shown match the DB for a chosen crop + mandi.
-  - [ ] Chart shows correct 30-day history.
-  - [ ] Airplane mode → last prices still visible with "last updated" time.
+  - [x] Prices shown match the DB for a chosen crop + mandi.
+  - [x] Chart shows correct 30-day history.
+  - [x] Airplane mode → last prices still visible with "last updated" time.
 
 ### Module 4 — Net-profit comparator ⭐ core
 - **Build:**

@@ -22,18 +22,19 @@ def _clean(s: str) -> str:
     return re.sub(r"[^a-z]", "", s)
 
 
-def district_matches(expected: str, address: dict) -> bool | None:
-    """True/False if Nominatim gave a district-level name, None if it gave none."""
+def district_matches(expected: str, address: dict, also=()) -> bool | None:
+    """True/False if Nominatim gave a district-level name, None if it gave none.
+    `also`: other acceptable names (OSM spellings, districts split from `expected`)."""
     cands = [address.get(k) for k in ("state_district", "county", "district", "city_district")]
     cands = [_clean(c) for c in cands if c]
     if not cands:
         return None
-    e = _clean(expected)
-    return any(e and c and (e in c or c in e or SequenceMatcher(None, e, c).ratio() >= 0.8)
-               for c in cands)
+    exps = [e for e in (_clean(x) for x in (expected, *also)) if e]
+    return any(c and (e in c or c in e or SequenceMatcher(None, e, c).ratio() >= 0.8)
+               for c in cands for e in exps)
 
 
-def sanity_status(lat, lng, address: dict | None, district: str) -> str:
+def sanity_status(lat, lng, address: dict | None, district: str, also=()) -> str:
     """'ok' or 'needs_review' for a geocode hit."""
     if lat is None or lng is None or not in_apts(lat, lng):
         return "needs_review"
@@ -41,7 +42,7 @@ def sanity_status(lat, lng, address: dict | None, district: str) -> str:
     st = (address.get("state") or "").lower()
     if st and st not in STATE_NAMES:
         return "needs_review"
-    if district_matches(district, address) is False:
+    if district_matches(district, address, also) is False:
         return "needs_review"
     return "ok"
 

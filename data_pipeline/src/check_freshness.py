@@ -1,5 +1,5 @@
-"""Step 1 gate (fast version): one small page per state from the variety-wise
-resource. Reports latest arrival_date and commodity names seen."""
+"""Step 1 gate (fast version): one page per state from the variety-wise
+resource, newest first. Reports latest arrival_date and commodity names seen."""
 import re
 import sys
 from collections import Counter
@@ -18,7 +18,7 @@ def main() -> int:
     recs, failed = [], []
     for st in STATES:
         try:
-            d = fetch({"State": st}, 0, 100)
+            d = fetch({"State": st}, 0, 500, {"Arrival_Date": "desc"})
             rs = [{k.lower(): v for k, v in r.items()} for r in d.get("records") or []]
             print(f"{st}: {len(rs)} records on page (total={d.get('total')})")
             recs += rs

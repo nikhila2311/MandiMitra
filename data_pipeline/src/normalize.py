@@ -47,13 +47,24 @@ def parse_price(value) -> float | None:
 
 def norm_name(value) -> str:
     """Trim, collapse whitespace, tidy brackets, capitalise each letter run
-    ('  guntur  ' -> 'Guntur', 'hyderabad (f&v)' -> 'Hyderabad (F&V)')."""
+    ('  guntur  ' -> 'Guntur', 'hyderabad (f&v)' -> 'Hyderabad (F&V)').
+    Short all-caps acronyms (2-4 letters) are kept: 'NTR', 'SPSR Nellore'."""
     if value is None:
         return ""
     s = _WS.sub(" ", str(value)).strip()
     s = re.sub(r"\s*\(\s*", " (", s)
     s = re.sub(r"\s*\)", ")", s).strip()
-    return re.sub(r"[A-Za-z]+", lambda m: m[0].capitalize(), s)
+    return re.sub(r"[A-Za-z]+", lambda m: m[0] if m[0].isupper() and 2 <= len(m[0]) <= 4
+                  else m[0].capitalize(), s)
+
+
+_APMC = re.compile(r"[\s(]*\bAPMC\b\)?\s*$", re.I)
+
+
+def norm_market(value) -> str:
+    """Market name without the trailing 'APMC' Agmarknet now appends
+    ('Kurnool APMC' -> 'Kurnool'), so old and new rows map to one mandi."""
+    return norm_name(_APMC.sub("", str(value or "")))
 
 
 def _squash(value) -> str:
@@ -97,7 +108,7 @@ def normalize_record(raw: dict) -> tuple[dict | None, str | None]:
     modal = parse_price(_get(raw, "modal_price"))
     if not modal:
         return None, "no_modal_price"
-    market = norm_name(_get(raw, "market"))
+    market = norm_market(_get(raw, "market"))
     district = norm_name(_get(raw, "district"))
     if not market or not district:
         return None, "no_market"

@@ -37,35 +37,57 @@ def count(sb: Client, table: str) -> int:
     return sb.table(table).select("id", count="exact").limit(1).execute().count
 
 
+def sync_crops(sb: Client) -> None:
+    """Make crops.agmarknet_names match crops.py (code is the source of truth)."""
+    from crops import CROPS
+    sb.table("crops").upsert([{"canonical_name": c, "agmarknet_names": names}
+                              for c, names in CROPS.items()],
+                             on_conflict="canonical_name").execute()
+
+
 def crop_ids(sb: Client) -> dict[str, int]:
     return {r["canonical_name"]: r["id"] for r in select_all(sb, "crops", "id,canonical_name")}
 
 
+def mandi_keys(sb: Client) -> dict[tuple, int]:
+    """(name, district, state) -> mandi id, including mandi_aliases (old district
+    spellings of merged mandis), so history rows never re-create a duplicate."""
+    ids = {(r["name"], r["district"], r["state"]): r["id"]
+           for r in select_all(sb, "mandis", "id,name,district,state")}
+    for a in select_all(sb, "mandi_aliases", "id,name,district,state,mandi_id"):
+        ids.setdefault((a["name"], a["district"], a["state"]), a["mandi_id"])
+    return ids
+
+
 def ensure_mandis(sb: Client, keys: set[tuple]) -> dict[tuple, int]:
     """Insert unseen (name, district, state) as pending; return key -> id."""
-    def load():
-        return {(r["name"], r["district"], r["state"]): r["id"]
-                for r in select_all(sb, "mandis", "id,name,district,state")}
-    ids = load()
+    ids = mandi_keys(sb)
     new = [{"name": n, "district": d, "state": s, "geocode_status": "pending"}
            for (n, d, s) in sorted(keys - ids.keys())]
     for i in range(0, len(new), CHUNK):
         sb.table("mandis").upsert(new[i:i + CHUNK], on_conflict="name,district,state",
                                   ignore_duplicates=True).execute()
-    return load() if new else ids
+    return mandi_keys(sb) if new else ids
+
+
+def price_payload(rows: list[dict], cids: dict, mids: dict, source: str, fetched: str) -> list[dict]:
+    """DB rows, one per unique key: two source spellings of one mandi (old/new
+    district) can map to the same mandi_id - last one wins, like normalize.dedupe."""
+    out = {}
+    for r in rows:
+        p = {"mandi_id": mids[r["mandi"]], "crop_id": cids[r["crop"]], "variety": r["variety"],
+             "grade": r["grade"], "arrival_date": r["arrival_date"], "min_price": r["min_price"],
+             "max_price": r["max_price"], "modal_price": r["modal_price"], "source": source,
+             "fetched_at": fetched}
+        out[(p["mandi_id"], p["crop_id"], p["variety"], p["grade"], p["arrival_date"])] = p
+    return list(out.values())
 
 
 def upsert_prices(sb: Client, rows: list[dict], source: str) -> int:
     """rows are normalize.py rows. Returns number of rows sent."""
     cids = crop_ids(sb)
     mids = ensure_mandis(sb, {r["mandi"] for r in rows})
-    fetched = now_iso()
-    payload = [{
-        "mandi_id": mids[r["mandi"]], "crop_id": cids[r["crop"]], "variety": r["variety"],
-        "grade": r["grade"], "arrival_date": r["arrival_date"], "min_price": r["min_price"],
-        "max_price": r["max_price"], "modal_price": r["modal_price"], "source": source,
-        "fetched_at": fetched,
-    } for r in rows]
+    payload = price_payload(rows, cids, mids, source, now_iso())
     for i in range(0, len(payload), CHUNK):
         sb.table("prices").upsert(payload[i:i + CHUNK],
                                   on_conflict="mandi_id,crop_id,variety,grade,arrival_date").execute()

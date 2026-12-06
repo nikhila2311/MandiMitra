@@ -5,10 +5,10 @@ from datetime import date, timedelta
 
 from config import RES_CURRENT, RES_VARIETY, STATES
 from crops import CROPS
-from datagov import iter_records, make_fetcher
+from datagov import api_date, iter_records, make_fetcher
+from normalize import map_commodity
 
 log = logging.getLogger("sources")
-VARIETY_DATE_FORMATS = ("%d/%m/%Y", "%Y-%m-%d")  # API's filter format is undocumented
 
 
 class SourceDown(RuntimeError):
@@ -27,20 +27,17 @@ def _collect(fetch, filters: dict) -> list[dict]:
 
 
 def fetch_variety(api_key: str, dates: list[date], fetcher=None) -> list[dict]:
-    """Per (state, commodity, date). Tries the second date format only if the
-    first one returns nothing at all."""
+    """One query per (state, arrival date) - a state-day is a few hundred records
+    across all commodities - then keep only our crops locally."""
     fetch = fetcher or make_fetcher(api_key, RES_VARIETY)
-    for fmt in VARIETY_DATE_FORMATS:
-        out = []
-        for st in STATES:
-            for com in all_commodity_names():
-                for d in dates:
-                    out += _collect(fetch, {"State": st, "Commodity": com,
-                                            "Arrival_Date": d.strftime(fmt)})
-        log.info("variety resource (date fmt %s): %d records", fmt, len(out))
-        if out:
-            return out
-    return []
+    out = []
+    for st in STATES:
+        for d in dates:
+            recs = _collect(fetch, {"State": st, "Arrival_Date": api_date(d)})
+            ours = [r for r in recs if map_commodity(r.get("Commodity", r.get("commodity")))]
+            log.info("variety %s %s: %d records, %d for our crops", st, d, len(recs), len(ours))
+            out += ours
+    return out
 
 
 def fetch_current(api_key: str, fetcher=None) -> list[dict]:

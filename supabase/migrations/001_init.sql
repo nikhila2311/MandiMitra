@@ -62,11 +62,12 @@ create policy "public read crops"  on public.crops  for select to anon, authenti
 drop policy if exists "public read prices" on public.prices;
 create policy "public read prices" on public.prices for select to anon, authenticated using (true);
 
--- Seed crops (PROVISIONAL Agmarknet names; freshness check could not reach the API)
+-- Seed crops (Agmarknet names confirmed from live data 2026-12-06; fetch_prices.py
+-- also syncs this table from data_pipeline/src/crops.py on every run)
 insert into public.crops (canonical_name, agmarknet_names) values
-  ('red_chilli', array['Dry Chillies']),
+  ('red_chilli', array['Dry Chillies','Chili Red']),
   ('cotton', array['Cotton']),
-  ('paddy', array['Paddy(Dhan)(Common)']),
+  ('paddy', array['Paddy(Common)','Paddy(Dhan)(Common)']),
   ('groundnut', array['Groundnut']),
   ('tomato', array['Tomato']),
   ('onion', array['Onion'])

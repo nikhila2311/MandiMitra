@@ -18,6 +18,7 @@ def main(argv=None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     import db
     sb = db.client()
+    db.sync_crops(sb)
     run_id = db.start_run(sb, "fetch_prices")
     try:
         raws, source = fetch_latest(env("DATA_GOV_API_KEY"), args.days)

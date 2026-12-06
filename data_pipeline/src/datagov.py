@@ -6,20 +6,40 @@ import requests
 
 from config import DATA_GOV_BASE
 
-PAGE_SIZE = 100
+PAGE_SIZE = 1000
 TIMEOUT_S = 30
 DELAY_S = 0.5
+API_DATE_FMT = "%d-%m-%Y"   # Arrival_Date filter format (field_exposed: dd-MM-yyyy)
+MAX_WINDOW = 10_000         # offsets past this are not served reliably (Elasticsearch window)
+
+# data.gov.in stalls requests carrying the default python-requests User-Agent until
+# they time out (tested 2026-12-06: plain requests -> ReadTimeout, curl and a browser
+# UA -> HTTP 200). Send a browser-like UA and ask for JSON explicitly.
+HEADERS = {
+    "User-Agent": ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+                   "(KHTML, like Gecko) Chrome/131.0 Safari/537.36"),
+    "Accept": "application/json",
+}
+
+
+def api_date(d) -> str:
+    return d.strftime(API_DATE_FMT)
 
 
 def make_fetcher(api_key: str, resource: str, session: requests.Session | None = None,
                  retries: int = 3, timeout: float = TIMEOUT_S) -> Callable[[dict, int, int], dict]:
     """Return fetch(filters, offset, limit) -> JSON dict for one page."""
     s = session or requests.Session()
+    s.headers.update(HEADERS)
 
-    def fetch(filters: dict, offset: int, limit: int) -> dict:
+    def fetch(filters: dict, offset: int, limit: int, sort: dict | None = None) -> dict:
+        """filters/sort use the API's capitalised field ids (State, District,
+        Commodity, Arrival_Date); sort values are 'asc'/'desc'."""
         params = {"api-key": api_key, "format": "json", "offset": offset, "limit": limit}
         for k, v in filters.items():
             params[f"filters[{k}]"] = v
+        for k, v in (sort or {}).items():
+            params[f"sort[{k}]"] = v
         last_err = None
         for attempt in range(retries):
             try:
@@ -40,13 +60,13 @@ def make_fetcher(api_key: str, resource: str, session: requests.Session | None =
 
 def iter_records(fetch: Callable[[dict, int, int], dict], filters: dict,
                  page_size: int = PAGE_SIZE, delay: float = DELAY_S,
-                 max_pages: int = 10_000, sleep: Callable[[float], None] = time.sleep
-                 ) -> Iterator[dict]:
+                 max_pages: int = 10_000, sleep: Callable[[float], None] = time.sleep,
+                 sort: dict | None = None) -> Iterator[dict]:
     """Yield all records across pages. Stops on a short/empty page, or when
     `total` is reached, or after max_pages (safety)."""
     offset = 0
     for page in range(max_pages):
-        data = fetch(filters, offset, page_size)
+        data = fetch(filters, offset, page_size, sort) if sort else fetch(filters, offset, page_size)
         recs = data.get("records") or []
         yield from recs
         offset += len(recs)

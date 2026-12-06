@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from normalize import (dedupe, map_commodity, norm_name, norm_state, normalize_all,
+from normalize import (dedupe, map_commodity, norm_market, norm_name, norm_state, normalize_all,
                        normalize_record, parse_date, parse_price)
 
 FIX = Path(__file__).parent / "fixtures"
@@ -40,10 +40,20 @@ def test_parse_price(v, exp):
 @pytest.mark.parametrize("s,exp", [
     ("  guntur  ", "Guntur"), ("GUNTUR", "Guntur"), ("East   Godavari", "East Godavari"),
     ("hyderabad(f&v)", "Hyderabad (F&V)"), ("Hyderabad ( F&V )", "Hyderabad (F&V)"),
-    ("m.kavali", "M.Kavali"), (None, ""),
+    ("m.kavali", "M.Kavali"), (None, ""), ("NTR", "NTR"), ("SPSR Nellore", "SPSR Nellore"),
+    ("Dr.B.R.A.Konaseema", "Dr.B.R.A.Konaseema"), ("YSR Kadapa", "YSR Kadapa"),
 ])
 def test_norm_name(s, exp):
     assert norm_name(s) == exp
+
+
+@pytest.mark.parametrize("s,exp", [
+    ("Kurnool APMC", "Kurnool"), ("Puttaparthi  APMC", "Puttaparthi"),
+    ("Mahboob Manison APMC", "Mahboob Manison"), ("Kadapa", "Kadapa"),
+    ("Hyderabad (F&V) APMC", "Hyderabad (F&V)"), ("APMC Road Market", "APMC Road Market"),
+])
+def test_norm_market(s, exp):
+    assert norm_market(s) == exp
 
 
 def test_norm_state():
@@ -56,6 +66,11 @@ def test_commodity_mapping():
     assert map_commodity("Dry Chillies") == "red_chilli"
     assert map_commodity("  dry   chillies ") == "red_chilli"
     assert map_commodity("Cotton") == "cotton"
+    assert map_commodity("Chili Red") == "red_chilli"
+    assert map_commodity("Paddy(Common)") == "paddy"
+    assert map_commodity("Paddy(Dhan)(Common)") == "paddy"
+    for other in ("Green Chilli", "Ground Nut Seed", "Groundnut pods(raw)", "Onion Green"):
+        assert map_commodity(other) is None
     assert map_commodity("Bengal Gram") is None
     assert map_commodity("") is None and map_commodity(None) is None
 
@@ -93,3 +108,19 @@ def test_dedupe_same_record_twice():
     assert dedupe([row, dict(row)]) == [row]
     other = dict(row, grade="Medium")
     assert len(dedupe([row, other])) == 2
+
+
+def test_numeric_prices_and_variety_kept():
+    """Recent API records send prices as numbers, older ones as strings."""
+    base = {"State": "Andhra Pradesh", "District": "Guntur", "Market": "Guntur APMC",
+            "Commodity": "Dry Chillies", "Grade": "FAQ", "Arrival_Date": "04/12/2026"}
+    red, _ = normalize_record({**base, "Variety": "Red", "Min_Price": 17000,
+                               "Max_Price": 28500.0, "Modal_Price": 27500})
+    white, _ = normalize_record({**base, "Variety": "White", "Min_Price": "12000",
+                                 "Max_Price": "16,000", "Modal_Price": "15500"})
+    assert (red["min_price"], red["max_price"], red["modal_price"]) == (17000.0, 28500.0, 27500.0)
+    assert white["modal_price"] == 15500.0 and white["max_price"] == 16000.0
+    assert red["mandi"] == ("Guntur", "Guntur", "Andhra Pradesh")
+    # same mandi/crop/date, different variety -> two rows, both kept
+    rows = dedupe([red, white])
+    assert sorted((r["variety"], r["modal_price"]) for r in rows) == [("Red", 27500.0), ("White", 15500.0)]

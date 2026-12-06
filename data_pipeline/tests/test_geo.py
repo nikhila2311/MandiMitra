@@ -36,3 +36,20 @@ def test_district_fuzzy():
 def test_maps_link():
     assert maps_link(1.5, 2.5) == "https://www.google.com/maps?q=1.5,2.5"
     assert maps_link(None, 2) == ""
+
+
+def test_accepts_osm_spelling_and_split_district():
+    from geocode_mandis import accepted_districts, place_name, queries
+    nellore = {"state": "Andhra Pradesh", "state_district": "Sri Potti Sri Ramulu Nellore District"}
+    assert sanity_status(14.44, 79.98, nellore, "SPSR Nellore",
+                         accepted_districts("SPSR Nellore", "Andhra Pradesh")) == "ok"
+    # history row labelled with the old district, Nominatim gives the new one
+    sury = {"state": "Telangana", "state_district": "Suryapet"}
+    assert sanity_status(17.14, 79.62, sury, "Nalgonda", accepted_districts("Nalgonda", "Telangana")) == "ok"
+    assert sanity_status(17.14, 79.62, sury, "Khammam", accepted_districts("Khammam", "Telangana")) == "needs_review"
+    assert place_name("Excise Colony,RBZ") == "Excise Colony"
+    assert place_name("Guramkonda Sub-Yard Of AMC Valmikipuram") == "Guramkonda"
+    assert place_name("Mahabubnagar (Rythu Bazar)") == "Mahabubnagar"
+    assert place_name("Wanaparthy Town") == "Wanaparthy"
+    assert place_name("Kakinada (Urban)") == "Kakinada"
+    assert "Guntur, Guntur, Andhra Pradesh, India" in queries("Guntur", "Guntur", "Andhra Pradesh")

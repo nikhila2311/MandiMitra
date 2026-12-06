@@ -8,7 +8,6 @@ import '../features/compare/compare_page.dart';
 import '../features/auth/splash_screen.dart';
 import '../features/home/home_page.dart';
 import '../features/home/home_shell.dart';
-import '../features/home/placeholder_page.dart';
 import '../features/home/settings_screen.dart';
 import '../features/pooling/find_trips_screen.dart';
 import '../features/pooling/pooling_home.dart';
@@ -17,6 +16,9 @@ import '../features/pooling/trip_detail_screen.dart';
 import '../features/prices/mandi_detail_screen.dart';
 import '../features/prices/mandis_page.dart';
 import '../features/profile/profile_setup_screen.dart';
+import '../features/sales/check_offer_screen.dart';
+import '../features/sales/my_sales_page.dart';
+import '../features/sales/sale_form_screen.dart';
 
 abstract class Routes {
   static const splash = '/';
@@ -29,6 +31,8 @@ abstract class Routes {
   static const sales = '/sales';
   static const settings = '/settings';
   static const editProfile = '/settings/profile';
+  static const checkOffer = '/check-offer';
+  static const sale = '/sale';
 }
 
 const _entryRoutes = {Routes.splash, Routes.login, Routes.setup};
@@ -77,6 +81,15 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
         ],
       ),
+      GoRoute(
+        path: Routes.checkOffer,
+        builder: (_, s) => CheckOfferScreen(args: s.extra is CheckOfferArgs ? s.extra as CheckOfferArgs : null),
+      ),
+      GoRoute(
+        path: Routes.sale,
+        redirect: (_, s) => s.extra is SaleFormArgs ? null : Routes.sales,
+        builder: (_, s) => SaleFormScreen(args: s.extra! as SaleFormArgs),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => HomeShell(shell: shell),
         branches: [
@@ -118,7 +131,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               ],
             ),
           ]),
-          StatefulShellBranch(routes: [tab(Routes.sales, const PlaceholderPage(module: 5))]),
+          StatefulShellBranch(routes: [tab(Routes.sales, const MySalesPage())]),
         ],
       ),
     ],

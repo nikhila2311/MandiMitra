@@ -6,6 +6,7 @@ import '../../core/crops.dart';
 import '../../core/errors.dart';
 import '../../core/language_toggle.dart';
 import '../../core/locale.dart';
+import '../../core/theme.dart' show appFont;
 import '../../l10n/app_localizations.dart';
 import '../auth/auth_repository.dart';
 import '../auth/session.dart';
@@ -202,7 +203,7 @@ class _ProfileSetupScreenState extends ConsumerState<ProfileSetupScreen> {
                 initialValue: _district,
                 isExpanded: true,
                 menuMaxHeight: 400,
-                style: const TextStyle(fontSize: 20, color: Colors.black),
+                style: appFont(const TextStyle(fontSize: 20, color: Colors.black)),
                 decoration: InputDecoration(labelText: l.districtLabel),
                 items: [
                   for (final d in kDistricts[_state]!)

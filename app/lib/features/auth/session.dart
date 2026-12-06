@@ -7,6 +7,7 @@ import '../../core/config.dart';
 import '../../core/connectivity.dart';
 import '../../core/locale.dart';
 import '../profile/profile.dart';
+import '../sales/sales_local.dart';
 import '../profile/profile_repository.dart';
 import 'auth_repository.dart';
 
@@ -217,6 +218,12 @@ class SessionController extends Notifier<SessionState> {
     }
   }
 
+  /// Sales changes on this phone not yet saved online (sign-out would lose them).
+  int pendingSales() {
+    final uid = state.userId;
+    return uid == null ? 0 : pendingSalesChanges(ref.read(sharedPrefsProvider), uid);
+  }
+
   Future<void> signOut() async {
     final uid = state.userId;
     await ref.read(authRepositoryProvider).signOut();
@@ -225,6 +232,7 @@ class SessionController extends Notifier<SessionState> {
       await prefs.remove(_profileKey(uid)); // shared phones: don't keep someone's profile
       await prefs.remove(_dirtyKey(uid));
       await prefs.remove(_costsDirtyKey(uid));
+      await clearLocalSales(prefs, uid); // synced ones reload at next login
     }
     _stopReconnect();
     if (ref.mounted) state = const SessionState(SessionStatus.signedOut);

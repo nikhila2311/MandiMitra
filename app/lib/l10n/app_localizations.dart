@@ -1732,6 +1732,702 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel'**
   String get cancel;
+
+  /// No description provided for @addSale.
+  ///
+  /// In en, this message translates to:
+  /// **'Add sale'**
+  String get addSale;
+
+  /// No description provided for @allCrops.
+  ///
+  /// In en, this message translates to:
+  /// **'All crops'**
+  String get allCrops;
+
+  /// No description provided for @checkOfferButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Check an offer'**
+  String get checkOfferButton;
+
+  /// No description provided for @checkOfferHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Check a trader\'s offer here'**
+  String get checkOfferHere;
+
+  /// No description provided for @checkOfferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check an offer'**
+  String get checkOfferTitle;
+
+  /// No description provided for @clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clear;
+
+  /// No description provided for @dedCommission.
+  ///
+  /// In en, this message translates to:
+  /// **'Commission'**
+  String get dedCommission;
+
+  /// No description provided for @dedHamali.
+  ///
+  /// In en, this message translates to:
+  /// **'Hamali (loading)'**
+  String get dedHamali;
+
+  /// No description provided for @dedOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get dedOther;
+
+  /// No description provided for @dedWeighing.
+  ///
+  /// In en, this message translates to:
+  /// **'Weighing'**
+  String get dedWeighing;
+
+  /// No description provided for @deductionAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add deduction'**
+  String get deductionAdd;
+
+  /// No description provided for @deductionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Deductions'**
+  String get deductionsTitle;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @diffLessPerQ.
+  ///
+  /// In en, this message translates to:
+  /// **'{per} less per quintal'**
+  String diffLessPerQ(String per);
+
+  /// No description provided for @diffLessTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{per} less per quintal = {total} less for {q} q'**
+  String diffLessTotal(String per, String total, String q);
+
+  /// No description provided for @diffMorePerQ.
+  ///
+  /// In en, this message translates to:
+  /// **'{per} more per quintal'**
+  String diffMorePerQ(String per);
+
+  /// No description provided for @diffMoreTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{per} more per quintal = {total} more for {q} q'**
+  String diffMoreTotal(String per, String total, String q);
+
+  /// No description provided for @diffSame.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the modal price'**
+  String get diffSame;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @gradeDiffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Your grade differs from the reference grade ({grade}). Grade affects price.'**
+  String gradeDiffers(String grade);
+
+  /// No description provided for @homeOfferHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare a trader\'s price with recent mandi prices.'**
+  String get homeOfferHint;
+
+  /// No description provided for @homeOfferQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Got an offer from a trader?'**
+  String get homeOfferQuestion;
+
+  /// No description provided for @markPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as paid'**
+  String get markPaid;
+
+  /// No description provided for @nearbyMedian.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby mandis (50 km): middle price {price} ({count, plural, =1{1 mandi} other{{count} mandis}})'**
+  String nearbyMedian(String price, int count);
+
+  /// No description provided for @nearbyNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No other mandi within 50 km has a recent price.'**
+  String get nearbyNone;
+
+  /// No description provided for @noMandiMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No mandi matches.'**
+  String get noMandiMatch;
+
+  /// No description provided for @noRecentPriceHere.
+  ///
+  /// In en, this message translates to:
+  /// **'No recent price for this variety here'**
+  String get noRecentPriceHere;
+
+  /// No description provided for @noRecentPriceNearby.
+  ///
+  /// In en, this message translates to:
+  /// **'No mandi near you has a recent price for this variety. Choose a mandi to compare.'**
+  String get noRecentPriceNearby;
+
+  /// No description provided for @notSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Not synced yet'**
+  String get notSynced;
+
+  /// No description provided for @notSyncedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 record} other{{count} records}} not synced yet: saved on this phone, will upload when online.'**
+  String notSyncedCount(int count);
+
+  /// No description provided for @offerChecklist.
+  ///
+  /// In en, this message translates to:
+  /// **'Before deciding, check grade, moisture, weighing, deductions and payment terms.'**
+  String get offerChecklist;
+
+  /// No description provided for @offerEnterPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the trader\'s offer to compare.'**
+  String get offerEnterPrice;
+
+  /// No description provided for @offerGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade (optional)'**
+  String get offerGrade;
+
+  /// No description provided for @offerInfoOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'This is price information, not advice. The decision is yours.'**
+  String get offerInfoOnly;
+
+  /// No description provided for @offerMandi.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandi: {name}'**
+  String offerMandi(String name);
+
+  /// No description provided for @offerOfflinePrices.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline: using saved prices.'**
+  String get offerOfflinePrices;
+
+  /// No description provided for @offerPriceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Trader\'s offer (₹ per quintal)'**
+  String get offerPriceLabel;
+
+  /// No description provided for @offerQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity (quintals)'**
+  String get offerQuantity;
+
+  /// No description provided for @overdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get overdue;
+
+  /// No description provided for @overdueCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 sale} other{{count} sales}} with payment overdue'**
+  String overdueCount(int count);
+
+  /// No description provided for @overdueSince.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue since {date}'**
+  String overdueSince(String date);
+
+  /// No description provided for @partPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Record part payment'**
+  String get partPayment;
+
+  /// No description provided for @partPaymentAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount received now'**
+  String get partPaymentAmount;
+
+  /// No description provided for @partPaymentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Part payment'**
+  String get partPaymentTitle;
+
+  /// No description provided for @payPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get payPaid;
+
+  /// No description provided for @payPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial'**
+  String get payPartial;
+
+  /// No description provided for @payPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get payPending;
+
+  /// No description provided for @paymentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get paymentTitle;
+
+  /// No description provided for @pickMandi.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose mandi'**
+  String get pickMandi;
+
+  /// No description provided for @recordOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Record this offer / sale'**
+  String get recordOffer;
+
+  /// No description provided for @refAt.
+  ///
+  /// In en, this message translates to:
+  /// **'at {mandi} ({variety}, {grade})'**
+  String refAt(String mandi, String variety, String grade);
+
+  /// No description provided for @refModal.
+  ///
+  /// In en, this message translates to:
+  /// **'Usual (modal) price: {price}'**
+  String refModal(String price);
+
+  /// No description provided for @refRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest – highest: {range}'**
+  String refRange(String range);
+
+  /// No description provided for @refStale.
+  ///
+  /// In en, this message translates to:
+  /// **'Price from {date}: prices may have changed.'**
+  String refStale(String date);
+
+  /// No description provided for @remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get remove;
+
+  /// No description provided for @saleAmountPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount received so far'**
+  String get saleAmountPaid;
+
+  /// No description provided for @saleBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Still to get: {amount}'**
+  String saleBalance(String amount);
+
+  /// No description provided for @saleCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop'**
+  String get saleCrop;
+
+  /// No description provided for @saleDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date: {date}'**
+  String saleDateLabel(String date);
+
+  /// No description provided for @saleDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes the record from this phone and your account.'**
+  String get saleDeleteBody;
+
+  /// No description provided for @saleDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this record?'**
+  String get saleDeleteTitle;
+
+  /// No description provided for @saleDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment due: {date}'**
+  String saleDue(String date);
+
+  /// No description provided for @saleDueNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment due date (optional)'**
+  String get saleDueNone;
+
+  /// No description provided for @saleEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit record'**
+  String get saleEditTitle;
+
+  /// No description provided for @saleFinalPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Final price (₹ per quintal)'**
+  String get saleFinalPrice;
+
+  /// No description provided for @saleFinalRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the final price'**
+  String get saleFinalRequired;
+
+  /// No description provided for @saleFixErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'Please fix the marked fields.'**
+  String get saleFixErrors;
+
+  /// No description provided for @saleMandiText.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandi not in the list? Type its name'**
+  String get saleMandiText;
+
+  /// No description provided for @saleNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net: {net} ({gross} − {ded} deductions)'**
+  String saleNet(String net, String gross, String ded);
+
+  /// No description provided for @saleNetShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Net {amount}'**
+  String saleNetShort(String amount);
+
+  /// No description provided for @saleNetUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Net: enter quantity and final price'**
+  String get saleNetUnknown;
+
+  /// No description provided for @saleNewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record offer / sale'**
+  String get saleNewTitle;
+
+  /// No description provided for @saleNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get saleNotes;
+
+  /// No description provided for @salePaidInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid amount'**
+  String get salePaidInvalid;
+
+  /// No description provided for @salePaidTooMuch.
+  ///
+  /// In en, this message translates to:
+  /// **'More than the net amount'**
+  String get salePaidTooMuch;
+
+  /// No description provided for @saleQtyRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter quantity in quintals'**
+  String get saleQtyRequired;
+
+  /// No description provided for @saleReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandi price when checked: {price} ({date})'**
+  String saleReference(String price, String date);
+
+  /// No description provided for @saleSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on this phone.'**
+  String get saleSaved;
+
+  /// No description provided for @saleTrader.
+  ///
+  /// In en, this message translates to:
+  /// **'Trader name'**
+  String get saleTrader;
+
+  /// No description provided for @saleTraderPrivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. Only you can see this.'**
+  String get saleTraderPrivate;
+
+  /// No description provided for @saleVariety.
+  ///
+  /// In en, this message translates to:
+  /// **'Variety'**
+  String get saleVariety;
+
+  /// No description provided for @salesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No sales yet. Check an offer or add a sale.'**
+  String get salesEmpty;
+
+  /// No description provided for @salesNoneForFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches this filter.'**
+  String get salesNoneForFilter;
+
+  /// No description provided for @seasonKharif.
+  ///
+  /// In en, this message translates to:
+  /// **'Kharif {year}'**
+  String seasonKharif(String year);
+
+  /// No description provided for @seasonRabi.
+  ///
+  /// In en, this message translates to:
+  /// **'Rabi {year}'**
+  String seasonRabi(String year);
+
+  /// No description provided for @seasonSummer.
+  ///
+  /// In en, this message translates to:
+  /// **'Summer {year}'**
+  String seasonSummer(String year);
+
+  /// No description provided for @seasonPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending dues'**
+  String get seasonPending;
+
+  /// No description provided for @seasonQtySold.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity sold'**
+  String get seasonQtySold;
+
+  /// No description provided for @seasonReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Total received'**
+  String get seasonReceived;
+
+  /// No description provided for @share.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get share;
+
+  /// No description provided for @shareDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get shareDate;
+
+  /// No description provided for @shareFinalPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get shareFinalPrice;
+
+  /// No description provided for @shareIncludeTrader.
+  ///
+  /// In en, this message translates to:
+  /// **'Include trader name'**
+  String get shareIncludeTrader;
+
+  /// No description provided for @shareIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a short summary (WhatsApp etc.).'**
+  String get shareIntro;
+
+  /// No description provided for @shareMandi.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandi'**
+  String get shareMandi;
+
+  /// No description provided for @shareNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net received'**
+  String get shareNet;
+
+  /// No description provided for @shareOfferPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer'**
+  String get shareOfferPrice;
+
+  /// No description provided for @sharePayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get sharePayment;
+
+  /// No description provided for @shareQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get shareQuantity;
+
+  /// No description provided for @shareSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Share summary'**
+  String get shareSummary;
+
+  /// No description provided for @shareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'MandiMitra – sale summary'**
+  String get shareTitle;
+
+  /// No description provided for @stageOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer'**
+  String get stageOffer;
+
+  /// No description provided for @stageSold.
+  ///
+  /// In en, this message translates to:
+  /// **'Sold'**
+  String get stageSold;
+
+  /// No description provided for @syncLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t upload now. Saved on this phone; will retry when online.'**
+  String get syncLater;
+
+  /// No description provided for @syncNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get syncNow;
+
+  /// No description provided for @trendDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days: down {amount}'**
+  String trendDown(String amount);
+
+  /// No description provided for @trendFlat.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days: steady'**
+  String get trendFlat;
+
+  /// No description provided for @trendUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 7 days: up {amount}'**
+  String trendUp(String amount);
+
+  /// No description provided for @unitQ.
+  ///
+  /// In en, this message translates to:
+  /// **'q'**
+  String get unitQ;
+
+  /// No description provided for @verdictBelowTypical.
+  ///
+  /// In en, this message translates to:
+  /// **'Below typical'**
+  String get verdictBelowTypical;
+
+  /// No description provided for @verdictFair.
+  ///
+  /// In en, this message translates to:
+  /// **'Fair or better'**
+  String get verdictFair;
+
+  /// No description provided for @verdictSlightlyBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'Slightly below'**
+  String get verdictSlightlyBelow;
+
+  /// No description provided for @verdictVeryLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Very low: below the lowest price recorded'**
+  String get verdictVeryLow;
+
+  /// No description provided for @netChangedAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Net changed to {amount}. Update amount received to match?'**
+  String netChangedAsk(String amount);
+
+  /// No description provided for @signOutUnsynced.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 sale isn\'t} other{{count} sales aren\'t}} saved online yet. Connect to the internet first, or sign out anyway (they\'ll be deleted).'**
+  String signOutUnsynced(int count);
+
+  /// No description provided for @signOutAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out anyway'**
+  String get signOutAnyway;
 }
 
 class _AppLocalizationsDelegate

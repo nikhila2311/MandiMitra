@@ -7,6 +7,7 @@ import '../../core/language_toggle.dart';
 import '../../core/router.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/session.dart';
+import '../sales/sales_store.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -23,6 +24,40 @@ class SettingsScreen extends ConsumerWidget {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(friendlyError(l, e))));
     }
+  }
+
+  /// Unsynced sales would be lost: try to upload them first, then warn.
+  Future<void> _signOut(BuildContext context, WidgetRef ref) async {
+    final session = ref.read(sessionProvider.notifier);
+    if (session.pendingSales() > 0) {
+      try {
+        await ref.read(salesProvider.notifier).sync().timeout(const Duration(seconds: 10));
+      } catch (_) {/* still offline: warn below */}
+    }
+    final n = session.pendingSales();
+    if (n > 0) {
+      if (!context.mounted) return;
+      final l = AppLocalizations.of(context);
+      final go = await showDialog<bool>(
+        context: context,
+        builder: (c) => AlertDialog(
+          key: const Key('signout-unsynced'),
+          title: Text(l.signOut),
+          content: Text(l.signOutUnsynced(n), style: const TextStyle(fontSize: 17)),
+          actions: [
+            TextButton(key: const Key('signout-cancel'), onPressed: () => Navigator.pop(c, false), child: Text(l.cancel)),
+            FilledButton(
+              key: const Key('signout-anyway'),
+              style: FilledButton.styleFrom(backgroundColor: const Color(0xFFB71C1C), minimumSize: const Size(96, 48)),
+              onPressed: () => Navigator.pop(c, true),
+              child: Text(l.signOutAnyway),
+            ),
+          ],
+        ),
+      );
+      if (go != true) return;
+    }
+    await session.signOut();
   }
 
   @override
@@ -49,7 +84,7 @@ class SettingsScreen extends ConsumerWidget {
           const SizedBox(height: 40),
           OutlinedButton.icon(
             key: const Key('sign-out'),
-            onPressed: () => ref.read(sessionProvider.notifier).signOut(),
+            onPressed: () => _signOut(context, ref),
             icon: const Icon(Icons.logout, size: 26),
             label: Text(l.signOut),
           ),

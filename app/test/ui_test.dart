@@ -30,14 +30,10 @@ void main() {
     await t.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Compare')));
     await t.pumpAndSettle();
     expect(find.text('Compare mandis'), findsOneWidget);
-    for (final (label, module) in [
-      ('My Sales', 5),
-    ]) {
-      await t.tap(find.descendant(
-          of: find.byType(NavigationBar), matching: find.text(label)));
-      await t.pumpAndSettle();
-      expect(find.text('Coming in Module $module'), findsOneWidget, reason: label);
-    }
+    await t.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('My Sales')));
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('season-card')), findsOneWidget);
+    expect(find.byKey(const Key('sales-check-offer')), findsOneWidget);
     await t.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Mandis')));
     await t.pumpAndSettle();
     expect(find.text('Mandi prices'), findsOneWidget);

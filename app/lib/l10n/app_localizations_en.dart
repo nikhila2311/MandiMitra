@@ -974,4 +974,436 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cancel => 'Cancel';
+
+  @override
+  String get addSale => 'Add sale';
+
+  @override
+  String get allCrops => 'All crops';
+
+  @override
+  String get checkOfferButton => 'Check an offer';
+
+  @override
+  String get checkOfferHere => 'Check a trader\'s offer here';
+
+  @override
+  String get checkOfferTitle => 'Check an offer';
+
+  @override
+  String get clear => 'Clear';
+
+  @override
+  String get dedCommission => 'Commission';
+
+  @override
+  String get dedHamali => 'Hamali (loading)';
+
+  @override
+  String get dedOther => 'Other';
+
+  @override
+  String get dedWeighing => 'Weighing';
+
+  @override
+  String get deductionAdd => 'Add deduction';
+
+  @override
+  String get deductionsTitle => 'Deductions';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String diffLessPerQ(String per) {
+    return '$per less per quintal';
+  }
+
+  @override
+  String diffLessTotal(String per, String total, String q) {
+    return '$per less per quintal = $total less for $q q';
+  }
+
+  @override
+  String diffMorePerQ(String per) {
+    return '$per more per quintal';
+  }
+
+  @override
+  String diffMoreTotal(String per, String total, String q) {
+    return '$per more per quintal = $total more for $q q';
+  }
+
+  @override
+  String get diffSame => 'Same as the modal price';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String gradeDiffers(String grade) {
+    return 'Your grade differs from the reference grade ($grade). Grade affects price.';
+  }
+
+  @override
+  String get homeOfferHint =>
+      'Compare a trader\'s price with recent mandi prices.';
+
+  @override
+  String get homeOfferQuestion => 'Got an offer from a trader?';
+
+  @override
+  String get markPaid => 'Mark as paid';
+
+  @override
+  String nearbyMedian(String price, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mandis',
+      one: '1 mandi',
+    );
+    return 'Nearby mandis (50 km): middle price $price ($_temp0)';
+  }
+
+  @override
+  String get nearbyNone => 'No other mandi within 50 km has a recent price.';
+
+  @override
+  String get noMandiMatch => 'No mandi matches.';
+
+  @override
+  String get noRecentPriceHere => 'No recent price for this variety here';
+
+  @override
+  String get noRecentPriceNearby =>
+      'No mandi near you has a recent price for this variety. Choose a mandi to compare.';
+
+  @override
+  String get notSynced => 'Not synced yet';
+
+  @override
+  String notSyncedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count records',
+      one: '1 record',
+    );
+    return '$_temp0 not synced yet: saved on this phone, will upload when online.';
+  }
+
+  @override
+  String get offerChecklist =>
+      'Before deciding, check grade, moisture, weighing, deductions and payment terms.';
+
+  @override
+  String get offerEnterPrice => 'Enter the trader\'s offer to compare.';
+
+  @override
+  String get offerGrade => 'Grade (optional)';
+
+  @override
+  String get offerInfoOnly =>
+      'This is price information, not advice. The decision is yours.';
+
+  @override
+  String offerMandi(String name) {
+    return 'Mandi: $name';
+  }
+
+  @override
+  String get offerOfflinePrices => 'Offline: using saved prices.';
+
+  @override
+  String get offerPriceLabel => 'Trader\'s offer (₹ per quintal)';
+
+  @override
+  String get offerQuantity => 'Quantity (quintals)';
+
+  @override
+  String get overdue => 'Overdue';
+
+  @override
+  String overdueCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sales',
+      one: '1 sale',
+    );
+    return '$_temp0 with payment overdue';
+  }
+
+  @override
+  String overdueSince(String date) {
+    return 'Overdue since $date';
+  }
+
+  @override
+  String get partPayment => 'Record part payment';
+
+  @override
+  String get partPaymentAmount => 'Amount received now';
+
+  @override
+  String get partPaymentTitle => 'Part payment';
+
+  @override
+  String get payPaid => 'Paid';
+
+  @override
+  String get payPartial => 'Partial';
+
+  @override
+  String get payPending => 'Pending';
+
+  @override
+  String get paymentTitle => 'Payment';
+
+  @override
+  String get pickMandi => 'Choose mandi';
+
+  @override
+  String get recordOffer => 'Record this offer / sale';
+
+  @override
+  String refAt(String mandi, String variety, String grade) {
+    return 'at $mandi ($variety, $grade)';
+  }
+
+  @override
+  String refModal(String price) {
+    return 'Usual (modal) price: $price';
+  }
+
+  @override
+  String refRange(String range) {
+    return 'Lowest – highest: $range';
+  }
+
+  @override
+  String refStale(String date) {
+    return 'Price from $date: prices may have changed.';
+  }
+
+  @override
+  String get remove => 'Remove';
+
+  @override
+  String get saleAmountPaid => 'Amount received so far';
+
+  @override
+  String saleBalance(String amount) {
+    return 'Still to get: $amount';
+  }
+
+  @override
+  String get saleCrop => 'Crop';
+
+  @override
+  String saleDateLabel(String date) {
+    return 'Date: $date';
+  }
+
+  @override
+  String get saleDeleteBody =>
+      'This removes the record from this phone and your account.';
+
+  @override
+  String get saleDeleteTitle => 'Delete this record?';
+
+  @override
+  String saleDue(String date) {
+    return 'Payment due: $date';
+  }
+
+  @override
+  String get saleDueNone => 'Payment due date (optional)';
+
+  @override
+  String get saleEditTitle => 'Edit record';
+
+  @override
+  String get saleFinalPrice => 'Final price (₹ per quintal)';
+
+  @override
+  String get saleFinalRequired => 'Enter the final price';
+
+  @override
+  String get saleFixErrors => 'Please fix the marked fields.';
+
+  @override
+  String get saleMandiText => 'Mandi not in the list? Type its name';
+
+  @override
+  String saleNet(String net, String gross, String ded) {
+    return 'Net: $net ($gross − $ded deductions)';
+  }
+
+  @override
+  String saleNetShort(String amount) {
+    return 'Net $amount';
+  }
+
+  @override
+  String get saleNetUnknown => 'Net: enter quantity and final price';
+
+  @override
+  String get saleNewTitle => 'Record offer / sale';
+
+  @override
+  String get saleNotes => 'Notes';
+
+  @override
+  String get salePaidInvalid => 'Enter a valid amount';
+
+  @override
+  String get salePaidTooMuch => 'More than the net amount';
+
+  @override
+  String get saleQtyRequired => 'Enter quantity in quintals';
+
+  @override
+  String saleReference(String price, String date) {
+    return 'Mandi price when checked: $price ($date)';
+  }
+
+  @override
+  String get saleSaved => 'Saved on this phone.';
+
+  @override
+  String get saleTrader => 'Trader name';
+
+  @override
+  String get saleTraderPrivate => 'Optional. Only you can see this.';
+
+  @override
+  String get saleVariety => 'Variety';
+
+  @override
+  String get salesEmpty => 'No sales yet. Check an offer or add a sale.';
+
+  @override
+  String get salesNoneForFilter => 'Nothing matches this filter.';
+
+  @override
+  String seasonKharif(String year) {
+    return 'Kharif $year';
+  }
+
+  @override
+  String seasonRabi(String year) {
+    return 'Rabi $year';
+  }
+
+  @override
+  String seasonSummer(String year) {
+    return 'Summer $year';
+  }
+
+  @override
+  String get seasonPending => 'Pending dues';
+
+  @override
+  String get seasonQtySold => 'Quantity sold';
+
+  @override
+  String get seasonReceived => 'Total received';
+
+  @override
+  String get share => 'Share';
+
+  @override
+  String get shareDate => 'Date';
+
+  @override
+  String get shareFinalPrice => 'Price';
+
+  @override
+  String get shareIncludeTrader => 'Include trader name';
+
+  @override
+  String get shareIntro => 'Share a short summary (WhatsApp etc.).';
+
+  @override
+  String get shareMandi => 'Mandi';
+
+  @override
+  String get shareNet => 'Net received';
+
+  @override
+  String get shareOfferPrice => 'Offer';
+
+  @override
+  String get sharePayment => 'Payment';
+
+  @override
+  String get shareQuantity => 'Quantity';
+
+  @override
+  String get shareSummary => 'Share summary';
+
+  @override
+  String get shareTitle => 'MandiMitra – sale summary';
+
+  @override
+  String get stageOffer => 'Offer';
+
+  @override
+  String get stageSold => 'Sold';
+
+  @override
+  String get syncLater =>
+      'Couldn\'t upload now. Saved on this phone; will retry when online.';
+
+  @override
+  String get syncNow => 'Sync now';
+
+  @override
+  String trendDown(String amount) {
+    return 'Last 7 days: down $amount';
+  }
+
+  @override
+  String get trendFlat => 'Last 7 days: steady';
+
+  @override
+  String trendUp(String amount) {
+    return 'Last 7 days: up $amount';
+  }
+
+  @override
+  String get unitQ => 'q';
+
+  @override
+  String get verdictBelowTypical => 'Below typical';
+
+  @override
+  String get verdictFair => 'Fair or better';
+
+  @override
+  String get verdictSlightlyBelow => 'Slightly below';
+
+  @override
+  String get verdictVeryLow => 'Very low: below the lowest price recorded';
+
+  @override
+  String netChangedAsk(String amount) {
+    return 'Net changed to $amount. Update amount received to match?';
+  }
+
+  @override
+  String signOutUnsynced(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sales aren\'t',
+      one: '1 sale isn\'t',
+    );
+    return '$_temp0 saved online yet. Connect to the internet first, or sign out anyway (they\'ll be deleted).';
+  }
+
+  @override
+  String get signOutAnyway => 'Sign out anyway';
 }

@@ -7,6 +7,10 @@ const kFontFallback = ['NotoSansTelugu'];
 
 TextStyle _font(TextStyle s) => s.copyWith(fontFamily: kFontFamily, fontFamilyFallback: kFontFallback);
 
+/// For widgets whose `style` replaces the inherited text style instead of merging
+/// with it (DropdownButton, menus): without this they fall back to the phone's font.
+TextStyle appFont(TextStyle s) => _font(s);
+
 /// High-contrast, large-target theme for low-end phones and outdoor use.
 ThemeData buildTheme() {
   const green = Color(0xFF1B5E20);
@@ -77,6 +81,15 @@ ThemeData buildTheme() {
           ? const BorderSide(color: green, width: 2)
           : const BorderSide(color: Color(0xFF616161), width: 1.5)),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+    ),
+    // Menus and dropdown lists draw in an overlay: give them the bundled fonts too.
+    popupMenuTheme: PopupMenuThemeData(
+      textStyle: _font(const TextStyle(fontSize: 18, color: Colors.black)),
+      labelTextStyle: WidgetStateProperty.all(_font(const TextStyle(fontSize: 18, color: Colors.black))),
+    ),
+    dropdownMenuTheme: DropdownMenuThemeData(textStyle: _font(const TextStyle(fontSize: 18, color: Colors.black))),
+    menuButtonTheme: MenuButtonThemeData(
+      style: ButtonStyle(textStyle: WidgetStateProperty.all(_font(const TextStyle(fontSize: 18)))),
     ),
     navigationBarTheme: NavigationBarThemeData(
       height: 72,

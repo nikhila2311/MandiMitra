@@ -710,5 +710,340 @@
   },
   "bdTransportQuote": "Transport (your quote)",
   "bdTransportQuoteShare": "Transport (your share of your quote)",
-  "cancel": "Cancel"
+  "cancel": "Cancel",
+  "addSale": "Add sale",
+  "allCrops": "All crops",
+  "checkOfferButton": "Check an offer",
+  "checkOfferHere": "Check a trader's offer here",
+  "checkOfferTitle": "Check an offer",
+  "clear": "Clear",
+  "dedCommission": "Commission",
+  "dedHamali": "Hamali (loading)",
+  "dedOther": "Other",
+  "dedWeighing": "Weighing",
+  "deductionAdd": "Add deduction",
+  "deductionsTitle": "Deductions",
+  "delete": "Delete",
+  "diffLessPerQ": "{per} less per quintal",
+  "@diffLessPerQ": {
+    "placeholders": {
+      "per": {
+        "type": "String"
+      }
+    }
+  },
+  "diffLessTotal": "{per} less per quintal = {total} less for {q} q",
+  "@diffLessTotal": {
+    "placeholders": {
+      "per": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "q": {
+        "type": "String"
+      }
+    }
+  },
+  "diffMorePerQ": "{per} more per quintal",
+  "@diffMorePerQ": {
+    "placeholders": {
+      "per": {
+        "type": "String"
+      }
+    }
+  },
+  "diffMoreTotal": "{per} more per quintal = {total} more for {q} q",
+  "@diffMoreTotal": {
+    "placeholders": {
+      "per": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "q": {
+        "type": "String"
+      }
+    }
+  },
+  "diffSame": "Same as the modal price",
+  "filterAll": "All",
+  "gradeDiffers": "Your grade differs from the reference grade ({grade}). Grade affects price.",
+  "@gradeDiffers": {
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      }
+    }
+  },
+  "homeOfferHint": "Compare a trader's price with recent mandi prices.",
+  "homeOfferQuestion": "Got an offer from a trader?",
+  "markPaid": "Mark as paid",
+  "nearbyMedian": "Nearby mandis (50 km): middle price {price} ({count, plural, =1{1 mandi} other{{count} mandis}})",
+  "@nearbyMedian": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nearbyNone": "No other mandi within 50 km has a recent price.",
+  "noMandiMatch": "No mandi matches.",
+  "noRecentPriceHere": "No recent price for this variety here",
+  "noRecentPriceNearby": "No mandi near you has a recent price for this variety. Choose a mandi to compare.",
+  "notSynced": "Not synced yet",
+  "notSyncedCount": "{count, plural, =1{1 record} other{{count} records}} not synced yet: saved on this phone, will upload when online.",
+  "@notSyncedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offerChecklist": "Before deciding, check grade, moisture, weighing, deductions and payment terms.",
+  "offerEnterPrice": "Enter the trader's offer to compare.",
+  "offerGrade": "Grade (optional)",
+  "offerInfoOnly": "This is price information, not advice. The decision is yours.",
+  "offerMandi": "Mandi: {name}",
+  "@offerMandi": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "offerOfflinePrices": "Offline: using saved prices.",
+  "offerPriceLabel": "Trader's offer (₹ per quintal)",
+  "offerQuantity": "Quantity (quintals)",
+  "overdue": "Overdue",
+  "overdueCount": "{count, plural, =1{1 sale} other{{count} sales}} with payment overdue",
+  "@overdueCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "overdueSince": "Overdue since {date}",
+  "@overdueSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "partPayment": "Record part payment",
+  "partPaymentAmount": "Amount received now",
+  "partPaymentTitle": "Part payment",
+  "payPaid": "Paid",
+  "payPartial": "Partial",
+  "payPending": "Pending",
+  "paymentTitle": "Payment",
+  "pickMandi": "Choose mandi",
+  "recordOffer": "Record this offer / sale",
+  "refAt": "at {mandi} ({variety}, {grade})",
+  "@refAt": {
+    "placeholders": {
+      "mandi": {
+        "type": "String"
+      },
+      "variety": {
+        "type": "String"
+      },
+      "grade": {
+        "type": "String"
+      }
+    }
+  },
+  "refModal": "Usual (modal) price: {price}",
+  "@refModal": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "refRange": "Lowest – highest: {range}",
+  "@refRange": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "refStale": "Price from {date}: prices may have changed.",
+  "@refStale": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "remove": "Remove",
+  "saleAmountPaid": "Amount received so far",
+  "saleBalance": "Still to get: {amount}",
+  "@saleBalance": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "saleCrop": "Crop",
+  "saleDateLabel": "Date: {date}",
+  "@saleDateLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "saleDeleteBody": "This removes the record from this phone and your account.",
+  "saleDeleteTitle": "Delete this record?",
+  "saleDue": "Payment due: {date}",
+  "@saleDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "saleDueNone": "Payment due date (optional)",
+  "saleEditTitle": "Edit record",
+  "saleFinalPrice": "Final price (₹ per quintal)",
+  "saleFinalRequired": "Enter the final price",
+  "saleFixErrors": "Please fix the marked fields.",
+  "saleMandiText": "Mandi not in the list? Type its name",
+  "saleNet": "Net: {net} ({gross} − {ded} deductions)",
+  "@saleNet": {
+    "placeholders": {
+      "net": {
+        "type": "String"
+      },
+      "gross": {
+        "type": "String"
+      },
+      "ded": {
+        "type": "String"
+      }
+    }
+  },
+  "saleNetShort": "Net {amount}",
+  "@saleNetShort": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "saleNetUnknown": "Net: enter quantity and final price",
+  "saleNewTitle": "Record offer / sale",
+  "saleNotes": "Notes",
+  "salePaidInvalid": "Enter a valid amount",
+  "salePaidTooMuch": "More than the net amount",
+  "saleQtyRequired": "Enter quantity in quintals",
+  "saleReference": "Mandi price when checked: {price} ({date})",
+  "@saleReference": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "saleSaved": "Saved on this phone.",
+  "saleTrader": "Trader name",
+  "saleTraderPrivate": "Optional. Only you can see this.",
+  "saleVariety": "Variety",
+  "salesEmpty": "No sales yet. Check an offer or add a sale.",
+  "salesNoneForFilter": "Nothing matches this filter.",
+  "seasonKharif": "Kharif {year}",
+  "@seasonKharif": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonRabi": "Rabi {year}",
+  "@seasonRabi": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonSummer": "Summer {year}",
+  "@seasonSummer": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonPending": "Pending dues",
+  "seasonQtySold": "Quantity sold",
+  "seasonReceived": "Total received",
+  "share": "Share",
+  "shareDate": "Date",
+  "shareFinalPrice": "Price",
+  "shareIncludeTrader": "Include trader name",
+  "shareIntro": "Share a short summary (WhatsApp etc.).",
+  "shareMandi": "Mandi",
+  "shareNet": "Net received",
+  "shareOfferPrice": "Offer",
+  "sharePayment": "Payment",
+  "shareQuantity": "Quantity",
+  "shareSummary": "Share summary",
+  "shareTitle": "MandiMitra – sale summary",
+  "stageOffer": "Offer",
+  "stageSold": "Sold",
+  "syncLater": "Couldn't upload now. Saved on this phone; will retry when online.",
+  "syncNow": "Sync now",
+  "trendDown": "Last 7 days: down {amount}",
+  "@trendDown": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "trendFlat": "Last 7 days: steady",
+  "trendUp": "Last 7 days: up {amount}",
+  "@trendUp": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "unitQ": "q",
+  "verdictBelowTypical": "Below typical",
+  "verdictFair": "Fair or better",
+  "verdictSlightlyBelow": "Slightly below",
+  "verdictVeryLow": "Very low: below the lowest price recorded",
+  "netChangedAsk": "Net changed to {amount}. Update amount received to match?",
+  "signOutUnsynced": "{count, plural, =1{1 sale isn't} other{{count} sales aren't}} saved online yet. Connect to the internet first, or sign out anyway (they'll be deleted).",
+  "signOutAnyway": "Sign out anyway",
+  "@netChangedAsk": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@signOutUnsynced": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

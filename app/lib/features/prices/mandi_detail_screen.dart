@@ -1,12 +1,16 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/crops.dart';
 import '../../core/errors.dart';
+import '../../core/router.dart';
 import '../../l10n/app_localizations.dart';
 import '../pooling/pooling_providers.dart' show clockProvider;
+import '../sales/check_offer_screen.dart' show CheckOfferArgs;
+import '../sales/sales_widgets.dart' show PickedMandi;
 import 'mandis_page.dart' show MandiDetailArgs;
 import 'price_logic.dart';
 import 'price_models.dart';
@@ -76,6 +80,22 @@ class _MandiDetailScreenState extends ConsumerState<MandiDetailScreen> {
           children: [
             if (latest.hasValue) CachedBanner(latest.value!),
             if (header != null) _Header(info: header),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              child: FilledButton.icon(
+                key: const Key('detail-check-offer'),
+                icon: const Icon(Icons.price_check),
+                label: Text(l.checkOfferHere),
+                onPressed: () => context.push(Routes.checkOffer,
+                    extra: CheckOfferArgs(
+                      crop: crop,
+                      variety: variety,
+                      mandi: PickedMandi(widget.mandiId, header?.name ?? '',
+                          district: header?.district ?? '', lat: header?.lat, lng: header?.lng,
+                          verified: header?.verified ?? false),
+                    )),
+              ),
+            ),
             const Divider(height: 1),
             if (notSaved)
               _NotSaved(text: l.mandiNotCached, onRetry: () => ref.invalidate(mandiLatestProvider(widget.mandiId))),

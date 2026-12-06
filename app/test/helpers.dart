@@ -21,6 +21,9 @@ import 'package:mandimitra/features/prices/price_repository.dart';
 import 'package:mandimitra/features/profile/location_service.dart';
 import 'package:mandimitra/features/profile/profile.dart';
 import 'package:mandimitra/features/profile/profile_repository.dart';
+import 'package:mandimitra/features/sales/sale.dart';
+import 'package:mandimitra/features/sales/sales_repository.dart';
+import 'package:mandimitra/features/sales/sales_widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class FakeAuth implements AuthRepository {
@@ -307,6 +310,49 @@ PriceRow priceRow({
       minPrice: min, maxPrice: max, modalPrice: modal, distanceKm: km,
     );
 
+/// In-memory `sales` table with the 008 last-write-wins trigger. [failWith] = offline.
+class FakeSales implements SalesRepository {
+  final rows = <String, Sale>{};
+  Object? failWith;
+  int upserts = 0;
+  void _check() {
+    if (failWith != null) throw failWith!;
+  }
+
+  @override
+  Future<List<Sale>> fetchAll(String userId) async {
+    _check();
+    return rows.values.where((s) => s.userId == userId).toList();
+  }
+
+  @override
+  Future<Sale?> fetchOne(String id) async {
+    _check();
+    return rows[id];
+  }
+
+  @override
+  Future<Sale?> upsert(Sale s) async {
+    _check();
+    upserts++;
+    final old = rows[s.id];
+    if (old != null && s.updatedAt.isBefore(old.updatedAt)) return null; // older edit ignored
+    return rows[s.id] = Sale.fromJson({...s.toDb(), 'mandi_name': s.mandiName, 'synced': true});
+  }
+
+  @override
+  Future<void> delete(String id) async {
+    _check();
+    rows.remove(id);
+  }
+}
+
+class FakeSharer implements Sharer {
+  final shared = <String>[];
+  @override
+  Future<void> share(String text) async => shared.add(text);
+}
+
 class FakeDialer implements Dialer {
   final dialed = <String>[];
   @override
@@ -335,6 +381,8 @@ Future<ProviderContainer> pumpApp(
   Dialer? dialer,
   PriceRepository? prices,
   CompareRepository? compare,
+  SalesRepository? sales,
+  Sharer? sharer,
   Connectivity? connectivity,
   DateTime? now,
   Map<String, Object> prefs = const {'language': 'en'},
@@ -353,6 +401,8 @@ Future<ProviderContainer> pumpApp(
     priceRepositoryProvider.overrideWithValue(prices ?? FakePrices()),
     compareRepositoryProvider.overrideWithValue(compare ?? FakeCompare()),
     connectivityProvider.overrideWithValue(connectivity ?? FakeConnectivity()),
+    salesRepositoryProvider.overrideWithValue(sales ?? FakeSales()),
+    sharerProvider.overrideWithValue(sharer ?? FakeSharer()),
     reconnectIntervalProvider.overrideWithValue(null), // tests call checkConnection() themselves
     if (now != null) clockProvider.overrideWithValue(() => now),
   ], retry: (_, _) => null);

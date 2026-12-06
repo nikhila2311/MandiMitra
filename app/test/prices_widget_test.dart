@@ -245,6 +245,8 @@ void main() {
     expect(find.byKey(const Key('latest-red_chilli-White-Non-FAQ')), findsOneWidget);
 
     prices.historyPoints = const [];
+    await t.ensureVisible(find.byKey(const Key('latest-cotton-Bunny-FAQ')));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('latest-cotton-Bunny-FAQ')));
     await t.pumpAndSettle();
     await t.scrollUntilVisible(find.byKey(const Key('empty-state')), -200, scrollable: detailList());

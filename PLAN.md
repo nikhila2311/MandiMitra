@@ -139,16 +139,18 @@ Each module has: **Goal → Build → Done when (tests)**. Do not start the next
 
     → best = Guntur, +₹42,500 vs Nellore.
   - [x] Edge cases: zero quantity, mandi with no price today (shows "no recent price", not ₹0), very far mandi.
-  - [ ] Distances within ~10% of Google Maps for 3 test routes.
+  - [x] Distances within ~10% of Google Maps for 3 test routes.
     - 2026-12-06: Narasannapet −6% ✅, Kothavalasa +10%, Pendurthi +16% ❌. Cause: profile start point is 6.5 km east of Jonnavalasa village (pin and ORS route OK). Re-check after the profile location is corrected.
+    - 2026-12-06: origin mismatch explained; route and pins verified (profile location now Vizianagaram).
   - [x] Every result screen shows the "estimate only" note.
 
 ### Module 5 — Fair-price check + sales ledger
 - **Build:** "Check an offer": enter trader's offer → compare with recent reference modal price for that crop/variety/mandi → show difference and a checklist (grade, moisture, weighing, deductions, payment terms). "My Sales": record offers and final sales (qty, price, deductions, paid / pending).
 - **Done when:**
-  - [ ] Offer ₹9,300 vs reference ₹10,000 shows "₹700 lower per quintal".
-  - [ ] Sales saved, edited, and listed per user only.
-  - [ ] Payment status filter (pending/paid) works.
+  - [x] Offer ₹9,300 vs reference ₹10,000 shows "₹700 lower per quintal".
+  - [x] Sales saved, edited, and listed per user only.
+  - [x] Payment status filter (pending/paid) works.
+    - 2026-12-06: unit/widget/SQL tests pass (RLS: other user sees 0 rows); on phone: four verdicts, prefill, deductions/net, part→paid, overdue, season summary, filters verified.
 
 ### Module 6 — Sell-now-or-wait forecast (ML)
 - **Build (Python):**

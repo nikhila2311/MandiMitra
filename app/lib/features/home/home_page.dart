@@ -68,6 +68,25 @@ class HomePage extends ConsumerWidget {
           ),
           const SizedBox(height: 24),
           const TodaysPricesCard(),
+          const SizedBox(height: 16),
+          Card(
+            key: const Key('home-check-offer'),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Text(l.homeOfferQuestion, style: t.titleLarge),
+                const SizedBox(height: 6),
+                Text(l.homeOfferHint, style: const TextStyle(fontSize: 16)),
+                const SizedBox(height: 12),
+                FilledButton.icon(
+                  key: const Key('home-check-offer-button'),
+                  icon: const Icon(Icons.price_check),
+                  label: Text(l.checkOfferButton),
+                  onPressed: () => context.push(Routes.checkOffer),
+                ),
+              ]),
+            ),
+          ),
         ],
       ),
     );

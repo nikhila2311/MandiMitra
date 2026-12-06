@@ -977,4 +977,412 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get cancel => 'రద్దు';
+
+  @override
+  String get addSale => 'అమ్మకం జోడించండి';
+
+  @override
+  String get allCrops => 'అన్ని పంటలు';
+
+  @override
+  String get checkOfferButton => 'ధర చెక్ చేయండి';
+
+  @override
+  String get checkOfferHere => 'ఇక్కడ వ్యాపారి ధర చెక్ చేయండి';
+
+  @override
+  String get checkOfferTitle => 'వ్యాపారి ధర చెక్';
+
+  @override
+  String get clear => 'తీసివేయి';
+
+  @override
+  String get dedCommission => 'కమీషన్';
+
+  @override
+  String get dedHamali => 'హమాలీ';
+
+  @override
+  String get dedOther => 'ఇతర';
+
+  @override
+  String get dedWeighing => 'తూకం';
+
+  @override
+  String get deductionAdd => 'కోత జోడించండి';
+
+  @override
+  String get deductionsTitle => 'కోతలు';
+
+  @override
+  String get delete => 'తొలగించు';
+
+  @override
+  String diffLessPerQ(String per) {
+    return 'క్వింటాకు $per తక్కువ';
+  }
+
+  @override
+  String diffLessTotal(String per, String total, String q) {
+    return 'క్వింటాకు $per తక్కువ = $q క్వి.కు $total తక్కువ';
+  }
+
+  @override
+  String diffMorePerQ(String per) {
+    return 'క్వింటాకు $per ఎక్కువ';
+  }
+
+  @override
+  String diffMoreTotal(String per, String total, String q) {
+    return 'క్వింటాకు $per ఎక్కువ = $q క్వి.కు $total ఎక్కువ';
+  }
+
+  @override
+  String get diffSame => 'మోడల్ ధరకు సమానం';
+
+  @override
+  String get filterAll => 'అన్నీ';
+
+  @override
+  String gradeDiffers(String grade) {
+    return 'మీ గ్రేడ్ రిఫరెన్స్ గ్రేడ్ ($grade) కంటే వేరు. గ్రేడ్ ధరపై ప్రభావం చూపుతుంది.';
+  }
+
+  @override
+  String get homeOfferHint => 'వ్యాపారి ధరను ఇటీవలి మార్కెట్ ధరలతో పోల్చండి.';
+
+  @override
+  String get homeOfferQuestion => 'వ్యాపారి ధర చెప్పారా?';
+
+  @override
+  String get markPaid => 'పూర్తిగా చెల్లించారు';
+
+  @override
+  String nearbyMedian(String price, int count) {
+    return 'దగ్గరి మార్కెట్లు (50 కి.మీ.): మధ్యస్థ ధర $price ($count మార్కెట్లు)';
+  }
+
+  @override
+  String get nearbyNone => '50 కి.మీ. లోపు మరే మార్కెట్‌లో ఇటీవలి ధర లేదు.';
+
+  @override
+  String get noMandiMatch => 'సరిపోయే మార్కెట్ లేదు.';
+
+  @override
+  String get noRecentPriceHere => 'ఇక్కడ ఈ రకానికి ఇటీవలి ధర లేదు';
+
+  @override
+  String get noRecentPriceNearby =>
+      'మీ దగ్గర ఏ మార్కెట్‌లోనూ ఈ రకానికి ఇటీవలి ధర లేదు. పోల్చడానికి మార్కెట్ ఎంచుకోండి.';
+
+  @override
+  String get notSynced => 'ఇంకా సింక్ కాలేదు';
+
+  @override
+  String notSyncedCount(int count) {
+    return '$count నమోదులు ఇంకా సింక్ కాలేదు: ఈ ఫోన్‌లో సేవ్ అయ్యాయి, ఇంటర్నెట్ వచ్చాక అప్‌లోడ్ అవుతాయి.';
+  }
+
+  @override
+  String get offerChecklist =>
+      'నిర్ణయం తీసుకునే ముందు గ్రేడ్, తేమ, తూకం, కోతలు, చెల్లింపు నిబంధనలు చూసుకోండి.';
+
+  @override
+  String get offerEnterPrice => 'పోల్చడానికి వ్యాపారి ధర నమోదు చేయండి.';
+
+  @override
+  String get offerGrade => 'గ్రేడ్ (ఐచ్ఛికం)';
+
+  @override
+  String get offerInfoOnly =>
+      'ఇది ధర సమాచారం మాత్రమే, సలహా కాదు. నిర్ణయం మీదే.';
+
+  @override
+  String offerMandi(String name) {
+    return 'మార్కెట్: $name';
+  }
+
+  @override
+  String get offerOfflinePrices => 'ఆఫ్‌లైన్: సేవ్ చేసిన ధరలు వాడుతున్నాం.';
+
+  @override
+  String get offerPriceLabel => 'వ్యాపారి ధర (క్వింటాకు ₹)';
+
+  @override
+  String get offerQuantity => 'పరిమాణం (క్వింటాళ్లు)';
+
+  @override
+  String get overdue => 'గడువు దాటింది';
+
+  @override
+  String overdueCount(int count) {
+    return '$count అమ్మకాల చెల్లింపు గడువు దాటింది';
+  }
+
+  @override
+  String overdueSince(String date) {
+    return '$date నుండి గడువు దాటింది';
+  }
+
+  @override
+  String get partPayment => 'కొంత చెల్లింపు నమోదు';
+
+  @override
+  String get partPaymentAmount => 'ఇప్పుడు అందిన మొత్తం';
+
+  @override
+  String get partPaymentTitle => 'కొంత చెల్లింపు';
+
+  @override
+  String get payPaid => 'చెల్లించారు';
+
+  @override
+  String get payPartial => 'కొంత అందింది';
+
+  @override
+  String get payPending => 'బాకీ';
+
+  @override
+  String get paymentTitle => 'చెల్లింపు';
+
+  @override
+  String get pickMandi => 'మార్కెట్ ఎంచుకోండి';
+
+  @override
+  String get recordOffer => 'ఈ ధర / అమ్మకం నమోదు చేయండి';
+
+  @override
+  String refAt(String mandi, String variety, String grade) {
+    return '$mandi ($variety, $grade)';
+  }
+
+  @override
+  String refModal(String price) {
+    return 'సాధారణ (మోడల్) ధర: $price';
+  }
+
+  @override
+  String refRange(String range) {
+    return 'కనిష్ఠ – గరిష్ఠ: $range';
+  }
+
+  @override
+  String refStale(String date) {
+    return '$date నాటి ధర: ధరలు మారి ఉండవచ్చు.';
+  }
+
+  @override
+  String get remove => 'తీసివేయి';
+
+  @override
+  String get saleAmountPaid => 'ఇప్పటివరకు అందిన మొత్తం';
+
+  @override
+  String saleBalance(String amount) {
+    return 'ఇంకా రావాల్సింది: $amount';
+  }
+
+  @override
+  String get saleCrop => 'పంట';
+
+  @override
+  String saleDateLabel(String date) {
+    return 'తేదీ: $date';
+  }
+
+  @override
+  String get saleDeleteBody =>
+      'ఈ నమోదు ఈ ఫోన్ నుండి, మీ ఖాతా నుండి తొలగిపోతుంది.';
+
+  @override
+  String get saleDeleteTitle => 'ఈ నమోదు తొలగించాలా?';
+
+  @override
+  String saleDue(String date) {
+    return 'చెల్లింపు గడువు: $date';
+  }
+
+  @override
+  String get saleDueNone => 'చెల్లింపు గడువు తేదీ (ఐచ్ఛికం)';
+
+  @override
+  String get saleEditTitle => 'నమోదు మార్చండి';
+
+  @override
+  String get saleFinalPrice => 'తుది ధర (క్వింటాకు ₹)';
+
+  @override
+  String get saleFinalRequired => 'తుది ధర నమోదు చేయండి';
+
+  @override
+  String get saleFixErrors => 'గుర్తించిన వివరాలు సరిచేయండి.';
+
+  @override
+  String get saleMandiText => 'జాబితాలో లేని మార్కెట్? పేరు రాయండి';
+
+  @override
+  String saleNet(String net, String gross, String ded) {
+    return 'నికరం: $net ($gross − కోతలు $ded)';
+  }
+
+  @override
+  String saleNetShort(String amount) {
+    return 'నికరం $amount';
+  }
+
+  @override
+  String get saleNetUnknown => 'నికరం: పరిమాణం, తుది ధర నమోదు చేయండి';
+
+  @override
+  String get saleNewTitle => 'ధర / అమ్మకం నమోదు';
+
+  @override
+  String get saleNotes => 'గమనికలు';
+
+  @override
+  String get salePaidInvalid => 'సరైన మొత్తం నమోదు చేయండి';
+
+  @override
+  String get salePaidTooMuch => 'నికర మొత్తం కంటే ఎక్కువ';
+
+  @override
+  String get saleQtyRequired => 'క్వింటాళ్లలో పరిమాణం నమోదు చేయండి';
+
+  @override
+  String saleReference(String price, String date) {
+    return 'చెక్ చేసినప్పుడు మార్కెట్ ధర: $price ($date)';
+  }
+
+  @override
+  String get saleSaved => 'ఈ ఫోన్‌లో సేవ్ అయింది.';
+
+  @override
+  String get saleTrader => 'వ్యాపారి పేరు';
+
+  @override
+  String get saleTraderPrivate => 'ఐచ్ఛికం. మీకు మాత్రమే కనిపిస్తుంది.';
+
+  @override
+  String get saleVariety => 'రకం';
+
+  @override
+  String get salesEmpty =>
+      'ఇంకా అమ్మకాలు లేవు. ధర చెక్ చేయండి లేదా అమ్మకం జోడించండి.';
+
+  @override
+  String get salesNoneForFilter => 'ఈ ఎంపికకు ఏమీ లేవు.';
+
+  @override
+  String seasonKharif(String year) {
+    return 'ఖరీఫ్ $year';
+  }
+
+  @override
+  String seasonRabi(String year) {
+    return 'రబీ $year';
+  }
+
+  @override
+  String seasonSummer(String year) {
+    return 'వేసవి $year';
+  }
+
+  @override
+  String get seasonPending => 'రావాల్సిన బాకీలు';
+
+  @override
+  String get seasonQtySold => 'అమ్మిన పరిమాణం';
+
+  @override
+  String get seasonReceived => 'మొత్తం అందింది';
+
+  @override
+  String get share => 'షేర్';
+
+  @override
+  String get shareDate => 'తేదీ';
+
+  @override
+  String get shareFinalPrice => 'ధర';
+
+  @override
+  String get shareIncludeTrader => 'వ్యాపారి పేరు చేర్చండి';
+
+  @override
+  String get shareIntro => 'చిన్న సారాంశం షేర్ చేయండి (వాట్సాప్ మొదలైనవి).';
+
+  @override
+  String get shareMandi => 'మార్కెట్';
+
+  @override
+  String get shareNet => 'నికరంగా అందేది';
+
+  @override
+  String get shareOfferPrice => 'వ్యాపారి ధర';
+
+  @override
+  String get sharePayment => 'చెల్లింపు';
+
+  @override
+  String get shareQuantity => 'పరిమాణం';
+
+  @override
+  String get shareSummary => 'సారాంశం షేర్';
+
+  @override
+  String get shareTitle => 'మండీమిత్ర – అమ్మకం సారాంశం';
+
+  @override
+  String get stageOffer => 'ధర ఆఫర్';
+
+  @override
+  String get stageSold => 'అమ్మారు';
+
+  @override
+  String get syncLater =>
+      'ఇప్పుడు అప్‌లోడ్ కాలేదు. ఈ ఫోన్‌లో సేవ్ అయింది; ఇంటర్నెట్ వచ్చాక మళ్లీ ప్రయత్నిస్తాం.';
+
+  @override
+  String get syncNow => 'ఇప్పుడు సింక్ చేయండి';
+
+  @override
+  String trendDown(String amount) {
+    return 'గత 7 రోజులు: $amount తగ్గింది';
+  }
+
+  @override
+  String get trendFlat => 'గత 7 రోజులు: స్థిరంగా ఉంది';
+
+  @override
+  String trendUp(String amount) {
+    return 'గత 7 రోజులు: $amount పెరిగింది';
+  }
+
+  @override
+  String get unitQ => 'క్వి.';
+
+  @override
+  String get verdictBelowTypical => 'సాధారణం కంటే తక్కువ';
+
+  @override
+  String get verdictFair => 'న్యాయమైన ధర లేదా ఎక్కువ';
+
+  @override
+  String get verdictSlightlyBelow => 'కొంచెం తక్కువ';
+
+  @override
+  String get verdictVeryLow => 'చాలా తక్కువ: నమోదైన కనిష్ఠ ధర కంటే తక్కువ';
+
+  @override
+  String netChangedAsk(String amount) {
+    return 'నికరం $amount కి మారింది. అందిన మొత్తాన్ని కూడా దీనికి మార్చాలా?';
+  }
+
+  @override
+  String signOutUnsynced(int count) {
+    return '$count అమ్మకాలు ఇంకా ఆన్‌లైన్‌లో సేవ్ కాలేదు. ముందు ఇంటర్నెట్‌కు కనెక్ట్ అవ్వండి, లేదా అయినా సైన్ అవుట్ చేయండి (అవి తొలగిపోతాయి).';
+  }
+
+  @override
+  String get signOutAnyway => 'అయినా సైన్ అవుట్';
 }

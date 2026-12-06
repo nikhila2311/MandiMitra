@@ -75,6 +75,18 @@ class SessionController extends Notifier<SessionState> {
     }
   }
 
+  /// Remembers the farmer's variety for a crop (null = "All varieties"). Applied
+  /// locally at once; the server copy is best effort (offline -> kept for this session).
+  Future<void> setCropVariety(String crop, String? variety) async {
+    final p = state.profile;
+    if (p == null || p.cropVarieties[crop] == variety && p.cropVarieties.containsKey(crop)) return;
+    final m = {...p.cropVarieties, crop: variety};
+    state = SessionState(state.status, userId: state.userId, profile: p.copyWith(cropVarieties: m));
+    try {
+      await ref.read(profileRepositoryProvider).saveCropVarieties(p.id, m);
+    } catch (_) {}
+  }
+
   Future<void> signOut() async {
     await ref.read(authRepositoryProvider).signOut();
     if (ref.mounted) state = const SessionState(SessionStatus.signedOut);

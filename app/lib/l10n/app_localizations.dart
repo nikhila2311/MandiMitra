@@ -964,6 +964,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Did this trip happen?'**
   String get tripHappenedQ;
+
+  /// No description provided for @pricesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandi prices'**
+  String get pricesTitle;
+
+  /// No description provided for @allVarieties.
+  ///
+  /// In en, this message translates to:
+  /// **'All varieties'**
+  String get allVarieties;
+
+  /// No description provided for @sortNearest.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest'**
+  String get sortNearest;
+
+  /// No description provided for @sortHighest.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest price'**
+  String get sortHighest;
+
+  /// No description provided for @freshToday.
+  ///
+  /// In en, this message translates to:
+  /// **'today'**
+  String get freshToday;
+
+  /// No description provided for @freshYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'yesterday'**
+  String get freshYesterday;
+
+  /// No description provided for @freshDaysOld.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days old'**
+  String freshDaysOld(int n);
+
+  /// No description provided for @priceDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Price date: {date}'**
+  String priceDate(String date);
+
+  /// No description provided for @locationNotVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'location not verified'**
+  String get locationNotVerified;
+
+  /// No description provided for @varietyCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{1 variety} other{{n} varieties}}'**
+  String varietyCount(int n);
+
+  /// No description provided for @lastUpdatedOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated: {time} (offline)'**
+  String lastUpdatedOffline(String time);
+
+  /// No description provided for @lastUpdatedFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated: {time} (could not refresh)'**
+  String lastUpdatedFailed(String time);
+
+  /// No description provided for @noPricesNearby.
+  ///
+  /// In en, this message translates to:
+  /// **'No prices in the last 14 days for this crop near you. Try \"All varieties\" or another crop.'**
+  String get noPricesNearby;
+
+  /// No description provided for @pricesNeedLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location is not set, so distances are not shown. Add it in your profile.'**
+  String get pricesNeedLocation;
+
+  /// No description provided for @perQuintal.
+  ///
+  /// In en, this message translates to:
+  /// **'per quintal'**
+  String get perQuintal;
+
+  /// No description provided for @minMaxRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Min–max {range}'**
+  String minMaxRange(String range);
+
+  /// No description provided for @openInMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in maps'**
+  String get openInMaps;
+
+  /// No description provided for @latestPricesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest prices (all crops)'**
+  String get latestPricesTitle;
+
+  /// No description provided for @noPricesAtMandi.
+  ///
+  /// In en, this message translates to:
+  /// **'No prices at this mandi in the last 14 days.'**
+  String get noPricesAtMandi;
+
+  /// No description provided for @chartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days'**
+  String get chartTitle;
+
+  /// No description provided for @chartLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Line = modal price · shaded band = min–max'**
+  String get chartLegend;
+
+  /// No description provided for @chartEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No prices for this variety in the last 30 days.'**
+  String get chartEmpty;
+
+  /// No description provided for @chartTapHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a point to see that day\'s prices.'**
+  String get chartTapHint;
+
+  /// No description provided for @dayPrices.
+  ///
+  /// In en, this message translates to:
+  /// **'{date}: modal {modal} · min–max {range}'**
+  String dayPrices(String date, String modal, String range);
+
+  /// No description provided for @varietyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Variety'**
+  String get varietyLabel;
+
+  /// No description provided for @todaysPricesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s prices for your crops'**
+  String get todaysPricesTitle;
+
+  /// No description provided for @nearestMandi.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest: {mandi}'**
+  String nearestMandi(String mandi);
+
+  /// No description provided for @bestWithin.
+  ///
+  /// In en, this message translates to:
+  /// **'Best within {km} km: {mandi}'**
+  String bestWithin(int km, String mandi);
+
+  /// No description provided for @noPricesWithin.
+  ///
+  /// In en, this message translates to:
+  /// **'No prices within {km} km in the last 14 days.'**
+  String noPricesWithin(int km);
+
+  /// No description provided for @seeAllMandis.
+  ///
+  /// In en, this message translates to:
+  /// **'See all mandis'**
+  String get seeAllMandis;
+
+  /// No description provided for @unverifiedSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandis without verified location ({n})'**
+  String unverifiedSection(int n);
+
+  /// No description provided for @radiusAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All AP+TS'**
+  String get radiusAll;
+
+  /// No description provided for @radiusWithin.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km'**
+  String radiusWithin(int km);
+
+  /// No description provided for @sortLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get sortLabel;
+
+  /// No description provided for @distanceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get distanceLabel;
+
+  /// No description provided for @noPricesInRadius.
+  ///
+  /// In en, this message translates to:
+  /// **'No prices within {km} km in the last 14 days. Try a bigger distance.'**
+  String noPricesInRadius(int km);
 }
 
 class _AppLocalizationsDelegate

@@ -13,6 +13,8 @@ import '../features/pooling/find_trips_screen.dart';
 import '../features/pooling/pooling_home.dart';
 import '../features/pooling/post_trip_screen.dart';
 import '../features/pooling/trip_detail_screen.dart';
+import '../features/prices/mandi_detail_screen.dart';
+import '../features/prices/mandis_page.dart';
 import '../features/profile/profile_setup_screen.dart';
 
 abstract class Routes {
@@ -78,7 +80,21 @@ final routerProvider = Provider<GoRouter>((ref) {
         branches: [
           StatefulShellBranch(routes: [tab(Routes.home, const HomePage())]),
           StatefulShellBranch(routes: [tab(Routes.compare, const PlaceholderPage(module: 4))]),
-          StatefulShellBranch(routes: [tab(Routes.mandis, const PlaceholderPage(module: 3))]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: Routes.mandis,
+              pageBuilder: (_, _) => const NoTransitionPage(child: MandisPage()),
+              routes: [
+                GoRoute(
+                  path: 'mandi/:id',
+                  builder: (_, s) => MandiDetailScreen(
+                    mandiId: int.parse(s.pathParameters['id']!),
+                    args: s.extra is MandiDetailArgs ? s.extra as MandiDetailArgs : null,
+                  ),
+                ),
+              ],
+            ),
+          ]),
           StatefulShellBranch(routes: [
             GoRoute(
               path: Routes.pooling,

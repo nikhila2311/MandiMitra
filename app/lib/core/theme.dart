@@ -56,8 +56,26 @@ ThemeData buildTheme() {
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
       labelStyle: _font(const TextStyle(fontSize: 18)),
     ),
+    // Explicit colours: a theme labelStyle replaces the M3 default one entirely, so
+    // without a colour here chip text inherited white (invisible on white chips).
+    // Unselected = black on white with a grey border; selected = white on dark green.
     chipTheme: base.chipTheme.copyWith(
-      labelStyle: _font(const TextStyle(fontSize: 18)),
+      labelStyle: _font(TextStyle(
+        fontSize: 18,
+        color: WidgetStateColor.resolveWith((s) => s.contains(WidgetState.disabled)
+            ? const Color(0xFF616161)
+            : s.contains(WidgetState.selected)
+                ? Colors.white
+                : Colors.black),
+      )),
+      backgroundColor: Colors.white,
+      selectedColor: green,
+      disabledColor: const Color(0xFFEEEEEE),
+      checkmarkColor: Colors.white,
+      iconTheme: const IconThemeData(color: Colors.black),
+      side: WidgetStateBorderSide.resolveWith((s) => s.contains(WidgetState.selected)
+          ? const BorderSide(color: green, width: 2)
+          : const BorderSide(color: Color(0xFF616161), width: 1.5)),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
     ),
     navigationBarTheme: NavigationBarThemeData(

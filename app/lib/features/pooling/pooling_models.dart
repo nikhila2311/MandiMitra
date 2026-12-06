@@ -29,10 +29,15 @@ DateTime dateOnly(DateTime d) => DateTime(d.year, d.month, d.day);
 
 class Mandi {
   const Mandi({required this.id, required this.name, required this.district, required this.state,
-      this.lat, this.lng});
+      this.lat, this.lng, this.geocodeStatus});
   final int id;
   final String name, district, state;
   final double? lat, lng;
+  final String? geocodeStatus;
+
+  /// Coordinates checked (geocode ok / set by hand).
+  bool get locationVerified =>
+      lat != null && lng != null && (geocodeStatus == 'ok' || geocodeStatus == 'manual');
 
   factory Mandi.fromJson(Map<String, dynamic> j) => Mandi(
         id: (j['id'] as num).toInt(),
@@ -41,6 +46,7 @@ class Mandi {
         state: (j['state'] as String?) ?? '',
         lat: _dn(j['lat']),
         lng: _dn(j['lng']),
+        geocodeStatus: j['geocode_status'] as String?,
       );
 
   String get label => '$name ($district)';

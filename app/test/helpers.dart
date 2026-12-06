@@ -13,6 +13,8 @@ import 'package:mandimitra/features/auth/session.dart';
 import 'package:mandimitra/features/pooling/pooling_models.dart';
 import 'package:mandimitra/features/pooling/pooling_providers.dart';
 import 'package:mandimitra/features/pooling/pooling_repository.dart';
+import 'package:mandimitra/features/prices/price_models.dart';
+import 'package:mandimitra/features/prices/price_repository.dart';
 import 'package:mandimitra/features/profile/location_service.dart';
 import 'package:mandimitra/features/profile/profile.dart';
 import 'package:mandimitra/features/profile/profile_repository.dart';
@@ -54,6 +56,13 @@ class FakeProfiles implements ProfileRepository {
   Future<Profile?> fetch(String userId) async => rows[userId];
   @override
   Future<void> upsert(Profile p) async => rows[p.id] = p;
+  final savedVarieties = <Map<String, String?>>[];
+  @override
+  Future<void> saveCropVarieties(String userId, Map<String, String?> v) async {
+    savedVarieties.add(v);
+    final p = rows[userId];
+    if (p != null) rows[userId] = p.copyWith(cropVarieties: v);
+  }
 }
 
 class FakeLocation implements LocationService {
@@ -129,6 +138,73 @@ class FakePooling implements PoolingRepository {
   Stream<int> changes() => changeCtrl.stream;
 }
 
+/// In-memory price backend. Set [failWith] to simulate being offline.
+class FakePrices implements PriceRepository {
+  FakePrices({List<PriceRow>? rows, Map<String, List<VarietyCount>>? varieties, List<HistoryPoint>? history})
+      : rows = rows ?? const [],
+        varietiesByCrop = varieties ?? const {},
+        historyPoints = history ?? const [];
+  List<PriceRow> rows;
+  Map<String, List<VarietyCount>> varietiesByCrop;
+  List<HistoryPoint> historyPoints;
+  Object? failWith;
+  final nearbyCalls = <(String, String?, double)>[];
+
+  void _check() {
+    if (failWith != null) throw failWith!;
+  }
+
+  @override
+  Future<List<PriceRow>> nearby({required String crop, String? variety, double? lat, double? lng,
+      double radiusKm = 150, int limit = 50}) async {
+    nearbyCalls.add((crop, variety, radiusKm));
+    _check();
+    // like the database: unverified mandis (distance null) are always returned
+    return rows
+        .where((r) => r.crop == crop && (variety == null || r.variety == variety))
+        .where((r) => r.distanceKm == null || r.distanceKm! <= radiusKm)
+        .toList();
+  }
+
+  @override
+  Future<List<VarietyCount>> varieties({required String crop, double? lat, double? lng, double radiusKm = 150}) async {
+    _check();
+    return varietiesByCrop[crop] ?? const [];
+  }
+
+  @override
+  Future<List<HistoryPoint>> history({required int mandiId, required String crop, String? variety, int days = 30}) async {
+    _check();
+    return historyPoints;
+  }
+
+  @override
+  Future<List<PriceRow>> mandiLatest(int mandiId) async {
+    _check();
+    return rows.where((r) => r.mandiId == mandiId).toList();
+  }
+}
+
+PriceRow priceRow({
+  int mandiId = 1,
+  String mandi = 'Guntur',
+  String district = 'Guntur',
+  String crop = 'red_chilli',
+  String variety = 'Red',
+  String grade = 'FAQ',
+  required DateTime date,
+  double modal = 27500,
+  double? min = 27000,
+  double? max = 28000,
+  double? km = 2,
+}) =>
+    PriceRow(
+      mandiId: mandiId, mandiName: mandi, district: district, state: 'Andhra Pradesh',
+      lat: km == null ? null : 16.3, lng: km == null ? null : 80.4, locationVerified: km != null,
+      crop: crop, variety: variety, grade: grade, arrivalDate: date,
+      minPrice: min, maxPrice: max, modalPrice: modal, distanceKm: km,
+    );
+
 class FakeDialer implements Dialer {
   final dialed = <String>[];
   @override
@@ -155,6 +231,7 @@ Future<ProviderContainer> pumpApp(
   LocationService? location,
   PoolingRepository? pooling,
   Dialer? dialer,
+  PriceRepository? prices,
   DateTime? now,
   Map<String, Object> prefs = const {'language': 'en'},
 }) async {
@@ -169,6 +246,7 @@ Future<ProviderContainer> pumpApp(
         location ?? FakeLocation(const LocationResult(LocationOutcome.denied))),
     poolingRepositoryProvider.overrideWithValue(pooling ?? FakePooling()),
     dialerProvider.overrideWithValue(dialer ?? FakeDialer()),
+    priceRepositoryProvider.overrideWithValue(prices ?? FakePrices()),
     if (now != null) clockProvider.overrideWithValue(() => now),
   ], retry: (_, _) => null);
   addTearDown(container.dispose);

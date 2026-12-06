@@ -6,6 +6,7 @@ import '../../core/crops.dart';
 import '../../core/router.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/session.dart';
+import '../prices/todays_prices_card.dart';
 
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
@@ -53,6 +54,8 @@ class HomePage extends ConsumerWidget {
                 Chip(label: Text(cropLabel(l, c), style: const TextStyle(fontSize: 18))),
             ],
           ),
+          const SizedBox(height: 24),
+          const TodaysPricesCard(),
         ],
       ),
     );

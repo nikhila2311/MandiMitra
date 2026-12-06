@@ -33,7 +33,7 @@
 | Backend / database | **Supabase** free tier (Postgres + Auth + Realtime + Storage) | No server to write or host; realtime needed for F4 and F3 |
 | Login | **Google sign-in** (via Supabase) | Phone-OTP login needs paid SMS. Every Android phone already has a Google account |
 | Mandi price data | **data.gov.in** Agmarknet daily-price API (free key) + Agmarknet historical downloads | Real, official data |
-| Daily data job + ML | **Python** scripts run by **GitHub Actions** cron (free) | Fetches prices daily, runs forecasts, writes to Supabase |
+| Daily data job + ML | **Python** scripts; daily fetch via Windows Task Scheduler on a PC in India (data.gov.in blocks foreign IPs; moves to Supabase in Module 11); GitHub Actions runs tests | Fetches prices daily, runs forecasts, writes to Supabase |
 | ML | pandas, scikit-learn, LightGBM/XGBoost | Forecast + baseline comparison |
 | Maps / distance | **OpenStreetMap** (flutter_map) + **OpenRouteService** free key (road distance) + Nominatim (one-time geocoding of mandis) | No Google Maps billing |
 | Push notifications | **Firebase Cloud Messaging** (free) | Alerts, pool requests |
@@ -194,6 +194,7 @@ Each module has: **Goal → Build → Done when (tests)**. Do not start the next
 
 ### Module 11 — Polish, field test, release
 - **Build:** Onboarding screens, empty states, error messages, app icon, splash; test with 3–5 real farmers; fix top issues; build release APK; README with screenshots; 2-minute demo video.
+- **Build:** Move daily fetch to Supabase scheduled function (pg_cron / Edge Function, Mumbai region) — replaces the Windows Task Scheduler job (data.gov.in blocks non-Indian IPs, so GitHub Actions can't fetch).
 - **Done when:**
   - [ ] A farmer can complete "compare mandis" without help.
   - [ ] No crash in a 30-minute session on a low-end phone.

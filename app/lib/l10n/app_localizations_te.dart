@@ -479,4 +479,146 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get tripHappenedQ => 'ఈ ట్రిప్ జరిగిందా?';
+
+  @override
+  String get pricesTitle => 'మండీ ధరలు';
+
+  @override
+  String get allVarieties => 'అన్ని రకాలు';
+
+  @override
+  String get sortNearest => 'దగ్గరవి';
+
+  @override
+  String get sortHighest => 'ఎక్కువ ధర';
+
+  @override
+  String get freshToday => 'ఈరోజు';
+
+  @override
+  String get freshYesterday => 'నిన్న';
+
+  @override
+  String freshDaysOld(int n) {
+    return '$n రోజుల పాతది';
+  }
+
+  @override
+  String priceDate(String date) {
+    return 'ధర తేదీ: $date';
+  }
+
+  @override
+  String get locationNotVerified => 'లొకేషన్ నిర్ధారించలేదు';
+
+  @override
+  String varietyCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n రకాలు',
+      one: '1 రకం',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lastUpdatedOffline(String time) {
+    return 'చివరి అప్‌డేట్: $time (ఆఫ్‌లైన్)';
+  }
+
+  @override
+  String lastUpdatedFailed(String time) {
+    return 'చివరి అప్‌డేట్: $time (రిఫ్రెష్ కాలేదు)';
+  }
+
+  @override
+  String get noPricesNearby =>
+      'మీ దగ్గర ఈ పంటకు గత 14 రోజుల్లో ధరలు లేవు. \"అన్ని రకాలు\" లేదా వేరే పంట చూడండి.';
+
+  @override
+  String get pricesNeedLocation =>
+      'మీ లొకేషన్ లేదు, అందుకే దూరం చూపించడం లేదు. ప్రొఫైల్‌లో జోడించండి.';
+
+  @override
+  String get perQuintal => 'క్వింటాల్‌కు';
+
+  @override
+  String minMaxRange(String range) {
+    return 'కనిష్ఠ–గరిష్ఠ $range';
+  }
+
+  @override
+  String get openInMaps => 'మ్యాప్‌లో చూడండి';
+
+  @override
+  String get latestPricesTitle => 'తాజా ధరలు (అన్ని పంటలు)';
+
+  @override
+  String get noPricesAtMandi => 'ఈ మండీలో గత 14 రోజుల్లో ధరలు లేవు.';
+
+  @override
+  String get chartTitle => 'గత 30 రోజులు';
+
+  @override
+  String get chartLegend => 'గీత = మోడల్ ధర · రంగు పట్టీ = కనిష్ఠ–గరిష్ఠ';
+
+  @override
+  String get chartEmpty => 'ఈ రకానికి గత 30 రోజుల్లో ధరలు లేవు.';
+
+  @override
+  String get chartTapHint => 'ఆ రోజు ధరల కోసం గీతపై ఒక చుక్కను తాకండి.';
+
+  @override
+  String dayPrices(String date, String modal, String range) {
+    return '$date: మోడల్ $modal · కనిష్ఠ–గరిష్ఠ $range';
+  }
+
+  @override
+  String get varietyLabel => 'రకం';
+
+  @override
+  String get todaysPricesTitle => 'మీ పంటలకు నేటి ధరలు';
+
+  @override
+  String nearestMandi(String mandi) {
+    return 'దగ్గరి మండీ: $mandi';
+  }
+
+  @override
+  String bestWithin(int km, String mandi) {
+    return '$km కి.మీ లోపు ఎక్కువ ధర: $mandi';
+  }
+
+  @override
+  String noPricesWithin(int km) {
+    return '$km కి.మీ లోపు గత 14 రోజుల్లో ధరలు లేవు.';
+  }
+
+  @override
+  String get seeAllMandis => 'అన్ని మండీలు చూడండి';
+
+  @override
+  String unverifiedSection(int n) {
+    return 'లొకేషన్ నిర్ధారించని మండీలు ($n)';
+  }
+
+  @override
+  String get radiusAll => 'AP+TS మొత్తం';
+
+  @override
+  String radiusWithin(int km) {
+    return '$km కి.మీ';
+  }
+
+  @override
+  String get sortLabel => 'క్రమం';
+
+  @override
+  String get distanceLabel => 'దూరం';
+
+  @override
+  String noPricesInRadius(int km) {
+    return '$km కి.మీ లోపు గత 14 రోజుల్లో ధరలు లేవు. దూరం పెంచి చూడండి.';
+  }
 }

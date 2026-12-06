@@ -13,6 +13,7 @@ __pycache__/
 data_pipeline/cache/
 data_pipeline/output/
 data_pipeline/backup/
+data_pipeline/logs/
 data_pipeline/raw_history/*
 !data_pipeline/raw_history/.gitkeep
 

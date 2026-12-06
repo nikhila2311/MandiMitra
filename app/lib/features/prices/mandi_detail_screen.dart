@@ -1,0 +1,368 @@
+import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../../core/crops.dart';
+import '../../core/errors.dart';
+import '../../l10n/app_localizations.dart';
+import '../pooling/pooling_providers.dart' show clockProvider;
+import 'mandis_page.dart' show MandiDetailArgs;
+import 'price_logic.dart';
+import 'price_models.dart';
+import 'price_providers.dart';
+import 'price_widgets.dart';
+
+class MandiDetailScreen extends ConsumerStatefulWidget {
+  const MandiDetailScreen({super.key, required this.mandiId, this.args});
+  final int mandiId;
+  final MandiDetailArgs? args;
+
+  @override
+  ConsumerState<MandiDetailScreen> createState() => _MandiDetailScreenState();
+}
+
+class _MandiDetailScreenState extends ConsumerState<MandiDetailScreen> {
+  late String crop = widget.args?.crop ?? ref.read(currentCropProvider);
+  late String? variety = widget.args?.variety;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final latest = ref.watch(mandiLatestProvider(widget.mandiId));
+    final rows = latest.value?.value ?? const <PriceRow>[];
+    final a = widget.args;
+    final header = a != null
+        ? MandiInfo(a.mandiName, a.district, a.state, a.lat, a.lng, a.locationVerified, a.distanceKm)
+        : rows.isEmpty
+            ? null
+            : MandiInfo.fromRow(rows.first);
+
+    // chart series: chosen variety, else the most traded one at this mandi for the crop
+    final cropRows = rows.where((r) => r.crop == crop).toList();
+    final chartVariety = variety ?? (cropRows.isEmpty ? null : cropRows.first.variety);
+
+    return Scaffold(
+      appBar: AppBar(title: Text(header?.name ?? l.pricesTitle)),
+      body: RefreshIndicator(
+        onRefresh: () async {
+          ref.invalidate(mandiLatestProvider(widget.mandiId));
+          if (chartVariety != null) {
+            ref.invalidate(historyProvider((mandiId: widget.mandiId, crop: crop, variety: chartVariety)));
+          }
+          try {
+            await ref.read(mandiLatestProvider(widget.mandiId).future);
+          } catch (_) {}
+        },
+        child: ListView(
+          key: const Key('detail-list'),
+          physics: const AlwaysScrollableScrollPhysics(),
+          padding: const EdgeInsets.only(bottom: 32),
+          children: [
+            if (latest.hasValue) CachedBanner(latest.value!),
+            if (header != null) _Header(info: header),
+            const Divider(height: 1),
+            // ---------------- 30-day chart
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+              child: Text(l.chartTitle, style: Theme.of(context).textTheme.titleLarge),
+            ),
+            ChipRow<String>(
+              keyPrefix: 'detail-crop',
+              items: kCrops.where((c) => c == crop || rows.any((r) => r.crop == c)).toList(),
+              selected: crop,
+              label: (c) => cropLabel(l, c),
+              onSelected: (c) => setState(() {
+                crop = c;
+                variety = null;
+              }),
+            ),
+            if (chartVariety != null)
+              ChipRow<String>(
+                keyPrefix: 'detail-variety',
+                items: {
+                  ...cropRows.map((r) => r.variety),
+                  chartVariety,
+                }.toList(),
+                selected: chartVariety,
+                label: (v) => v,
+                onSelected: (v) => setState(() => variety = v),
+              ),
+            if (chartVariety == null)
+              _Empty(l.chartEmpty)
+            else
+              _ChartSection(q: (mandiId: widget.mandiId, crop: crop, variety: chartVariety)),
+            const Divider(height: 24),
+            // ---------------- latest prices, all crops
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+              child: Text(l.latestPricesTitle, style: Theme.of(context).textTheme.titleLarge),
+            ),
+            switch (latest) {
+              AsyncValue(hasValue: true) when rows.isEmpty => _Empty(l.noPricesAtMandi),
+              AsyncValue(hasValue: true) => _LatestTable(
+                  rows: rows,
+                  onPick: (r) => setState(() {
+                    crop = r.crop;
+                    variety = r.variety;
+                  }),
+                ),
+              AsyncValue(:final error?) => ErrorRetry(
+                  message: friendlyError(l, error),
+                  onRetry: () => ref.invalidate(mandiLatestProvider(widget.mandiId))),
+              _ => const Padding(padding: EdgeInsets.all(24), child: Center(child: CircularProgressIndicator())),
+            },
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Empty extends StatelessWidget {
+  const _Empty(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        key: const Key('empty-state'),
+        padding: const EdgeInsets.all(24),
+        child: Text(text, textAlign: TextAlign.center, style: const TextStyle(fontSize: 17)),
+      );
+}
+
+/// Header data for the detail page (from the list, the search, or the first price row).
+class MandiInfo {
+  const MandiInfo(this.name, this.district, this.state, this.lat, this.lng, this.verified, this.distanceKm);
+  MandiInfo.fromRow(PriceRow r)
+      : this(r.mandiName, r.district, r.state, r.lat, r.lng, r.locationVerified, r.distanceKm);
+  final String name, district, state;
+  final double? lat, lng;
+  final bool verified;
+  final double? distanceKm;
+}
+
+class _Header extends ConsumerWidget {
+  const _Header({required this.info});
+  final MandiInfo info;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final row = info;
+    final o = ref.watch(originProvider).value;
+    final dist = row.distanceKm ??
+        (row.verified && o != null && row.lat != null ? haversineKm(o.$1, o.$2, row.lat!, row.lng!) : null);
+    final shown = PriceRow(
+        mandiId: 0, mandiName: row.name, crop: '', variety: '', grade: '',
+        arrivalDate: DateTime(2000), modalPrice: 0, distanceKm: dist);
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(row.name, style: Theme.of(context).textTheme.headlineSmall),
+        const SizedBox(height: 4),
+        Text([row.district, row.state].where((s) => s.isNotEmpty).join(', '), style: const TextStyle(fontSize: 17)),
+        const SizedBox(height: 4),
+        Row(children: [
+          Icon(dist == null ? Icons.location_off : Icons.place, size: 20),
+          const SizedBox(width: 4),
+          Flexible(child: Text(distanceText(l, shown), style: const TextStyle(fontSize: 17))),
+        ]),
+        const SizedBox(height: 12),
+        OutlinedButton.icon(
+          key: const Key('open-maps'),
+          icon: const Icon(Icons.map),
+          label: Text(l.openInMaps),
+          onPressed: () => launchUrl(mapsUri(row), mode: LaunchMode.externalApplication),
+        ),
+      ]),
+    );
+  }
+}
+
+/// Google Maps link: exact point when the location is verified, else a name search.
+Uri mapsUri(MandiInfo r) => Uri.https('www.google.com', '/maps/search/', {
+      'api': '1',
+      'query': r.verified && r.lat != null && r.lng != null
+          ? '${r.lat},${r.lng}'
+          : '${r.name} market yard, ${r.district}, ${r.state}',
+    });
+
+class _LatestTable extends StatelessWidget {
+  const _LatestTable({required this.rows, required this.onPick});
+  final List<PriceRow> rows;
+  final ValueChanged<PriceRow> onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      for (final c in kCrops)
+        if (rows.any((r) => r.crop == c)) ...[
+          Container(
+            width: double.infinity,
+            color: Colors.green.shade50,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: Text(cropLabel(l, c), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+          ),
+          for (final r in rows.where((r) => r.crop == c))
+            InkWell(
+              key: Key('latest-${r.crop}-${r.variety}-${r.grade}'),
+              onTap: () => onPick(r),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Row(children: [
+                    Expanded(child: VarietyGrade(r.variety, r.grade, size: 16)),
+                    const SizedBox(width: 8),
+                    Text(formatRupees(r.modalPrice), style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
+                  ]),
+                  if (r.minPrice != null && r.maxPrice != null)
+                    Text(l.minMaxRange(formatRange(r.minPrice!, r.maxPrice!)),
+                        style: TextStyle(fontSize: 14, color: Colors.grey.shade800)),
+                  FreshnessLabel(r.arrivalDate),
+                ]),
+              ),
+            ),
+        ],
+    ]);
+  }
+}
+
+class _ChartSection extends ConsumerStatefulWidget {
+  const _ChartSection({required this.q});
+  final HistoryQuery q;
+
+  @override
+  ConsumerState<_ChartSection> createState() => _ChartSectionState();
+}
+
+class _ChartSectionState extends ConsumerState<_ChartSection> {
+  int? picked; // index into points
+
+  @override
+  void didUpdateWidget(covariant _ChartSection old) {
+    super.didUpdateWidget(old);
+    if (old.q != widget.q) picked = null;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final h = ref.watch(historyProvider(widget.q));
+    return switch (h) {
+      AsyncValue(:final value?) when value.value.isEmpty => _Empty(l.chartEmpty),
+      AsyncValue(:final value?) => _chart(context, value.value),
+      AsyncValue(:final error?) => ErrorRetry(
+          message: friendlyError(l, error), onRetry: () => ref.invalidate(historyProvider(widget.q))),
+      _ => const SizedBox(height: 220, child: Center(child: CircularProgressIndicator())),
+    };
+  }
+
+  Widget _chart(BuildContext context, List<HistoryPoint> pts) {
+    final l = AppLocalizations.of(context);
+    final now = ref.watch(clockProvider)();
+    final start = DateTime(now.year, now.month, now.day).subtract(const Duration(days: 29));
+    double x(DateTime d) => daysOld(start, d).toDouble();
+    final lo = pts.map((p) => p.min).reduce((a, b) => a < b ? a : b);
+    final hi = pts.map((p) => p.max).reduce((a, b) => a > b ? a : b);
+    final pad = ((hi - lo) * 0.1).clamp(100, double.infinity);
+    final sel = pts[(picked ?? pts.length - 1).clamp(0, pts.length - 1)];
+    const green = Color(0xFF1B5E20);
+
+    LineChartBarData band(double Function(HistoryPoint) f) => LineChartBarData(
+          spots: [for (final p in pts) FlSpot(x(p.date), f(p))],
+          color: Colors.transparent,
+          barWidth: 0,
+          dotData: const FlDotData(show: false),
+        );
+
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(8, 8, 16, 0),
+        child: SizedBox(
+          key: const Key('history-chart'),
+          height: 240,
+          child: LineChart(LineChartData(
+            minX: 0,
+            maxX: 29,
+            minY: (lo - pad).clamp(0, double.infinity).toDouble(),
+            maxY: hi + pad,
+            lineBarsData: [
+              band((p) => p.min),
+              band((p) => p.max),
+              LineChartBarData(
+                spots: [for (final p in pts) FlSpot(x(p.date), p.modal)],
+                color: green,
+                barWidth: 3,
+                dotData: const FlDotData(show: true),
+              ),
+            ],
+            betweenBarsData: [BetweenBarsData(fromIndex: 0, toIndex: 1, color: green.withValues(alpha: 0.18))],
+            gridData: const FlGridData(drawVerticalLine: false),
+            borderData: FlBorderData(show: false),
+            titlesData: FlTitlesData(
+              topTitles: const AxisTitles(),
+              rightTitles: const AxisTitles(),
+              leftTitles: AxisTitles(
+                sideTitles: SideTitles(
+                  showTitles: true,
+                  reservedSize: 56,
+                  getTitlesWidget: (v, meta) => (v == meta.min || v == meta.max)
+                      ? const SizedBox.shrink()
+                      : Text(formatIndian(v), style: const TextStyle(fontSize: 11)),
+                ),
+              ),
+              bottomTitles: AxisTitles(
+                sideTitles: SideTitles(
+                  showTitles: true,
+                  interval: 7,
+                  reservedSize: 28,
+                  getTitlesWidget: (v, meta) {
+                    final d = start.add(Duration(days: v.round()));
+                    return Text('${d.day}/${d.month}', style: const TextStyle(fontSize: 12));
+                  },
+                ),
+              ),
+            ),
+            lineTouchData: LineTouchData(
+              touchSpotThreshold: 24,
+              touchCallback: (event, resp) {
+                final spots = resp?.lineBarSpots;
+                if (!event.isInterestedForInteractions || spots == null || spots.isEmpty) return;
+                final s = spots.firstWhere((s) => s.barIndex == 2, orElse: () => spots.first);
+                final i = pts.indexWhere((p) => x(p.date) == s.x);
+                if (i >= 0 && i != picked) setState(() => picked = i);
+              },
+              touchTooltipData: LineTouchTooltipData(
+                getTooltipItems: (spots) => [
+                  for (final s in spots)
+                    s.barIndex == 2
+                        ? LineTooltipItem(formatRupees(s.y),
+                            const TextStyle(color: Colors.white, fontWeight: FontWeight.w700))
+                        : null,
+                ],
+              ),
+            ),
+          )),
+        ),
+      ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+        child: Text(l.chartLegend, style: TextStyle(fontSize: 14, color: Colors.grey.shade800)),
+      ),
+      Container(
+        key: const Key('picked-day'),
+        margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(color: Colors.green.shade50, borderRadius: BorderRadius.circular(8)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(l.dayPrices(formatDay(sel.date), formatRupees(sel.modal), formatRange(sel.min, sel.max)),
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+          const SizedBox(height: 2),
+          Text(l.chartTapHint, style: TextStyle(fontSize: 13, color: Colors.grey.shade700)),
+        ]),
+      ),
+    ]);
+  }
+}

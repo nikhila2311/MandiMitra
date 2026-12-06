@@ -224,5 +224,141 @@
   "errTripClosed": "This trip is closed.",
   "errNotFound": "Trip not found.",
   "youTag": "you",
-  "tripHappenedQ": "Did this trip happen?"
+  "tripHappenedQ": "Did this trip happen?",
+  "pricesTitle": "Mandi prices",
+  "allVarieties": "All varieties",
+  "sortNearest": "Nearest",
+  "sortHighest": "Highest price",
+  "freshToday": "today",
+  "freshYesterday": "yesterday",
+  "freshDaysOld": "{n} days old",
+  "@freshDaysOld": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "priceDate": "Price date: {date}",
+  "@priceDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "locationNotVerified": "location not verified",
+  "varietyCount": "{n, plural, =1{1 variety} other{{n} varieties}}",
+  "@varietyCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "lastUpdatedOffline": "Last updated: {time} (offline)",
+  "@lastUpdatedOffline": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "lastUpdatedFailed": "Last updated: {time} (could not refresh)",
+  "@lastUpdatedFailed": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "noPricesNearby": "No prices in the last 14 days for this crop near you. Try \"All varieties\" or another crop.",
+  "pricesNeedLocation": "Your location is not set, so distances are not shown. Add it in your profile.",
+  "perQuintal": "per quintal",
+  "minMaxRange": "Min–max {range}",
+  "@minMaxRange": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "openInMaps": "Open in maps",
+  "latestPricesTitle": "Latest prices (all crops)",
+  "noPricesAtMandi": "No prices at this mandi in the last 14 days.",
+  "chartTitle": "Last 30 days",
+  "chartLegend": "Line = modal price · shaded band = min–max",
+  "chartEmpty": "No prices for this variety in the last 30 days.",
+  "chartTapHint": "Tap a point to see that day's prices.",
+  "dayPrices": "{date}: modal {modal} · min–max {range}",
+  "@dayPrices": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "modal": {
+        "type": "String"
+      },
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "varietyLabel": "Variety",
+  "todaysPricesTitle": "Today's prices for your crops",
+  "nearestMandi": "Nearest: {mandi}",
+  "@nearestMandi": {
+    "placeholders": {
+      "mandi": {
+        "type": "String"
+      }
+    }
+  },
+  "bestWithin": "Best within {km} km: {mandi}",
+  "@bestWithin": {
+    "placeholders": {
+      "km": {
+        "type": "int"
+      },
+      "mandi": {
+        "type": "String"
+      }
+    }
+  },
+  "noPricesWithin": "No prices within {km} km in the last 14 days.",
+  "@noPricesWithin": {
+    "placeholders": {
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "seeAllMandis": "See all mandis",
+  "unverifiedSection": "Mandis without verified location ({n})",
+  "@unverifiedSection": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "radiusAll": "All AP+TS",
+  "radiusWithin": "{km} km",
+  "@radiusWithin": {
+    "placeholders": {
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "sortLabel": "Sort",
+  "distanceLabel": "Distance",
+  "noPricesInRadius": "No prices within {km} km in the last 14 days. Try a bigger distance.",
+  "@noPricesInRadius": {
+    "placeholders": {
+      "km": {
+        "type": "int"
+      }
+    }
+  }
 }

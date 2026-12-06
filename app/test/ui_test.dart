@@ -28,13 +28,16 @@ void main() {
         auth: FakeAuth(userId: 'u1'), profiles: FakeProfiles({'u1': completeProfile}));
     expect(find.byType(NavigationDestination), findsNWidgets(5));
     for (final (label, module) in [
-      ('Compare', 4), ('Mandis', 3), ('My Sales', 5),
+      ('Compare', 4), ('My Sales', 5),
     ]) {
       await t.tap(find.descendant(
           of: find.byType(NavigationBar), matching: find.text(label)));
       await t.pumpAndSettle();
       expect(find.text('Coming in Module $module'), findsOneWidget, reason: label);
     }
+    await t.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Mandis')));
+    await t.pumpAndSettle();
+    expect(find.text('Mandi prices'), findsOneWidget);
     await t.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Pooling')));
     await t.pumpAndSettle();
     expect(find.text('Truck pooling'), findsOneWidget);

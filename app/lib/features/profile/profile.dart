@@ -10,6 +10,7 @@ class Profile {
     this.lng,
     this.language = 'te',
     this.crops = const [],
+    this.cropVarieties = const {},
   });
 
   final String id;
@@ -21,6 +22,9 @@ class Profile {
   final double? lng;
   final String language;
   final List<String> crops;
+
+  /// Chosen variety per crop (Mandis tab). Missing key or null = "All varieties".
+  final Map<String, String?> cropVarieties;
 
   bool get isComplete =>
       fullName.trim().isNotEmpty &&
@@ -39,6 +43,10 @@ class Profile {
         lng: (j['lng'] as num?)?.toDouble(),
         language: (j['language'] as String?) ?? 'te',
         crops: ((j['crops'] as List?) ?? const []).cast<String>(),
+        cropVarieties: {
+          for (final e in ((j['crop_varieties'] as Map?) ?? const {}).entries)
+            if (e.value == null || e.value is String) e.key as String: e.value as String?,
+        },
       );
 
   /// Columns we write (created_at/updated_at are set by the DB).
@@ -52,6 +60,7 @@ class Profile {
         'lng': lng,
         'language': language,
         'crops': crops,
+        'crop_varieties': cropVarieties,
       };
 
   Profile copyWith({
@@ -63,6 +72,7 @@ class Profile {
     double? lng,
     String? language,
     List<String>? crops,
+    Map<String, String?>? cropVarieties,
   }) =>
       Profile(
         id: id,
@@ -74,6 +84,7 @@ class Profile {
         lng: lng ?? this.lng,
         language: language ?? this.language,
         crops: crops ?? this.crops,
+        cropVarieties: cropVarieties ?? this.cropVarieties,
       );
 
   @override
@@ -87,11 +98,21 @@ class Profile {
       other.lat == lat &&
       other.lng == lng &&
       other.language == language &&
-      _listEq(other.crops, crops);
+      _listEq(other.crops, crops) &&
+      _mapEq(other.cropVarieties, cropVarieties);
 
   @override
   int get hashCode =>
-      Object.hash(id, fullName, village, district, state, lat, lng, language, Object.hashAll(crops));
+      Object.hash(id, fullName, village, district, state, lat, lng, language, Object.hashAll(crops),
+      Object.hashAllUnordered(cropVarieties.entries.map((e) => Object.hash(e.key, e.value))));
+
+  static bool _mapEq(Map a, Map b) {
+    if (a.length != b.length) return false;
+    for (final k in a.keys) {
+      if (!b.containsKey(k) || a[k] != b[k]) return false;
+    }
+    return true;
+  }
 
   static bool _listEq(List a, List b) {
     if (a.length != b.length) return false;

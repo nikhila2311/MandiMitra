@@ -1,5 +1,7 @@
 """Daily job: latest AP/TS prices for our 6 crops -> Supabase.
-Primary source: variety-wise resource; fallback: current-daily resource."""
+Primary source: variety-wise resource; fallback: current-daily resource.
+Fetches the last 7 days every run, so a day missed (laptop off) is caught up next
+time; the upsert key makes re-fetching the same day a no-op (idempotent)."""
 import argparse
 import logging
 import sys
@@ -10,12 +12,15 @@ from sources import fetch_latest
 
 log = logging.getLogger("fetch_prices")
 
+DEFAULT_DAYS = 7  # catch-up window
+
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--days", type=int, default=3, help="look back this many days")
+    ap.add_argument("--days", type=int, default=DEFAULT_DAYS,
+                    help=f"look back this many days (default {DEFAULT_DAYS})")
     args = ap.parse_args(argv)
-    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     import db
     sb = db.client()
     db.sync_crops(sb)

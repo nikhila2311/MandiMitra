@@ -6,6 +6,7 @@ import 'profile.dart';
 abstract class ProfileRepository {
   Future<Profile?> fetch(String userId);
   Future<void> upsert(Profile profile);
+  Future<void> saveCropVarieties(String userId, Map<String, String?> varieties);
 }
 
 class SupabaseProfileRepository implements ProfileRepository {
@@ -21,6 +22,10 @@ class SupabaseProfileRepository implements ProfileRepository {
   @override
   Future<void> upsert(Profile profile) =>
       _db.from('profiles').upsert(profile.toJson());
+
+  @override
+  Future<void> saveCropVarieties(String userId, Map<String, String?> varieties) =>
+      _db.from('profiles').update({'crop_varieties': varieties}).eq('id', userId);
 }
 
 final profileRepositoryProvider = Provider<ProfileRepository>(

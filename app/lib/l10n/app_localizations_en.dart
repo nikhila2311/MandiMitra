@@ -477,4 +477,146 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripHappenedQ => 'Did this trip happen?';
+
+  @override
+  String get pricesTitle => 'Mandi prices';
+
+  @override
+  String get allVarieties => 'All varieties';
+
+  @override
+  String get sortNearest => 'Nearest';
+
+  @override
+  String get sortHighest => 'Highest price';
+
+  @override
+  String get freshToday => 'today';
+
+  @override
+  String get freshYesterday => 'yesterday';
+
+  @override
+  String freshDaysOld(int n) {
+    return '$n days old';
+  }
+
+  @override
+  String priceDate(String date) {
+    return 'Price date: $date';
+  }
+
+  @override
+  String get locationNotVerified => 'location not verified';
+
+  @override
+  String varietyCount(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n varieties',
+      one: '1 variety',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String lastUpdatedOffline(String time) {
+    return 'Last updated: $time (offline)';
+  }
+
+  @override
+  String lastUpdatedFailed(String time) {
+    return 'Last updated: $time (could not refresh)';
+  }
+
+  @override
+  String get noPricesNearby =>
+      'No prices in the last 14 days for this crop near you. Try \"All varieties\" or another crop.';
+
+  @override
+  String get pricesNeedLocation =>
+      'Your location is not set, so distances are not shown. Add it in your profile.';
+
+  @override
+  String get perQuintal => 'per quintal';
+
+  @override
+  String minMaxRange(String range) {
+    return 'Min–max $range';
+  }
+
+  @override
+  String get openInMaps => 'Open in maps';
+
+  @override
+  String get latestPricesTitle => 'Latest prices (all crops)';
+
+  @override
+  String get noPricesAtMandi => 'No prices at this mandi in the last 14 days.';
+
+  @override
+  String get chartTitle => 'Last 30 days';
+
+  @override
+  String get chartLegend => 'Line = modal price · shaded band = min–max';
+
+  @override
+  String get chartEmpty => 'No prices for this variety in the last 30 days.';
+
+  @override
+  String get chartTapHint => 'Tap a point to see that day\'s prices.';
+
+  @override
+  String dayPrices(String date, String modal, String range) {
+    return '$date: modal $modal · min–max $range';
+  }
+
+  @override
+  String get varietyLabel => 'Variety';
+
+  @override
+  String get todaysPricesTitle => 'Today\'s prices for your crops';
+
+  @override
+  String nearestMandi(String mandi) {
+    return 'Nearest: $mandi';
+  }
+
+  @override
+  String bestWithin(int km, String mandi) {
+    return 'Best within $km km: $mandi';
+  }
+
+  @override
+  String noPricesWithin(int km) {
+    return 'No prices within $km km in the last 14 days.';
+  }
+
+  @override
+  String get seeAllMandis => 'See all mandis';
+
+  @override
+  String unverifiedSection(int n) {
+    return 'Mandis without verified location ($n)';
+  }
+
+  @override
+  String get radiusAll => 'All AP+TS';
+
+  @override
+  String radiusWithin(int km) {
+    return '$km km';
+  }
+
+  @override
+  String get sortLabel => 'Sort';
+
+  @override
+  String get distanceLabel => 'Distance';
+
+  @override
+  String noPricesInRadius(int km) {
+    return 'No prices within $km km in the last 14 days. Try a bigger distance.';
+  }
 }

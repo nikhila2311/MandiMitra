@@ -55,7 +55,7 @@ def recent_dates(days: int, today: date | None = None) -> list[date]:
     return [today - timedelta(days=i) for i in range(days)]
 
 
-def fetch_latest(api_key: str, days: int = 3) -> tuple[list[dict], str]:
+def fetch_latest(api_key: str, days: int = 7) -> tuple[list[dict], str]:
     """Primary: variety-wise. Fallback: current-daily. Raises SourceDown if both fail."""
     errors = []
     try:

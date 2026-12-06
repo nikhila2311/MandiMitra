@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../features/auth/login_screen.dart';
 import '../features/auth/session.dart';
+import '../features/compare/compare_page.dart';
 import '../features/auth/splash_screen.dart';
 import '../features/home/home_page.dart';
 import '../features/home/home_shell.dart';
@@ -80,7 +81,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _, shell) => HomeShell(shell: shell),
         branches: [
           StatefulShellBranch(routes: [tab(Routes.home, const HomePage())]),
-          StatefulShellBranch(routes: [tab(Routes.compare, const PlaceholderPage(module: 4))]),
+          StatefulShellBranch(routes: [tab(Routes.compare, const ComparePage())]),
           StatefulShellBranch(routes: [
             GoRoute(
               path: Routes.mandis,
@@ -102,7 +103,11 @@ final routerProvider = Provider<GoRouter>((ref) {
               pageBuilder: (_, _) => const NoTransitionPage(child: PoolingHome()),
               routes: [
                 GoRoute(path: 'post', builder: (_, _) => const PostTripScreen()),
-                GoRoute(path: 'find', builder: (_, _) => const FindTripsScreen()),
+                GoRoute(
+                  path: 'find',
+                  builder: (_, s) => FindTripsScreen(
+                      args: s.extra is FindTripsArgs ? s.extra as FindTripsArgs : null),
+                ),
                 GoRoute(
                   path: 'trip/:id',
                   builder: (_, s) => TripDetailScreen(

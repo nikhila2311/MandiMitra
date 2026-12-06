@@ -27,8 +27,11 @@ void main() {
     await pumpApp(t,
         auth: FakeAuth(userId: 'u1'), profiles: FakeProfiles({'u1': completeProfile}));
     expect(find.byType(NavigationDestination), findsNWidgets(5));
+    await t.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text('Compare')));
+    await t.pumpAndSettle();
+    expect(find.text('Compare mandis'), findsOneWidget);
     for (final (label, module) in [
-      ('Compare', 4), ('My Sales', 5),
+      ('My Sales', 5),
     ]) {
       await t.tap(find.descendant(
           of: find.byType(NavigationBar), matching: find.text(label)));

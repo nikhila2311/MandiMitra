@@ -648,4 +648,254 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chipNoData => 'no data';
+
+  @override
+  String get compareTitle => 'Compare mandis';
+
+  @override
+  String get compareQuantityLabel => 'Quantity (quintals)';
+
+  @override
+  String get compareQuantityInvalid => 'Enter quintals (more than 0)';
+
+  @override
+  String get compareEnterQuantity =>
+      'Enter the quantity to see your estimated net at each mandi.';
+
+  @override
+  String compareFrom(String place) {
+    return 'From: $place';
+  }
+
+  @override
+  String get compareCurrentLocation => 'current location';
+
+  @override
+  String get compareUseProfileLocation => 'Use my village';
+
+  @override
+  String get compareNeedLocation =>
+      'Your location is not set. Add it in your profile or use your current location.';
+
+  @override
+  String get compareGpsFailed => 'Could not get your current location.';
+
+  @override
+  String get compareTransport => 'Transport';
+
+  @override
+  String get transportFixed => 'I\'ll enter transport cost';
+
+  @override
+  String get transportShared => 'I\'ll share a truck';
+
+  @override
+  String get transportSharedVehicle => 'Vehicle to share';
+
+  @override
+  String get fixedTransportLabel => 'Transport cost (₹, total)';
+
+  @override
+  String get fixedTransportInvalid => 'Enter the transport cost in rupees';
+
+  @override
+  String get editCosts => 'Edit costs';
+
+  @override
+  String get editCostsTitle => 'Selling costs';
+
+  @override
+  String get costsPlaceholderNote =>
+      'Placeholder values — edit to match your mandi.';
+
+  @override
+  String get costCommission => 'Commission (%)';
+
+  @override
+  String get costMarketFee => 'Market fee (%)';
+
+  @override
+  String get costHamali => 'Hamali / loading (₹ per quintal)';
+
+  @override
+  String get costWeighing => 'Weighing (₹ per quintal)';
+
+  @override
+  String get costMisc => 'Other charges (₹ per quintal)';
+
+  @override
+  String costRatePerKm(String vehicle) {
+    return '$vehicle: rate (₹ per km)';
+  }
+
+  @override
+  String costDefault(String value) {
+    return 'Default: $value';
+  }
+
+  @override
+  String get costsReset => 'Reset to defaults';
+
+  @override
+  String get costInvalid => 'Enter a number, 0 or more';
+
+  @override
+  String get costPctTooHigh => 'At most 20%';
+
+  @override
+  String get estimateNote =>
+      'Estimate only. Final amount depends on grade, weighing, deductions and buyer offers.';
+
+  @override
+  String bestReturn(String mandi, String amount, String nearest) {
+    return 'Best estimated return: $mandi, $amount more than $nearest';
+  }
+
+  @override
+  String bestIsNearest(String mandi) {
+    return 'Best estimated return: $mandi, the nearest mandi';
+  }
+
+  @override
+  String moreThanNearest(String amount) {
+    return '$amount more than nearest';
+  }
+
+  @override
+  String lessThanNearest(String amount) {
+    return '$amount less than nearest';
+  }
+
+  @override
+  String get sameAsNearest => 'Same as nearest';
+
+  @override
+  String get nearestChip => 'Nearest';
+
+  @override
+  String extraTravel(String time) {
+    return '$time more travel';
+  }
+
+  @override
+  String durationHoursMinutes(int h, int m) {
+    return '$h h $m min';
+  }
+
+  @override
+  String durationMinutes(int m) {
+    return '$m min';
+  }
+
+  @override
+  String roadDistance(String km) {
+    return '$km km';
+  }
+
+  @override
+  String approxDistance(String km) {
+    return '$km km (approx.)';
+  }
+
+  @override
+  String get netEstimated => 'Estimated net';
+
+  @override
+  String netPerQuintal(String amount) {
+    return '$amount per quintal';
+  }
+
+  @override
+  String priceOn(String price, String date) {
+    return '$price/q · $date';
+  }
+
+  @override
+  String priceAgeWarning(int days) {
+    return '$days days old';
+  }
+
+  @override
+  String netRange(String low, String high) {
+    return 'Could be $low – $high depending on grade (from min/max price)';
+  }
+
+  @override
+  String withOwnVehicle(String amount) {
+    return 'Hiring the whole vehicle: $amount';
+  }
+
+  @override
+  String get showBreakdown => 'Show breakdown';
+
+  @override
+  String get hideBreakdown => 'Hide breakdown';
+
+  @override
+  String bdGross(String qty, String price) {
+    return 'Sale value ($qty q × $price)';
+  }
+
+  @override
+  String bdTransportTrips(int n) {
+    return 'Transport ($n trips)';
+  }
+
+  @override
+  String get bdTransportOneTrip => 'Transport (1 trip)';
+
+  @override
+  String get bdTransportShared => 'Transport (your share)';
+
+  @override
+  String get bdTransportFixed => 'Transport (your amount)';
+
+  @override
+  String get bdHamali => 'Hamali / loading';
+
+  @override
+  String get bdWeighing => 'Weighing';
+
+  @override
+  String get bdMisc => 'Other charges';
+
+  @override
+  String bdCommission(String pct) {
+    return 'Commission ($pct%)';
+  }
+
+  @override
+  String bdMarketFee(String pct) {
+    return 'Market fee ($pct%)';
+  }
+
+  @override
+  String get bdNet => 'Net';
+
+  @override
+  String get findSharedTruck => 'Find a shared truck to this mandi';
+
+  @override
+  String get noRecentTitle => 'No recent price (not included)';
+
+  @override
+  String noRecentLast(String date) {
+    return 'last price $date';
+  }
+
+  @override
+  String compareEmpty(String variety) {
+    return 'No mandi within 200 km has a $variety price in the last 14 days.';
+  }
+
+  @override
+  String get compareNoVariety => 'No recent prices for this crop near you.';
+
+  @override
+  String get compareDistanceNote =>
+      'Road distances from OpenRouteService. \"approx.\" = straight line × 1.3.';
+
+  @override
+  String get costRateNote =>
+      'Rate is per km from your village to the mandi (one way). The empty return trip is included in the rate.';
 }

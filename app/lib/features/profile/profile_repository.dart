@@ -7,6 +7,7 @@ abstract class ProfileRepository {
   Future<Profile?> fetch(String userId);
   Future<void> upsert(Profile profile);
   Future<void> saveCropVarieties(String userId, Map<String, String?> varieties);
+  Future<void> saveCostOverrides(String userId, Map<String, Object?> overrides);
 }
 
 class SupabaseProfileRepository implements ProfileRepository {
@@ -26,6 +27,10 @@ class SupabaseProfileRepository implements ProfileRepository {
   @override
   Future<void> saveCropVarieties(String userId, Map<String, String?> varieties) =>
       _db.from('profiles').update({'crop_varieties': varieties}).eq('id', userId);
+
+  @override
+  Future<void> saveCostOverrides(String userId, Map<String, Object?> overrides) =>
+      _db.from('profiles').update({'cost_overrides': overrides}).eq('id', userId);
 }
 
 final profileRepositoryProvider = Provider<ProfileRepository>(

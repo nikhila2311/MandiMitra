@@ -32,3 +32,6 @@ app/ios/Pods/
 CLAUDE.md
 .claude/
 .env.example
+
+# Supabase CLI link state
+supabase/.temp/

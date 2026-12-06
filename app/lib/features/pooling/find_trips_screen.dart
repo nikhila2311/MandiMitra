@@ -12,8 +12,17 @@ import 'pooling_providers.dart';
 import 'pooling_repository.dart';
 import 'pooling_ui.dart';
 
+/// Prefill for the Find screen (e.g. from Compare: "Find a shared truck to this mandi").
+class FindTripsArgs {
+  const FindTripsArgs({this.crop, this.quantityQ, this.mandi});
+  final String? crop;
+  final double? quantityQ;
+  final Mandi? mandi;
+}
+
 class FindTripsScreen extends ConsumerStatefulWidget {
-  const FindTripsScreen({super.key});
+  const FindTripsScreen({super.key, this.args});
+  final FindTripsArgs? args;
   @override
   ConsumerState<FindTripsScreen> createState() => _FindTripsScreenState();
 }
@@ -35,6 +44,12 @@ class _FindTripsScreenState extends ConsumerState<FindTripsScreen> {
     super.initState();
     final p = ref.read(sessionProvider).profile;
     _crop = (p?.crops.isNotEmpty ?? false) ? p!.crops.first : kCrops.first;
+    final a = widget.args;
+    if (a != null) {
+      if (a.crop != null && kCrops.contains(a.crop)) _crop = a.crop!;
+      if (a.quantityQ != null && a.quantityQ! > 0) _qty.text = fmtQ(a.quantityQ!);
+      _mandi = a.mandi;
+    }
     _lat = p?.lat;
     _lng = p?.lng;
     _date = dateOnly(DateTime.now()).add(const Duration(days: 1));

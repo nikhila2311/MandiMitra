@@ -127,7 +127,7 @@ Each module has: **Goal → Build → Done when (tests)**. Do not start the next
   - Pure Dart function `calculateNetReturn()` with unit tests.
   - Results screen: ranked mandis, net amount, "₹X more than nearest mandi", cost breakdown, open route on map.
 - **Done when:**
-  - [ ] Unit test with the reference example passes exactly:
+  - [x] Unit test with the reference example passes exactly:
 
     | | Nellore | Guntur | Vijayawada |
     |---|---|---|---|
@@ -138,9 +138,9 @@ Each module has: **Goal → Build → Done when (tests)**. Do not start the next
     | **= net** | **4,40,500** | **4,83,000** | **4,71,650** |
 
     → best = Guntur, +₹42,500 vs Nellore.
-  - [ ] Edge cases: zero quantity, mandi with no price today (shows "no recent price", not ₹0), very far mandi.
+  - [x] Edge cases: zero quantity, mandi with no price today (shows "no recent price", not ₹0), very far mandi.
   - [ ] Distances within ~10% of Google Maps for 3 test routes.
-  - [ ] Every result screen shows the "estimate only" note.
+  - [x] Every result screen shows the "estimate only" note.
 
 ### Module 5 — Fair-price check + sales ledger
 - **Build:** "Check an offer": enter trader's offer → compare with recent reference modal price for that crop/variety/mandi → show difference and a checklist (grade, moisture, weighing, deductions, payment terms). "My Sales": record offers and final sales (qty, price, deductions, paid / pending).

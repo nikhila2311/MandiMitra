@@ -33,6 +33,7 @@ final appConfiguredProvider = Provider<bool>((ref) => AppConfig.isConfigured);
 
 String _profileKey(String uid) => 'profile_cache:$uid';
 String _dirtyKey(String uid) => 'profile_varieties_dirty:$uid';
+String _costsDirtyKey(String uid) => 'profile_costs_dirty:$uid';
 
 class SessionController extends Notifier<SessionState> {
   Timer? _reconnect;
@@ -101,6 +102,10 @@ class SessionController extends Notifier<SessionState> {
       if (local != null && (prefs.getBool(_dirtyKey(uid)) ?? false)) {
         await repo.saveCropVarieties(uid, local.cropVarieties);
         await prefs.remove(_dirtyKey(uid));
+      }
+      if (local != null && (prefs.getBool(_costsDirtyKey(uid)) ?? false)) {
+        await repo.saveCostOverrides(uid, local.costOverrides);
+        await prefs.remove(_costsDirtyKey(uid));
       }
       final p = await repo.fetch(uid);
       if (!ref.mounted) return;
@@ -196,6 +201,22 @@ class SessionController extends Notifier<SessionState> {
     }
   }
 
+  /// Saves the farmer's own costs (Compare > Edit costs). Offline: kept on the
+  /// phone and pushed when the connection returns.
+  Future<void> setCostOverrides(Map<String, Object?> overrides) async {
+    final p = state.profile;
+    if (p == null) return;
+    final np = p.copyWith(costOverrides: Map.unmodifiable(overrides));
+    if (np == p) return;
+    state = state.copyWith(profile: np);
+    await _cacheProfile(np);
+    try {
+      await ref.read(profileRepositoryProvider).saveCostOverrides(p.id, np.costOverrides);
+    } catch (_) {
+      await ref.read(sharedPrefsProvider).setBool(_costsDirtyKey(p.id), true);
+    }
+  }
+
   Future<void> signOut() async {
     final uid = state.userId;
     await ref.read(authRepositoryProvider).signOut();
@@ -203,6 +224,7 @@ class SessionController extends Notifier<SessionState> {
       final prefs = ref.read(sharedPrefsProvider);
       await prefs.remove(_profileKey(uid)); // shared phones: don't keep someone's profile
       await prefs.remove(_dirtyKey(uid));
+      await prefs.remove(_costsDirtyKey(uid));
     }
     _stopReconnect();
     if (ref.mounted) state = const SessionState(SessionStatus.signedOut);

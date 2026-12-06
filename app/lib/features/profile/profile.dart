@@ -11,6 +11,7 @@ class Profile {
     this.language = 'te',
     this.crops = const [],
     this.cropVarieties = const {},
+    this.costOverrides = const {},
   });
 
   final String id;
@@ -25,6 +26,11 @@ class Profile {
 
   /// Chosen variety per crop (Mandis tab). Missing key or null = "All varieties".
   final Map<String, String?> cropVarieties;
+
+  /// The farmer's own selling costs and transport choice from Compare > "Edit costs"
+  /// (commission_pct, market_fee_pct, hamali_per_q, weighing_per_q, misc_per_q,
+  /// `rate_per_km:<vehicle>`, vehicle, transport_mode, fixed_transport_rs).
+  final Map<String, Object?> costOverrides;
 
   bool get isComplete =>
       fullName.trim().isNotEmpty &&
@@ -47,6 +53,10 @@ class Profile {
           for (final e in ((j['crop_varieties'] as Map?) ?? const {}).entries)
             if (e.value == null || e.value is String) e.key as String: e.value as String?,
         },
+        costOverrides: {
+          for (final e in ((j['cost_overrides'] as Map?) ?? const {}).entries)
+            if (e.value == null || e.value is num || e.value is String) e.key as String: e.value,
+        },
       );
 
   /// Columns we write (created_at/updated_at are set by the DB).
@@ -61,6 +71,7 @@ class Profile {
         'language': language,
         'crops': crops,
         'crop_varieties': cropVarieties,
+        'cost_overrides': costOverrides,
       };
 
   Profile copyWith({
@@ -73,6 +84,7 @@ class Profile {
     String? language,
     List<String>? crops,
     Map<String, String?>? cropVarieties,
+    Map<String, Object?>? costOverrides,
   }) =>
       Profile(
         id: id,
@@ -85,6 +97,7 @@ class Profile {
         language: language ?? this.language,
         crops: crops ?? this.crops,
         cropVarieties: cropVarieties ?? this.cropVarieties,
+        costOverrides: costOverrides ?? this.costOverrides,
       );
 
   @override
@@ -99,7 +112,8 @@ class Profile {
       other.lng == lng &&
       other.language == language &&
       _listEq(other.crops, crops) &&
-      _mapEq(other.cropVarieties, cropVarieties);
+      _mapEq(other.cropVarieties, cropVarieties) &&
+      _mapEq(other.costOverrides, costOverrides);
 
   @override
   int get hashCode =>

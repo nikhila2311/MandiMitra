@@ -11,6 +11,8 @@ import 'package:mandimitra/core/connectivity.dart';
 import 'package:mandimitra/core/locale.dart';
 import 'package:mandimitra/features/auth/auth_repository.dart';
 import 'package:mandimitra/features/auth/session.dart';
+import 'package:mandimitra/features/compare/compare_logic.dart';
+import 'package:mandimitra/features/compare/compare_repository.dart';
 import 'package:mandimitra/features/pooling/pooling_models.dart';
 import 'package:mandimitra/features/pooling/pooling_providers.dart';
 import 'package:mandimitra/features/pooling/pooling_repository.dart';
@@ -78,6 +80,15 @@ class FakeProfiles implements ProfileRepository {
     savedVarieties.add(v);
     final p = rows[userId];
     if (p != null) rows[userId] = p.copyWith(cropVarieties: v);
+  }
+
+  final savedCosts = <Map<String, Object?>>[];
+  @override
+  Future<void> saveCostOverrides(String userId, Map<String, Object?> o) async {
+    _check();
+    savedCosts.add(o);
+    final p = rows[userId];
+    if (p != null) rows[userId] = p.copyWith(costOverrides: o);
   }
 }
 
@@ -214,6 +225,68 @@ class FakePrices implements PriceRepository {
   }
 }
 
+const testVehicles = [
+  VehicleType(code: 'tractor_trolley', nameEn: 'Tractor with trolley', nameTe: 'ట్రాక్టర్ ట్రాలీ',
+      capacityQ: 40, ratePerKm: 35, minCharge: 1500),
+  VehicleType(code: 'lorry_10w', nameEn: '10-wheel lorry', nameTe: '10 చక్రాల లారీ',
+      capacityQ: 160, ratePerKm: 60, minCharge: 5000),
+];
+
+class FakeCompare implements CompareRepository {
+  FakeCompare({List<Candidate>? candidates, this.road = const {}, this.noRecentRows = const [],
+      this.defaults = const CostSettings(commissionPct: 1, marketFeePct: 1, hamaliPerQ: 15, weighingPerQ: 3, miscPerQ: 5),
+      this.vehicleList = testVehicles})
+      : candidateRows = candidates ?? const [];
+  List<Candidate> candidateRows;
+  Map<int, RoadDistance> road;
+  List<NoRecentPrice> noRecentRows;
+  CostSettings defaults;
+  List<VehicleType> vehicleList;
+  Object? failWith;
+  Object? roadFailWith;
+  final candidateCalls = <(String, String?, double, double)>[];
+  final roadCalls = <List<int>>[];
+
+  void _check() {
+    if (failWith != null) throw failWith!;
+  }
+
+  @override
+  Future<List<Candidate>> candidates({required double lat, required double lng, required String crop,
+      String? variety, double radiusKm = 200, int max = 10}) async {
+    candidateCalls.add((crop, variety, lat, lng));
+    _check();
+    return candidateRows.where((c) => variety == null || c.variety == variety).toList();
+  }
+
+  @override
+  Future<List<NoRecentPrice>> noRecent({required double lat, required double lng, required String crop,
+      String? variety, double radiusKm = 200}) async {
+    _check();
+    return noRecentRows;
+  }
+
+  @override
+  Future<List<RoadDistance>> roadDistances({required double lat, required double lng, required List<int> mandiIds}) async {
+    roadCalls.add(mandiIds);
+    _check();
+    if (roadFailWith != null) throw roadFailWith!;
+    return [for (final id in mandiIds) road[id] ?? RoadDistance(mandiId: id)];
+  }
+
+  @override
+  Future<CostSettings> costDefaults({required String state, required String crop}) async {
+    _check();
+    return defaults;
+  }
+
+  @override
+  Future<List<VehicleType>> vehicles() async {
+    _check();
+    return vehicleList;
+  }
+}
+
 PriceRow priceRow({
   int mandiId = 1,
   String mandi = 'Guntur',
@@ -261,6 +334,7 @@ Future<ProviderContainer> pumpApp(
   PoolingRepository? pooling,
   Dialer? dialer,
   PriceRepository? prices,
+  CompareRepository? compare,
   Connectivity? connectivity,
   DateTime? now,
   Map<String, Object> prefs = const {'language': 'en'},
@@ -277,6 +351,7 @@ Future<ProviderContainer> pumpApp(
     poolingRepositoryProvider.overrideWithValue(pooling ?? FakePooling()),
     dialerProvider.overrideWithValue(dialer ?? FakeDialer()),
     priceRepositoryProvider.overrideWithValue(prices ?? FakePrices()),
+    compareRepositoryProvider.overrideWithValue(compare ?? FakeCompare()),
     connectivityProvider.overrideWithValue(connectivity ?? FakeConnectivity()),
     reconnectIntervalProvider.overrideWithValue(null), // tests call checkConnection() themselves
     if (now != null) clockProvider.overrideWithValue(() => now),

@@ -13,7 +13,7 @@ final priceCacheProvider = Provider<PriceCache>((ref) => PriceCache(ref.watch(sh
 
 /// Ties a price query to the session's offline state: refetch when the connection
 /// returns; tell the session when a fetch fell back to the offline cache.
-Future<Cached<T>> _tracked<T>(Ref ref, Future<Cached<T>> Function() load) async {
+Future<Cached<T>> trackOffline<T>(Ref ref, Future<Cached<T>> Function() load) async {
   ref.listen(sessionProvider.select((s) => s.offline), (was, now) {
     if (was == true && now == false) ref.invalidateSelf();
   });
@@ -94,7 +94,7 @@ typedef CropRadius = ({String crop, int? radiusKm});
 final varietiesProvider = FutureProvider.family<Cached<List<VarietyCount>>, CropRadius>((ref, q) async {
   final crop = q.crop;
   final o = await ref.watch(originProvider.future);
-  return _tracked(ref, () => ref.read(priceCacheProvider).load(
+  return trackOffline(ref, () => ref.read(priceCacheProvider).load(
         key: PriceCache.key(['varieties', crop, q.radiusKm]),
         fetch: () => ref.read(priceRepositoryProvider).varieties(
             crop: crop, lat: o?.$1, lng: o?.$2, radiusKm: q.radiusKm?.toDouble() ?? kAllRadiusKm),
@@ -111,7 +111,7 @@ typedef PriceQuery = ({String crop, String? variety, int? radiusKm});
 /// The database also returns mandis whose location is not verified (distance null).
 final nearbyPricesProvider = FutureProvider.family<Cached<List<PriceRow>>, PriceQuery>((ref, q) async {
   final o = await ref.watch(originProvider.future);
-  return _tracked(ref, () => ref.read(priceCacheProvider).load(
+  return trackOffline(ref, () => ref.read(priceCacheProvider).load(
         key: PriceCache.key(['nearby', q.crop, q.variety, q.radiusKm]),
         fetch: () => ref.read(priceRepositoryProvider).nearby(
               crop: q.crop,
@@ -128,7 +128,7 @@ final nearbyPricesProvider = FutureProvider.family<Cached<List<PriceRow>>, Price
 });
 
 final mandiLatestProvider = FutureProvider.family<Cached<List<PriceRow>>, int>((ref, mandiId) {
-  return _tracked(ref, () => ref.read(priceCacheProvider).load(
+  return trackOffline(ref, () => ref.read(priceCacheProvider).load(
         key: PriceCache.key(['mandi', mandiId]),
         fetch: () => ref.read(priceRepositoryProvider).mandiLatest(mandiId),
         encode: (v) => [for (final r in v) r.toJson()],
@@ -140,7 +140,7 @@ final mandiLatestProvider = FutureProvider.family<Cached<List<PriceRow>>, int>((
 typedef HistoryQuery = ({int mandiId, String crop, String? variety});
 
 final historyProvider = FutureProvider.family<Cached<List<HistoryPoint>>, HistoryQuery>((ref, q) {
-  return _tracked(ref, () => ref.read(priceCacheProvider).load(
+  return trackOffline(ref, () => ref.read(priceCacheProvider).load(
         key: PriceCache.key(['history', q.mandiId, q.crop, q.variety]),
         fetch: () =>
             ref.read(priceRepositoryProvider).history(mandiId: q.mandiId, crop: q.crop, variety: q.variety),

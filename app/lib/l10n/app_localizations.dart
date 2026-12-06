@@ -1222,6 +1222,402 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'no data'**
   String get chipNoData;
+
+  /// No description provided for @compareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare mandis'**
+  String get compareTitle;
+
+  /// No description provided for @compareQuantityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity (quintals)'**
+  String get compareQuantityLabel;
+
+  /// No description provided for @compareQuantityInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter quintals (more than 0)'**
+  String get compareQuantityInvalid;
+
+  /// No description provided for @compareEnterQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the quantity to see your estimated net at each mandi.'**
+  String get compareEnterQuantity;
+
+  /// No description provided for @compareFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From: {place}'**
+  String compareFrom(String place);
+
+  /// No description provided for @compareCurrentLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'current location'**
+  String get compareCurrentLocation;
+
+  /// No description provided for @compareUseProfileLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my village'**
+  String get compareUseProfileLocation;
+
+  /// No description provided for @compareNeedLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Your location is not set. Add it in your profile or use your current location.'**
+  String get compareNeedLocation;
+
+  /// No description provided for @compareGpsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not get your current location.'**
+  String get compareGpsFailed;
+
+  /// No description provided for @compareTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport'**
+  String get compareTransport;
+
+  /// No description provided for @transportFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ll enter transport cost'**
+  String get transportFixed;
+
+  /// No description provided for @transportShared.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'ll share a truck'**
+  String get transportShared;
+
+  /// No description provided for @transportSharedVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle to share'**
+  String get transportSharedVehicle;
+
+  /// No description provided for @fixedTransportLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport cost (₹, total)'**
+  String get fixedTransportLabel;
+
+  /// No description provided for @fixedTransportInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the transport cost in rupees'**
+  String get fixedTransportInvalid;
+
+  /// No description provided for @editCosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit costs'**
+  String get editCosts;
+
+  /// No description provided for @editCostsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Selling costs'**
+  String get editCostsTitle;
+
+  /// No description provided for @costsPlaceholderNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Placeholder values — edit to match your mandi.'**
+  String get costsPlaceholderNote;
+
+  /// No description provided for @costCommission.
+  ///
+  /// In en, this message translates to:
+  /// **'Commission (%)'**
+  String get costCommission;
+
+  /// No description provided for @costMarketFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Market fee (%)'**
+  String get costMarketFee;
+
+  /// No description provided for @costHamali.
+  ///
+  /// In en, this message translates to:
+  /// **'Hamali / loading (₹ per quintal)'**
+  String get costHamali;
+
+  /// No description provided for @costWeighing.
+  ///
+  /// In en, this message translates to:
+  /// **'Weighing (₹ per quintal)'**
+  String get costWeighing;
+
+  /// No description provided for @costMisc.
+  ///
+  /// In en, this message translates to:
+  /// **'Other charges (₹ per quintal)'**
+  String get costMisc;
+
+  /// No description provided for @costRatePerKm.
+  ///
+  /// In en, this message translates to:
+  /// **'{vehicle}: rate (₹ per km)'**
+  String costRatePerKm(String vehicle);
+
+  /// No description provided for @costDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default: {value}'**
+  String costDefault(String value);
+
+  /// No description provided for @costsReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset to defaults'**
+  String get costsReset;
+
+  /// No description provided for @costInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number, 0 or more'**
+  String get costInvalid;
+
+  /// No description provided for @costPctTooHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'At most 20%'**
+  String get costPctTooHigh;
+
+  /// No description provided for @estimateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate only. Final amount depends on grade, weighing, deductions and buyer offers.'**
+  String get estimateNote;
+
+  /// No description provided for @bestReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Best estimated return: {mandi}, {amount} more than {nearest}'**
+  String bestReturn(String mandi, String amount, String nearest);
+
+  /// No description provided for @bestIsNearest.
+  ///
+  /// In en, this message translates to:
+  /// **'Best estimated return: {mandi}, the nearest mandi'**
+  String bestIsNearest(String mandi);
+
+  /// No description provided for @moreThanNearest.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} more than nearest'**
+  String moreThanNearest(String amount);
+
+  /// No description provided for @lessThanNearest.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} less than nearest'**
+  String lessThanNearest(String amount);
+
+  /// No description provided for @sameAsNearest.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as nearest'**
+  String get sameAsNearest;
+
+  /// No description provided for @nearestChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest'**
+  String get nearestChip;
+
+  /// No description provided for @extraTravel.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} more travel'**
+  String extraTravel(String time);
+
+  /// No description provided for @durationHoursMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{h} h {m} min'**
+  String durationHoursMinutes(int h, int m);
+
+  /// No description provided for @durationMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{m} min'**
+  String durationMinutes(int m);
+
+  /// No description provided for @roadDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km'**
+  String roadDistance(String km);
+
+  /// No description provided for @approxDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'{km} km (approx.)'**
+  String approxDistance(String km);
+
+  /// No description provided for @netEstimated.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated net'**
+  String get netEstimated;
+
+  /// No description provided for @netPerQuintal.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} per quintal'**
+  String netPerQuintal(String amount);
+
+  /// No description provided for @priceOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{price}/q · {date}'**
+  String priceOn(String price, String date);
+
+  /// No description provided for @priceAgeWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days old'**
+  String priceAgeWarning(int days);
+
+  /// No description provided for @netRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Could be {low} – {high} depending on grade (from min/max price)'**
+  String netRange(String low, String high);
+
+  /// No description provided for @withOwnVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Hiring the whole vehicle: {amount}'**
+  String withOwnVehicle(String amount);
+
+  /// No description provided for @showBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Show breakdown'**
+  String get showBreakdown;
+
+  /// No description provided for @hideBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide breakdown'**
+  String get hideBreakdown;
+
+  /// No description provided for @bdGross.
+  ///
+  /// In en, this message translates to:
+  /// **'Sale value ({qty} q × {price})'**
+  String bdGross(String qty, String price);
+
+  /// No description provided for @bdTransportTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport ({n} trips)'**
+  String bdTransportTrips(int n);
+
+  /// No description provided for @bdTransportOneTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport (1 trip)'**
+  String get bdTransportOneTrip;
+
+  /// No description provided for @bdTransportShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport (your share)'**
+  String get bdTransportShared;
+
+  /// No description provided for @bdTransportFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport (your amount)'**
+  String get bdTransportFixed;
+
+  /// No description provided for @bdHamali.
+  ///
+  /// In en, this message translates to:
+  /// **'Hamali / loading'**
+  String get bdHamali;
+
+  /// No description provided for @bdWeighing.
+  ///
+  /// In en, this message translates to:
+  /// **'Weighing'**
+  String get bdWeighing;
+
+  /// No description provided for @bdMisc.
+  ///
+  /// In en, this message translates to:
+  /// **'Other charges'**
+  String get bdMisc;
+
+  /// No description provided for @bdCommission.
+  ///
+  /// In en, this message translates to:
+  /// **'Commission ({pct}%)'**
+  String bdCommission(String pct);
+
+  /// No description provided for @bdMarketFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Market fee ({pct}%)'**
+  String bdMarketFee(String pct);
+
+  /// No description provided for @bdNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net'**
+  String get bdNet;
+
+  /// No description provided for @findSharedTruck.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a shared truck to this mandi'**
+  String get findSharedTruck;
+
+  /// No description provided for @noRecentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No recent price (not included)'**
+  String get noRecentTitle;
+
+  /// No description provided for @noRecentLast.
+  ///
+  /// In en, this message translates to:
+  /// **'last price {date}'**
+  String noRecentLast(String date);
+
+  /// No description provided for @compareEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No mandi within 200 km has a {variety} price in the last 14 days.'**
+  String compareEmpty(String variety);
+
+  /// No description provided for @compareNoVariety.
+  ///
+  /// In en, this message translates to:
+  /// **'No recent prices for this crop near you.'**
+  String get compareNoVariety;
+
+  /// No description provided for @compareDistanceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Road distances from OpenRouteService. \"approx.\" = straight line × 1.3.'**
+  String get compareDistanceNote;
+
+  /// No description provided for @costRateNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate is per km from your village to the mandi (one way). The empty return trip is included in the rate.'**
+  String get costRateNote;
 }
 
 class _AppLocalizationsDelegate

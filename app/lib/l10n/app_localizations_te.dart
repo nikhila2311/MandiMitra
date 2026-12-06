@@ -650,4 +650,255 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get chipNoData => 'డేటా లేదు';
+
+  @override
+  String get compareTitle => 'మండీలను పోల్చండి';
+
+  @override
+  String get compareQuantityLabel => 'పరిమాణం (క్వింటాళ్లు)';
+
+  @override
+  String get compareQuantityInvalid =>
+      'క్వింటాళ్లు నమోదు చేయండి (0 కంటే ఎక్కువ)';
+
+  @override
+  String get compareEnterQuantity =>
+      'ప్రతి మండీలో మీకు వచ్చే అంచనా నికర ఆదాయం చూడటానికి పరిమాణం నమోదు చేయండి.';
+
+  @override
+  String compareFrom(String place) {
+    return 'బయలుదేరే చోటు: $place';
+  }
+
+  @override
+  String get compareCurrentLocation => 'ప్రస్తుత స్థానం';
+
+  @override
+  String get compareUseProfileLocation => 'నా గ్రామం వాడండి';
+
+  @override
+  String get compareNeedLocation =>
+      'మీ స్థానం సెట్ కాలేదు. ప్రొఫైల్‌లో జోడించండి లేదా ప్రస్తుత స్థానం వాడండి.';
+
+  @override
+  String get compareGpsFailed => 'మీ ప్రస్తుత స్థానం దొరకలేదు.';
+
+  @override
+  String get compareTransport => 'రవాణా';
+
+  @override
+  String get transportFixed => 'రవాణా ఖర్చు నేనే రాస్తాను';
+
+  @override
+  String get transportShared => 'ట్రక్కును పంచుకుంటాను';
+
+  @override
+  String get transportSharedVehicle => 'పంచుకునే వాహనం';
+
+  @override
+  String get fixedTransportLabel => 'రవాణా ఖర్చు (₹, మొత్తం)';
+
+  @override
+  String get fixedTransportInvalid => 'రవాణా ఖర్చును రూపాయల్లో నమోదు చేయండి';
+
+  @override
+  String get editCosts => 'ఖర్చులు మార్చండి';
+
+  @override
+  String get editCostsTitle => 'అమ్మకపు ఖర్చులు';
+
+  @override
+  String get costsPlaceholderNote =>
+      'ఇవి తాత్కాలిక విలువలు — మీ మండీకి తగ్గట్టు మార్చండి.';
+
+  @override
+  String get costCommission => 'కమీషన్ (%)';
+
+  @override
+  String get costMarketFee => 'మార్కెట్ ఫీజు (%)';
+
+  @override
+  String get costHamali => 'హమాలీ / లోడింగ్ (క్వింటాల్‌కు ₹)';
+
+  @override
+  String get costWeighing => 'తూకం (క్వింటాల్‌కు ₹)';
+
+  @override
+  String get costMisc => 'ఇతర ఖర్చులు (క్వింటాల్‌కు ₹)';
+
+  @override
+  String costRatePerKm(String vehicle) {
+    return '$vehicle: రేటు (కి.మీ.కు ₹)';
+  }
+
+  @override
+  String costDefault(String value) {
+    return 'డిఫాల్ట్: $value';
+  }
+
+  @override
+  String get costsReset => 'డిఫాల్ట్ విలువలకు మార్చండి';
+
+  @override
+  String get costInvalid => '0 లేదా అంతకంటే ఎక్కువ సంఖ్య నమోదు చేయండి';
+
+  @override
+  String get costPctTooHigh => 'గరిష్టంగా 20%';
+
+  @override
+  String get estimateNote =>
+      'ఇది అంచనా మాత్రమే. చివరి మొత్తం గ్రేడ్, తూకం, కోతలు, కొనుగోలుదారుల ఆఫర్లపై ఆధారపడి ఉంటుంది.';
+
+  @override
+  String bestReturn(String mandi, String amount, String nearest) {
+    return 'ఉత్తమ అంచనా ఆదాయం: $mandi — $nearest కంటే $amount ఎక్కువ';
+  }
+
+  @override
+  String bestIsNearest(String mandi) {
+    return 'ఉత్తమ అంచనా ఆదాయం: $mandi — దగ్గరి మండీ';
+  }
+
+  @override
+  String moreThanNearest(String amount) {
+    return 'దగ్గరి మండీ కంటే $amount ఎక్కువ';
+  }
+
+  @override
+  String lessThanNearest(String amount) {
+    return 'దగ్గరి మండీ కంటే $amount తక్కువ';
+  }
+
+  @override
+  String get sameAsNearest => 'దగ్గరి మండీతో సమానం';
+
+  @override
+  String get nearestChip => 'దగ్గరిది';
+
+  @override
+  String extraTravel(String time) {
+    return '$time ఎక్కువ ప్రయాణం';
+  }
+
+  @override
+  String durationHoursMinutes(int h, int m) {
+    return '$h గం $m ని';
+  }
+
+  @override
+  String durationMinutes(int m) {
+    return '$m ని';
+  }
+
+  @override
+  String roadDistance(String km) {
+    return '$km కి.మీ.';
+  }
+
+  @override
+  String approxDistance(String km) {
+    return '$km కి.మీ. (సుమారు)';
+  }
+
+  @override
+  String get netEstimated => 'అంచనా నికర ఆదాయం';
+
+  @override
+  String netPerQuintal(String amount) {
+    return 'క్వింటాల్‌కు $amount';
+  }
+
+  @override
+  String priceOn(String price, String date) {
+    return '$price/క్వి. · $date';
+  }
+
+  @override
+  String priceAgeWarning(int days) {
+    return '$days రోజుల క్రితం';
+  }
+
+  @override
+  String netRange(String low, String high) {
+    return 'గ్రేడ్‌ను బట్టి $low – $high రావచ్చు (కనిష్ట/గరిష్ట ధర ఆధారంగా)';
+  }
+
+  @override
+  String withOwnVehicle(String amount) {
+    return 'వాహనం మొత్తం అద్దెకు తీసుకుంటే: $amount';
+  }
+
+  @override
+  String get showBreakdown => 'వివరాలు చూపండి';
+
+  @override
+  String get hideBreakdown => 'వివరాలు దాచండి';
+
+  @override
+  String bdGross(String qty, String price) {
+    return 'అమ్మకం విలువ ($qty క్వి. × $price)';
+  }
+
+  @override
+  String bdTransportTrips(int n) {
+    return 'రవాణా ($n ట్రిప్పులు)';
+  }
+
+  @override
+  String get bdTransportOneTrip => 'రవాణా (1 ట్రిప్పు)';
+
+  @override
+  String get bdTransportShared => 'రవాణా (మీ వాటా)';
+
+  @override
+  String get bdTransportFixed => 'రవాణా (మీరు రాసిన మొత్తం)';
+
+  @override
+  String get bdHamali => 'హమాలీ / లోడింగ్';
+
+  @override
+  String get bdWeighing => 'తూకం';
+
+  @override
+  String get bdMisc => 'ఇతర ఖర్చులు';
+
+  @override
+  String bdCommission(String pct) {
+    return 'కమీషన్ ($pct%)';
+  }
+
+  @override
+  String bdMarketFee(String pct) {
+    return 'మార్కెట్ ఫీజు ($pct%)';
+  }
+
+  @override
+  String get bdNet => 'నికరం';
+
+  @override
+  String get findSharedTruck => 'ఈ మండీకి పంచుకునే ట్రక్కు వెతకండి';
+
+  @override
+  String get noRecentTitle => 'ఇటీవలి ధర లేదు (లెక్కలో లేవు)';
+
+  @override
+  String noRecentLast(String date) {
+    return 'చివరి ధర $date';
+  }
+
+  @override
+  String compareEmpty(String variety) {
+    return '200 కి.మీ. లోపు ఏ మండీలోనూ గత 14 రోజుల్లో $variety ధర లేదు.';
+  }
+
+  @override
+  String get compareNoVariety => 'మీ దగ్గర ఈ పంటకు ఇటీవలి ధరలు లేవు.';
+
+  @override
+  String get compareDistanceNote =>
+      'రోడ్డు దూరాలు OpenRouteService నుండి. \"సుమారు\" = సరళ రేఖ × 1.3.';
+
+  @override
+  String get costRateNote =>
+      'రేటు మీ గ్రామం నుండి మండీ వరకు (ఒక వైపు) కి.మీ.కు. ఖాళీగా తిరిగి వచ్చే ప్రయాణం ఈ రేటులోనే కలిసి ఉంది.';
 }

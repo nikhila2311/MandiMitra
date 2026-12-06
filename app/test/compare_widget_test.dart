@@ -1,0 +1,354 @@
+import 'dart:io' show SocketException;
+
+import 'package:flutter/rendering.dart' show RenderParagraph;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:mandimitra/features/compare/compare_logic.dart';
+import 'package:mandimitra/features/auth/session.dart';
+import 'package:mandimitra/features/compare/compare_page.dart' show ResultCard, rupeesSigned;
+import 'package:mandimitra/features/compare/compare_repository.dart';
+import 'package:mandimitra/features/prices/price_models.dart';
+import 'package:mandimitra/features/prices/price_logic.dart' show formatRupees;
+import 'package:material_ui/material_ui.dart';
+
+import 'helpers.dart';
+
+const offline = SocketException('Failed host lookup');
+final now = DateTime(2026, 12, 6, 10);
+final located = completeProfile.copyWith(lat: 16.30, lng: 80.44, cropVarieties: {'red_chilli': 'Red'});
+
+Candidate cand(int id, String name, double price, double? roadKm,
+        {int daysOld = 1, double? straight, String variety = 'Red', double? min, double? max}) =>
+    Candidate(
+      mandiId: id, mandiName: name, district: '$name Dt', state: 'Andhra Pradesh', lat: 16.0 + id / 10, lng: 80.0,
+      variety: variety, grade: 'FAQ', arrivalDate: DateTime(2026, 12, 6 - daysOld), modalPrice: price,
+      minPrice: min ?? price - 500, maxPrice: max ?? price + 500, daysOld: daysOld,
+      straightKm: straight ?? (roadKm ?? 50) / 1.3, roadKm: roadKm, roadMinutes: roadKm == null ? null : roadKm * 1.5,
+    );
+
+/// PLAN.md mandis: Nellore nearest, Guntur best.
+List<Candidate> planMandis() => [
+      cand(1, 'Nellore', 9000, 30),
+      cand(2, 'Guntur', 10000, 90),
+      cand(3, 'Vijayawada', 9700, 60),
+    ];
+
+FakePrices varieties() => FakePrices(varieties: {
+      'red_chilli': const [VarietyCount('Red', 40), VarietyCount('White', 10)],
+      'cotton': const [VarietyCount('Unginned', 30)],
+    });
+
+Future<void> goCompare(WidgetTester t) async {
+  await t.tap(find.descendant(of: find.byType(NavigationBar), matching: find.text(
+      Localizations.localeOf(t.element(find.byType(NavigationBar))).languageCode == 'te' ? 'పోల్చండి' : 'Compare')));
+  await t.pumpAndSettle();
+}
+
+Future<void> tapKey(WidgetTester t, String key) async {
+  await t.ensureVisible(find.byKey(Key(key)));
+  await t.pumpAndSettle();
+  await t.tap(find.byKey(Key(key)));
+  await t.pumpAndSettle();
+}
+
+Finder compareList() =>
+    find.descendant(of: find.byKey(const Key('compare-list')), matching: find.byType(Scrollable)).first;
+
+Future<void> scrollTo(WidgetTester t, String key) async {
+  await t.scrollUntilVisible(find.byKey(Key(key)), 250, scrollable: compareList());
+  await t.pumpAndSettle();
+}
+
+Future<void> enterQty(WidgetTester t, String q) async {
+  await t.enterText(find.byKey(const Key('qty-field')), q);
+  await t.pumpAndSettle();
+}
+
+String textOf(WidgetTester t, String key) => (t.widget<Text>(find.byKey(Key(key)))).data!;
+
+/// Default transport = first vehicle (tractor, 40 q, Rs 35/km, min 1,500); default costs from FakeCompare.
+const defaults = CostSettings(commissionPct: 1, marketFeePct: 1, hamaliPerQ: 15, weighingPerQ: 3, miscPerQ: 5);
+int expectedNet(double price, double km, {CostSettings costs = defaults, Transport? transport}) => calculateNetReturn(
+      quantityQ: 50, price: price, roadKm: km, minPrice: price - 500, maxPrice: price + 500,
+      costs: costs, transport: transport ?? OwnVehicle(testVehicles.first),
+    ).net;
+
+void main() {
+  testWidgets('ranked by net, "Rs X more than nearest" chips, best banner, estimate note', (t) async {
+    final cmp = FakeCompare(candidates: planMandis());
+    await pumpApp(t, auth: FakeAuth(userId: 'u1'), profiles: FakeProfiles({'u1': located}),
+        prices: varieties(), compare: cmp, now: now);
+    await goCompare(t);
+    expect(find.byKey(const Key('estimate-note')), findsOneWidget);
+    expect(find.byKey(const Key('compare-enter-qty')), findsOneWidget);
+    await enterQty(t, '50');
+
+    final nets = {1: expectedNet(9000, 30), 2: expectedNet(10000, 90), 3: expectedNet(9700, 60)};
+    // Nellore 450000-2*1500(min charge)-1150-4500-4500 ... computed by the same pure function
+    final order = (nets.entries.toList()..sort((a, b) => b.value.compareTo(a.value))).map((e) => e.key).toList();
+    expect(order, [2, 3, 1]);
+    final cards = find.byType(ResultCard);
+    expect(cards, findsNWidgets(3));
+    final ys = [for (final id in order) t.getTopLeft(find.byKey(Key('result-$id'))).dy];
+    expect(ys, orderedEquals([...ys]..sort()), reason: 'cards in net order');
+
+    for (final e in nets.entries) {
+      expect(textOf(t, 'net-${e.key}'), rupeesSigned(e.value));
+    }
+    expect(find.descendant(of: find.byKey(const Key('diff-1')), matching: find.text('Nearest')), findsOneWidget);
+    final more = nets[2]! - nets[1]!;
+    expect(find.descendant(of: find.byKey(const Key('diff-2')),
+        matching: find.text('${formatRupees(more)} more than nearest')), findsOneWidget);
+    expect(find.text('Best estimated return: Guntur, ${formatRupees(more)} more than Nellore'), findsOneWidget);
+    expect(find.byKey(const Key('estimate-note')), findsOneWidget);
+    // variety + grade + price date on every card
+    expect(find.text('Red'), findsWidgets);
+    expect(cmp.candidateCalls.single.$2, 'Red');
+    // cached road distances: the Edge Function is not called
+    expect(cmp.roadCalls, isEmpty);
+  });
+
+  testWidgets('breakdown expands and adds up to the net exactly', (t) async {
+    await pumpApp(t, auth: FakeAuth(userId: 'u1'), profiles: FakeProfiles({'u1': located}),
+        prices: varieties(), compare: FakeCompare(candidates: planMandis()), now: now);
+    await goCompare(t);
+    await enterQty(t, '50');
+    expect(find.byKey(const Key('bd-2')), findsNothing);
+    await tapKey(t, 'bd-toggle-2');
+    expect(find.byKey(const Key('bd-2')), findsOneWidget);
+    final b = calculateNetReturn(quantityQ: 50, price: 10000, roadKm: 90, costs: defaults,
+        transport: OwnVehicle(testVehicles.first));
+    final bd = find.byKey(const Key('bd-2'));
+    for (final s in [
+      'Sale value (50 q × ₹10,000)', '₹5,00,000',
+      'Transport (2 trips)', '− ${formatRupees(b.transport)}',
+      'Hamali / loading', '− ₹750',
+      'Weighing', '− ₹150',
+      'Other charges', '− ₹250',
+      'Commission (1%)', 'Market fee (1%)', '− ₹5,000',
+      'Net',
+    ]) {
+      expect(find.descendant(of: bd, matching: find.text(s)), findsWidgets, reason: s);
+    }
+    expect(b.gross - b.totalCosts, b.net);
+    expect(t.widget<Text>(find.descendant(of: bd, matching: find.byKey(const Key('bd-net')))).data, rupeesSigned(b.net));
+    await tapKey(t, 'bd-toggle-2');
+    expect(find.byKey(const Key('bd-2')), findsNothing);
+  });
+
+  testWidgets('stale price (> 3 days) shows a warning; fresh does not', (t) async {
+    await pumpApp(t, auth: FakeAuth(userId: 'u1'), profiles: FakeProfiles({'u1': located}), prices: varieties(),
+        compare: FakeCompare(candidates: [cand(1, 'Fresh', 9000, 20, daysOld: 3), cand(2, 'Old', 9500, 25, daysOld: 6)]),
+        now: now);
+    await goCompare(t);
+    await enterQty(t, '10');
+    expect(find.byKey(const Key('stale-1')), findsNothing);
+    expect(find.byKey(const Key('stale-2')), findsOneWidget);
+    expect(find.descendant(of: find.byKey(const Key('stale-2')), matching: find.text('6 days old')), findsOneWidget);
+  });
+
+  testWidgets('no-price mandis listed as "no recent price", never as Rs 0; zero quantity rejected', (t) async {
+    final noPrice = Candidate(mandiId: 9, mandiName: 'Empty', district: 'X', variety: 'Red',
+        arrivalDate: DateTime(2026, 11, 1), modalPrice: null, straightKm: 5, roadKm: 6);
+    await pumpApp(t, auth: FakeAuth(userId: 'u1'), profiles: FakeProfiles({'u1': located}), prices: varieties(),
+        compare: FakeCompare(candidates: [cand(1, 'A', 9000, 20), noPrice],
+            noRecentRows: [NoRecentPrice(mandiId: 7, mandiName: 'Old Yard', district: 'Y', lastDate: DateTime(2026, 11, 10))]),
+        now: now);
+    await goCompare(t);
+    await enterQty(t, '0');
+    expect(find.text('Enter quintals (more than 0)'), findsOneWidget);
+    expect(find.byKey(const Key('result-1')), findsNothing);
+    await enterQty(t, '10');
+    expect(find.byKey(const Key('result-1')), findsOneWidget);
+    expect(find.byKey(const Key('result-9')), findsNothing);
+    await t.ensureVisible(find.byKey(const Key('no-recent')));
+    expect(find.text('Empty, X — last price 01-11-2026'), findsOneWidget);
+    expect(find.text('Old Yard, Y — last price 10-11-2026'), findsOneWidget);
+    expect(find.text('₹0'), findsNothing);
+  });
+
+  testWidgets('edit costs: sheet shows placeholder note, edits persist per user and change results; reset', (t) async {
+    final profiles = FakeProfiles({'u1': located});
+    final c = await pumpApp(t, auth: FakeAuth(userId: 'u1'), profiles: profiles, prices: varieties(),
+        compare: FakeCompare(candidates: planMandis()), now: now);
+    await goCompare(t);
+    await enterQty(t, '50');
+    final before = textOf(t, 'net-2');
+    await tapKey(t, 'edit-costs');
+    expect(find.byKey(const Key('placeholder-note')), findsOneWidget);
+    expect(find.text('Default: 1'), findsWidgets);
+    expect(find.text('Rate is per km from your village to the mandi (one way). '
+        'The empty return trip is included in the rate.'), findsOneWidget);
+    await t.enterText(find.byKey(const Key('cost-commission_pct')), '3');
+    await t.enterText(find.byKey(const Key('cost-rate')), '40');
+    await tapKey(t, 'costs-save');
+    expect(find.byKey(const Key('placeholder-note')), findsNothing);
+    expect(profiles.savedCosts.last, {'commission_pct': 3.0, 'rate_per_km:tractor_trolley': 40.0});
+    final edited = CostSettings(commissionPct: 3, marketFeePct: 1, hamaliPerQ: 15, weighingPerQ: 3, miscPerQ: 5);
+    expect(textOf(t, 'net-2'), rupeesSigned(expectedNet(10000, 90, costs: edited,
+        transport: OwnVehicle(testVehicles.first.withRate(40)))));
+    expect(textOf(t, 'net-2'), isNot(before));
+
+    // kept after a restart (profile copy on the server)
+    expect(profiles.rows['u1']!.costOverrides['commission_pct'], 3.0);
+    expect(c.read(sessionProvider).profile!.costOverrides['commission_pct'], 3.0);
+    await tapKey(t, 'edit-costs');
+    expect(t.widget<TextField>(find.byKey(const Key('cost-commission_pct'))).controller!.text, '3');
+    await tapKey(t, 'costs-reset');
+    expect(profiles.savedCosts.last, isEmpty);
+    expect(textOf(t, 'net-2'), before);
+  });
+
+  testWidgets('invalid cost input is refused', (t) async {
+    await pumpApp(t, auth: FakeAuth(userId: 'u1'), profiles: FakeProfiles({'u1': located}), prices: varieties(),
+        compare: FakeCompare(candidates: planMandis()), now: now);
+    await goCompare(t);
+    await tapKey(t, 'edit-costs');
+    await t.enterText(find.byKey(const Key('cost-commission_pct')), '25');
+    await t.enterText(find.byKey(const Key('cost-hamali_per_q')), '');
+    await tapKey(t, 'costs-save');
+    expect(find.text('At most 20%'), findsOneWidget);
+    expect(find.text('Enter a number, 0 or more'), findsOneWidget);
+    expect(find.byKey(const Key('placeholder-note')), findsOneWidget); // sheet still open
+  });
+
+  testWidgets('fixed transport and shared truck (shows both numbers); choice is saved', (t) async {
+    final profiles = FakeProfiles({'u1': located});
+    await pumpApp(t, auth: FakeAuth(userId: 'u1'), profiles: profiles, prices: varieties(),
+        compare: FakeCompare(candidates: planMandis()), now: now);
+    await goCompare(t);
+    await enterQty(t, '50');
+
+    await tapKey(t, 'transport-menu');
+    await t.tap(find.byKey(const Key('transport-fixed')));
+    await t.pumpAndSettle();
+    expect(find.text('Enter the transport cost in rupees'), findsWidgets);
+    await t.enterText(find.byKey(const Key('fixed-field')), '3000');
+    await t.pumpAndSettle();
+    expect(textOf(t, 'net-1'), rupeesSigned(expectedNet(9000, 30, transport: const FixedTransport(3000))));
+    expect(profiles.savedCosts.last['transport_mode'], 'fixed');
+    expect(profiles.savedCosts.last['fixed_transport_rs'], 3000);
+
+    await tapKey(t, 'transport-menu');
+    await t.tap(find.byKey(const Key('transport-shared')));
+    await t.pumpAndSettle();
+    await tapKey(t, 'shared-vehicle-menu');
+    await t.tap(find.byKey(const Key('shared-lorry_10w')).last);
+    await t.pumpAndSettle();
+    final lorry = testVehicles[1];
+    final shared = calculateNetReturn(quantityQ: 50, price: 10000, minPrice: 9500, maxPrice: 10500, roadKm: 90,
+        costs: defaults, transport: SharedTruck(lorry));
+    expect(textOf(t, 'net-2'), rupeesSigned(shared.net));
+    expect(textOf(t, 'own-2'), 'Hiring the whole vehicle: ${rupeesSigned(shared.ownVehicleNet!)}');
+    expect(profiles.savedCosts.last['vehicle'], 'lorry_10w');
+  });
+
+  testWidgets('"Find a shared truck" opens Find prefilled with crop, quantity and mandi', (t) async {
+    await pumpApp(t, auth: FakeAuth(userId: 'u1'), profiles: FakeProfiles({'u1': located}), prices: varieties(),
+        compare: FakeCompare(candidates: planMandis()), now: now);
+    await goCompare(t);
+    await enterQty(t, '12.5');
+    await tapKey(t, 'truck-2');
+    expect(find.byKey(const Key('find-qty')), findsOneWidget);
+    expect(t.widget<TextField>(find.byKey(const Key('find-qty'))).controller!.text, '12.5');
+    expect(find.textContaining('Guntur'), findsWidgets);
+    expect(find.textContaining('Red chilli'), findsWidgets);
+  });
+
+  testWidgets('distances not cached: Edge Function asked once; if it fails -> "approx." (straight line x 1.3)',
+      (t) async {
+    final cmp = FakeCompare(
+      candidates: [cand(1, 'Near', 9000, null, straight: 20), cand(2, 'Far', 9500, null, straight: 40)],
+      road: {1: const RoadDistance(mandiId: 1, km: 27.4, minutes: 41, provider: 'ors'),
+          2: const RoadDistance(mandiId: 2, km: 52, minutes: 78, provider: 'estimate')},
+    );
+    await pumpApp(t, auth: FakeAuth(userId: 'u1'), profiles: FakeProfiles({'u1': located}), prices: varieties(),
+        compare: cmp, now: now);
+    await goCompare(t);
+    await enterQty(t, '10');
+    expect(cmp.roadCalls, [[1, 2]]);
+    expect(textOf(t, 'dist-1'), 'Near Dt · 27.4 km · 41 min');
+    expect(textOf(t, 'dist-2'), 'Far Dt · 52.0 km (approx.) · 1 h 18 min');
+  });
+
+  testWidgets('offline: cached results with banner; uncached distances shown as approx.', (t) async {
+    final cmp = FakeCompare(candidates: [cand(1, 'Near', 9000, 30), cand(2, 'Unrouted', 9500, null, straight: 40)])
+      ..roadFailWith = offline;
+    final prices = varieties();
+    final profiles = FakeProfiles({'u1': located});
+    final c = await pumpApp(t, auth: FakeAuth(userId: 'u1'), profiles: profiles, prices: prices, compare: cmp, now: now);
+    await goCompare(t);
+    await enterQty(t, '10');
+    expect(textOf(t, 'dist-2'), 'Unrouted Dt · 52.0 km (approx.) · 1 h 18 min');
+    expect(find.byKey(const Key('offline-banner')), findsNothing);
+
+    // now everything is offline; pull to refresh -> saved copy
+    cmp.failWith = offline;
+    prices.failWith = offline;
+    profiles.failWith = offline;
+    await t.fling(find.byKey(const Key('compare-list')), const Offset(0, 400), 1000);
+    await t.pumpAndSettle();
+    expect(find.byKey(const Key('offline-banner')), findsOneWidget);
+    expect(find.textContaining('(offline)'), findsOneWidget);
+    expect(textOf(t, 'dist-1'), 'Near Dt · 30.0 km · 45 min');
+    expect(textOf(t, 'dist-2'), 'Unrouted Dt · 52.0 km (approx.) · 1 h 18 min');
+    expect(find.byKey(const Key('result-1')), findsOneWidget);
+    expect(find.byKey(const Key('estimate-note')), findsOneWidget);
+    expect(c.read(sessionProvider).offline, isTrue);
+  });
+
+  testWidgets('variety chips switch the compared variety and are remembered', (t) async {
+    final profiles = FakeProfiles({'u1': located});
+    final cmp = FakeCompare(candidates: [...planMandis(), cand(4, 'Whiteyard', 15500, 40, variety: 'White')]);
+    await pumpApp(t, auth: FakeAuth(userId: 'u1'), profiles: profiles, prices: varieties(), compare: cmp, now: now);
+    await goCompare(t);
+    await enterQty(t, '10');
+    expect(find.byKey(const Key('result-4')), findsNothing);
+    await tapKey(t, 'variety-White');
+    expect(find.byKey(const Key('result-4')), findsOneWidget);
+    expect(find.byKey(const Key('result-1')), findsNothing);
+    expect(profiles.savedVarieties.last['red_chilli'], 'White');
+  });
+
+  testWidgets('no location: asks for it instead of comparing', (t) async {
+    await pumpApp(t, auth: FakeAuth(userId: 'u1'), profiles: FakeProfiles({'u1': completeProfile}),
+        prices: varieties(), compare: FakeCompare(candidates: planMandis()), now: now);
+    await goCompare(t);
+    expect(find.byKey(const Key('compare-need-location')), findsOneWidget);
+    expect(find.byKey(const Key('estimate-note')), findsOneWidget);
+  });
+
+  group('360dp layout', () {
+    setUpAll(() async => loadAppFonts());
+    for (final lang in ['en', 'te']) {
+      testWidgets('Compare fits at 360dp, nav on one line ($lang)', (t) async {
+        await pumpApp(t, auth: FakeAuth(userId: 'u1'), profiles: FakeProfiles({'u1': located.copyWith(language: lang)}),
+            prices: varieties(),
+            compare: FakeCompare(candidates: [
+              ...planMandis(), cand(4, 'Vijayawada Rythu Bazar (F&V)', 9900, 280, daysOld: 6, straight: 200),
+            ]),
+            now: now, prefs: {'language': lang});
+        await t.binding.setSurfaceSize(const Size(360, 740));
+        await goCompare(t);
+        await enterQty(t, '1250.5');
+        expect(t.takeException(), isNull, reason: 'results');
+        await scrollTo(t, 'bd-toggle-4');
+        await tapKey(t, 'bd-toggle-4');
+        expect(t.takeException(), isNull, reason: 'breakdown');
+        await t.scrollUntilVisible(find.byKey(const Key('transport-menu')), -250, scrollable: compareList());
+        await tapKey(t, 'transport-menu');
+        await t.tap(find.byKey(const Key('transport-shared')));
+        await t.pumpAndSettle();
+        await scrollTo(t, 'own-4');
+        expect(t.takeException(), isNull, reason: 'shared');
+        for (final e in find.descendant(of: find.byType(NavigationBar), matching: find.byType(Text)).evaluate()) {
+          final p = e.findRenderObject()! as RenderParagraph;
+          expect(p.getMaxIntrinsicWidth(double.infinity), lessThanOrEqualTo(p.size.width + 0.5),
+              reason: (e.widget as Text).data);
+        }
+        await t.scrollUntilVisible(find.byKey(const Key('edit-costs')), -250, scrollable: compareList());
+        await tapKey(t, 'edit-costs');
+        expect(t.takeException(), isNull, reason: 'edit costs sheet');
+      });
+    }
+  });
+}

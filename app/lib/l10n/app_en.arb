@@ -377,5 +377,250 @@
       }
     }
   },
-  "chipNoData": "no data"
+  "chipNoData": "no data",
+  "compareTitle": "Compare mandis",
+  "compareQuantityLabel": "Quantity (quintals)",
+  "compareQuantityInvalid": "Enter quintals (more than 0)",
+  "compareEnterQuantity": "Enter the quantity to see your estimated net at each mandi.",
+  "compareFrom": "From: {place}",
+  "@compareFrom": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "compareCurrentLocation": "current location",
+  "compareUseProfileLocation": "Use my village",
+  "compareNeedLocation": "Your location is not set. Add it in your profile or use your current location.",
+  "compareGpsFailed": "Could not get your current location.",
+  "compareTransport": "Transport",
+  "transportFixed": "I'll enter transport cost",
+  "transportShared": "I'll share a truck",
+  "transportSharedVehicle": "Vehicle to share",
+  "fixedTransportLabel": "Transport cost (₹, total)",
+  "fixedTransportInvalid": "Enter the transport cost in rupees",
+  "editCosts": "Edit costs",
+  "editCostsTitle": "Selling costs",
+  "costsPlaceholderNote": "Placeholder values — edit to match your mandi.",
+  "costCommission": "Commission (%)",
+  "costMarketFee": "Market fee (%)",
+  "costHamali": "Hamali / loading (₹ per quintal)",
+  "costWeighing": "Weighing (₹ per quintal)",
+  "costMisc": "Other charges (₹ per quintal)",
+  "costRatePerKm": "{vehicle}: rate (₹ per km)",
+  "@costRatePerKm": {
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "costDefault": "Default: {value}",
+  "@costDefault": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "costsReset": "Reset to defaults",
+  "costInvalid": "Enter a number, 0 or more",
+  "costPctTooHigh": "At most 20%",
+  "estimateNote": "Estimate only. Final amount depends on grade, weighing, deductions and buyer offers.",
+  "bestReturn": "Best estimated return: {mandi}, {amount} more than {nearest}",
+  "@bestReturn": {
+    "placeholders": {
+      "mandi": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "nearest": {
+        "type": "String"
+      }
+    }
+  },
+  "bestIsNearest": "Best estimated return: {mandi}, the nearest mandi",
+  "@bestIsNearest": {
+    "placeholders": {
+      "mandi": {
+        "type": "String"
+      }
+    }
+  },
+  "moreThanNearest": "{amount} more than nearest",
+  "@moreThanNearest": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "lessThanNearest": "{amount} less than nearest",
+  "@lessThanNearest": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "sameAsNearest": "Same as nearest",
+  "nearestChip": "Nearest",
+  "extraTravel": "{time} more travel",
+  "@extraTravel": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "durationHoursMinutes": "{h} h {m} min",
+  "@durationHoursMinutes": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "durationMinutes": "{m} min",
+  "@durationMinutes": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "roadDistance": "{km} km",
+  "@roadDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "approxDistance": "{km} km (approx.)",
+  "@approxDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "netEstimated": "Estimated net",
+  "netPerQuintal": "{amount} per quintal",
+  "@netPerQuintal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "priceOn": "{price}/q · {date}",
+  "@priceOn": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "priceAgeWarning": "{days} days old",
+  "@priceAgeWarning": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "netRange": "Could be {low} – {high} depending on grade (from min/max price)",
+  "@netRange": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "withOwnVehicle": "Hiring the whole vehicle: {amount}",
+  "@withOwnVehicle": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "showBreakdown": "Show breakdown",
+  "hideBreakdown": "Hide breakdown",
+  "bdGross": "Sale value ({qty} q × {price})",
+  "@bdGross": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "bdTransportTrips": "Transport ({n} trips)",
+  "@bdTransportTrips": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "bdTransportOneTrip": "Transport (1 trip)",
+  "bdTransportShared": "Transport (your share)",
+  "bdTransportFixed": "Transport (your amount)",
+  "bdHamali": "Hamali / loading",
+  "bdWeighing": "Weighing",
+  "bdMisc": "Other charges",
+  "bdCommission": "Commission ({pct}%)",
+  "@bdCommission": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "bdMarketFee": "Market fee ({pct}%)",
+  "@bdMarketFee": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "bdNet": "Net",
+  "findSharedTruck": "Find a shared truck to this mandi",
+  "noRecentTitle": "No recent price (not included)",
+  "noRecentLast": "last price {date}",
+  "@noRecentLast": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "compareEmpty": "No mandi within 200 km has a {variety} price in the last 14 days.",
+  "@compareEmpty": {
+    "placeholders": {
+      "variety": {
+        "type": "String"
+      }
+    }
+  },
+  "compareNoVariety": "No recent prices for this crop near you.",
+  "compareDistanceNote": "Road distances from OpenRouteService. \"approx.\" = straight line × 1.3.",
+  "costRateNote": "Rate is per km from your village to the mandi (one way). The empty return trip is included in the rate."
 }

@@ -114,6 +114,12 @@ class CompareSettings {
 
   int? get fixedRs => (overrides['fixed_transport_rs'] as num?)?.round();
 
+  /// Shared truck: everyone's load together (null = the vehicle full).
+  double? get sharedTotalQ {
+    final v = overrides['shared_total_q'];
+    return v is num && v > 0 ? v.toDouble() : null;
+  }
+
   static String rateKey(String vehicleCode) => 'rate_per_km:$vehicleCode';
 
   /// The chosen vehicle (default: the first) with the farmer's rate/km if set.
@@ -137,7 +143,7 @@ class CompareSettings {
         return v == null ? null : OwnVehicle(v);
       case TransportMode.shared:
         final v = vehicle(all);
-        return v == null ? null : SharedTruck(v);
+        return v == null ? null : SharedTruck(v, totalLoadQ: sharedTotalQ);
     }
   }
 
@@ -155,6 +161,30 @@ class CompareSettings {
 
 final compareSettingsProvider = Provider<CompareSettings>((ref) =>
     CompareSettings(ref.watch(sessionProvider.select((s) => s.profile?.costOverrides ?? const {}))));
+
+// ------------------------------------------------------------------ quotes
+
+/// Driver quotes per mandi ("I have a quote for this mandi"). Kept for this
+/// session only (not saved), cleared on sign-out.
+class CompareQuotes extends Notifier<Map<int, QuotedTransport>> {
+  @override
+  Map<int, QuotedTransport> build() {
+    ref.watch(sessionProvider.select((s) => s.userId));
+    return const {};
+  }
+
+  void set(int mandiId, QuotedTransport? q) {
+    final m = {...state};
+    if (q == null) {
+      m.remove(mandiId);
+    } else {
+      m[mandiId] = q;
+    }
+    state = Map.unmodifiable(m);
+  }
+}
+
+final compareQuotesProvider = NotifierProvider<CompareQuotes, Map<int, QuotedTransport>>(CompareQuotes.new);
 
 // ------------------------------------------------------------------ candidates
 

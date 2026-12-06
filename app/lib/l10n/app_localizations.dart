@@ -1636,6 +1636,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{h} h'**
   String durationHours(int h);
+
+  /// No description provided for @sharedTotalLoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Total load in the vehicle (q)'**
+  String get sharedTotalLoad;
+
+  /// No description provided for @sharedTotalLoadDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Default: {qty} q (vehicle full)'**
+  String sharedTotalLoadDefault(String qty);
+
+  /// No description provided for @loadBelowQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be at least your {qty} q'**
+  String loadBelowQuantity(String qty);
+
+  /// No description provided for @sharedShareNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your share assumes {total} q in total. If fewer farmers join, your share is higher.'**
+  String sharedShareNote(String total);
+
+  /// No description provided for @quoteAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'I have a quote for this mandi'**
+  String get quoteAdd;
+
+  /// No description provided for @quoteEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Change my quote'**
+  String get quoteEdit;
+
+  /// No description provided for @quoteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver\'s quote to {mandi}'**
+  String quoteTitle(String mandi);
+
+  /// No description provided for @quotePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Total transport price (₹)'**
+  String get quotePrice;
+
+  /// No description provided for @quotePriceInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the price in rupees'**
+  String get quotePriceInvalid;
+
+  /// No description provided for @quoteSharedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You share this vehicle: your part = price × your q ÷ total load.'**
+  String get quoteSharedHint;
+
+  /// No description provided for @quoteRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove quote'**
+  String get quoteRemove;
+
+  /// No description provided for @quoteUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your quote: {amount}'**
+  String quoteUsed(String amount);
+
+  /// No description provided for @quoteUsedShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Your quote: {amount}, your share {share}'**
+  String quoteUsedShare(String amount, String share);
+
+  /// No description provided for @bdTransportQuote.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport (your quote)'**
+  String get bdTransportQuote;
+
+  /// No description provided for @bdTransportQuoteShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport (your share of your quote)'**
+  String get bdTransportQuoteShare;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
 }
 
 class _AppLocalizationsDelegate

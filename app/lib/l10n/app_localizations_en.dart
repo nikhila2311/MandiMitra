@@ -913,4 +913,65 @@ class AppLocalizationsEn extends AppLocalizations {
   String durationHours(int h) {
     return '$h h';
   }
+
+  @override
+  String get sharedTotalLoad => 'Total load in the vehicle (q)';
+
+  @override
+  String sharedTotalLoadDefault(String qty) {
+    return 'Default: $qty q (vehicle full)';
+  }
+
+  @override
+  String loadBelowQuantity(String qty) {
+    return 'Must be at least your $qty q';
+  }
+
+  @override
+  String sharedShareNote(String total) {
+    return 'Your share assumes $total q in total. If fewer farmers join, your share is higher.';
+  }
+
+  @override
+  String get quoteAdd => 'I have a quote for this mandi';
+
+  @override
+  String get quoteEdit => 'Change my quote';
+
+  @override
+  String quoteTitle(String mandi) {
+    return 'Driver\'s quote to $mandi';
+  }
+
+  @override
+  String get quotePrice => 'Total transport price (₹)';
+
+  @override
+  String get quotePriceInvalid => 'Enter the price in rupees';
+
+  @override
+  String get quoteSharedHint =>
+      'You share this vehicle: your part = price × your q ÷ total load.';
+
+  @override
+  String get quoteRemove => 'Remove quote';
+
+  @override
+  String quoteUsed(String amount) {
+    return 'Your quote: $amount';
+  }
+
+  @override
+  String quoteUsedShare(String amount, String share) {
+    return 'Your quote: $amount, your share $share';
+  }
+
+  @override
+  String get bdTransportQuote => 'Transport (your quote)';
+
+  @override
+  String get bdTransportQuoteShare => 'Transport (your share of your quote)';
+
+  @override
+  String get cancel => 'Cancel';
 }

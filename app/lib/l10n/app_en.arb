@@ -649,5 +649,66 @@
         "type": "int"
       }
     }
-  }
+  },
+  "sharedTotalLoad": "Total load in the vehicle (q)",
+  "sharedTotalLoadDefault": "Default: {qty} q (vehicle full)",
+  "@sharedTotalLoadDefault": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "loadBelowQuantity": "Must be at least your {qty} q",
+  "@loadBelowQuantity": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "sharedShareNote": "Your share assumes {total} q in total. If fewer farmers join, your share is higher.",
+  "@sharedShareNote": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteAdd": "I have a quote for this mandi",
+  "quoteEdit": "Change my quote",
+  "quoteTitle": "Driver's quote to {mandi}",
+  "@quoteTitle": {
+    "placeholders": {
+      "mandi": {
+        "type": "String"
+      }
+    }
+  },
+  "quotePrice": "Total transport price (₹)",
+  "quotePriceInvalid": "Enter the price in rupees",
+  "quoteSharedHint": "You share this vehicle: your part = price × your q ÷ total load.",
+  "quoteRemove": "Remove quote",
+  "quoteUsed": "Your quote: {amount}",
+  "@quoteUsed": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteUsedShare": "Your quote: {amount}, your share {share}",
+  "@quoteUsedShare": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "bdTransportQuote": "Transport (your quote)",
+  "bdTransportQuoteShare": "Transport (your share of your quote)",
+  "cancel": "Cancel"
 }

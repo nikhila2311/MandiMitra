@@ -143,6 +143,7 @@ class _InputCard extends ConsumerStatefulWidget {
 class _InputCardState extends ConsumerState<_InputCard> {
   late final TextEditingController _qty;
   late final TextEditingController _fixed;
+  late final TextEditingController _load;
   bool _gpsBusy = false;
 
   @override
@@ -151,12 +152,15 @@ class _InputCardState extends ConsumerState<_InputCard> {
     _qty = TextEditingController(text: ref.read(compareQuantityProvider));
     final f = ref.read(compareSettingsProvider).fixedRs;
     _fixed = TextEditingController(text: f == null ? '' : '$f');
+    final load = ref.read(compareSettingsProvider).sharedTotalQ;
+    _load = TextEditingController(text: load == null ? '' : fmtQ(load));
   }
 
   @override
   void dispose() {
     _qty.dispose();
     _fixed.dispose();
+    _load.dispose();
     super.dispose();
   }
 
@@ -190,6 +194,7 @@ class _InputCardState extends ConsumerState<_InputCard> {
     final village = ref.watch(sessionProvider.select((s) => s.profile?.village ?? ''));
     final qtyText = ref.watch(compareQuantityProvider);
     final qtyBad = qtyText.trim().isNotEmpty && parseCompareQuantity(qtyText) == null;
+    final qty = parseCompareQuantity(qtyText);
     final vehicle = settings.vehicle(vehicles);
 
     final modeLabel = switch (settings.mode) {
@@ -269,6 +274,35 @@ class _InputCardState extends ConsumerState<_InputCard> {
               items: [for (final v in vehicles) (v.code, v.name(lang), Key('shared-${v.code}'))],
               onSelected: (c) => _setSettings({'vehicle': c}),
             ),
+            if (vehicle != null) ...[
+              const SizedBox(height: 8),
+              TextField(
+                key: const Key('shared-load-field'),
+                controller: _load,
+                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))],
+                style: const TextStyle(fontSize: 18),
+                decoration: InputDecoration(
+                  labelText: l.sharedTotalLoad,
+                  helperText: l.sharedTotalLoadDefault(fmtQ(defaultSharedLoad(qty ?? 1, vehicle))),
+                  helperMaxLines: 2,
+                  errorText: qty != null && settings.sharedTotalQ != null && settings.sharedTotalQ! + 1e-9 < qty
+                      ? l.loadBelowQuantity(fmtQ(qty))
+                      : null,
+                  border: const OutlineInputBorder(),
+                ),
+                onChanged: (v) => _setSettings({'shared_total_q': double.tryParse(v.trim())}),
+              ),
+              if (qty != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text(
+                    l.sharedShareNote(fmtQ(settings.sharedTotalQ ?? defaultSharedLoad(qty, vehicle))),
+                    key: const Key('shared-note'),
+                    style: TextStyle(fontSize: 14, color: Colors.orange.shade900),
+                  ),
+                ),
+            ],
           ],
           if (settings.mode == TransportMode.fixed) ...[
             const SizedBox(height: 8),
@@ -345,6 +379,14 @@ class _Results extends ConsumerWidget {
     if (q == null) return _info(l.compareEnterQuantity, key: const Key('compare-enter-qty'));
     final transport = settings.transport(vehicles.value!.value);
     if (transport == null) return _info(l.fixedTransportInvalid);
+    if (transport is SharedTruck && transport.totalLoadQ != null && transport.totalLoadQ! + 1e-9 < q) {
+      return _info(l.loadBelowQuantity(fmtQ(q)), key: const Key('compare-load-too-small'));
+    }
+    // a quote whose total load is now below my quantity no longer applies
+    final quotes = {
+      for (final e in ref.watch(compareQuotesProvider).entries)
+        if (e.value.totalLoadQ == null || e.value.totalLoadQ! + 1e-9 >= q) e.key: e.value,
+    };
 
     final cmp = compareMandis(
       data.value!.value.candidates,
@@ -352,6 +394,7 @@ class _Results extends ConsumerWidget {
       costs: settings.costs(defaults.value!.value),
       transport: transport,
       noRecent: data.value!.value.noRecent,
+      quotes: quotes,
     );
     final best = cmp.best, nearest = cmp.nearest;
 
@@ -518,6 +561,15 @@ class _ResultCardState extends ConsumerState<ResultCard> {
                 child: Text(l.netRange(rupeesSigned(b.low), rupeesSigned(b.high)),
                     key: Key('range-$id'), style: TextStyle(fontSize: 14, color: Colors.grey.shade800)),
               ),
+            if (r.transport case QuotedTransport(:final rupees, :final shared))
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(
+                  shared ? l.quoteUsedShare(formatRupees(rupees), formatRupees(b.transport)) : l.quoteUsed(formatRupees(rupees)),
+                  key: Key('quote-tag-$id'),
+                  style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: Color(0xFF0D47A1)),
+                ),
+              ),
             if (b.ownVehicleNet != null)
               Padding(
                 padding: const EdgeInsets.only(top: 4),
@@ -525,12 +577,19 @@ class _ResultCardState extends ConsumerState<ResultCard> {
                     style: const TextStyle(fontSize: 14)),
               ),
             TextButton.icon(
+              key: Key('quote-btn-$id'),
+              onPressed: () => showQuoteDialog(context, ref, mandiId: id, mandiName: c.mandiName,
+                  quantityQ: widget.quantityQ, transport: widget.transport),
+              icon: const Icon(Icons.request_quote_outlined),
+              label: Text(r.quoted ? l.quoteEdit : l.quoteAdd, style: const TextStyle(fontSize: 15)),
+            ),
+            TextButton.icon(
               key: Key('bd-toggle-$id'),
               onPressed: () => setState(() => _open = !_open),
               icon: Icon(_open ? Icons.expand_less : Icons.expand_more),
               label: Text(_open ? l.hideBreakdown : l.showBreakdown, style: const TextStyle(fontSize: 15)),
             ),
-            if (_open) Breakdown(key: Key('bd-$id'), b: b, transport: widget.transport),
+            if (_open) Breakdown(key: Key('bd-$id'), b: b, transport: r.transport),
             Wrap(spacing: 8, runSpacing: 6, children: [
               if (c.lat != null && c.lng != null)
                 OutlinedButton.icon(
@@ -571,6 +630,7 @@ class Breakdown extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final tLabel = switch (transport) {
       FixedTransport() => l.bdTransportFixed,
+      QuotedTransport(:final shared) => shared ? l.bdTransportQuoteShare : l.bdTransportQuote,
       SharedTruck() => l.bdTransportShared,
       OwnVehicle() => b.trips == 1 ? l.bdTransportOneTrip : l.bdTransportTrips(b.trips),
     };
@@ -611,6 +671,86 @@ class Breakdown extends StatelessWidget {
     final p = amount / (b.quantityQ * b.price) * 100;
     return _num((p * 100).round() / 100);
   }
+}
+
+// ------------------------------------------------------------------ driver quote
+
+/// "I have a quote for this mandi": total price, and the total load when the
+/// vehicle is shared. Kept for this session (compareQuotesProvider).
+Future<void> showQuoteDialog(BuildContext context, WidgetRef ref,
+    {required int mandiId, required String mandiName, required double quantityQ, required Transport transport}) async {
+  final l = AppLocalizations.of(context);
+  final existing = ref.read(compareQuotesProvider)[mandiId];
+  final shared = transport is SharedTruck;
+  final defLoad = transport is SharedTruck
+      ? (transport.totalLoadQ ?? defaultSharedLoad(quantityQ, transport.vehicle))
+      : null;
+  final price = TextEditingController(text: existing == null ? '' : '${existing.rupees}');
+  final load = TextEditingController(
+      text: fmtQ(existing?.totalLoadQ ?? defLoad ?? quantityQ));
+  String? priceErr, loadErr;
+  await showDialog<void>(
+    context: context,
+    builder: (ctx) => StatefulBuilder(
+      builder: (ctx, setState) {
+        void save() {
+          final p = int.tryParse(price.text.trim());
+          final ld = double.tryParse(load.text.trim());
+          setState(() {
+            priceErr = p == null || p < 0 ? l.quotePriceInvalid : null;
+            loadErr = shared && (ld == null || ld + 1e-9 < quantityQ) ? l.loadBelowQuantity(fmtQ(quantityQ)) : null;
+          });
+          if (priceErr != null || loadErr != null) return;
+          ref.read(compareQuotesProvider.notifier).set(mandiId, QuotedTransport(p!, totalLoadQ: shared ? ld : null));
+          Navigator.of(ctx).pop();
+        }
+
+        return AlertDialog(
+          title: Text(l.quoteTitle(mandiName)),
+          scrollable: true,
+          content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            TextField(
+              key: const Key('quote-price'),
+              controller: price,
+              autofocus: true,
+              keyboardType: TextInputType.number,
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+              style: const TextStyle(fontSize: 18),
+              decoration: InputDecoration(labelText: l.quotePrice, errorText: priceErr, border: const OutlineInputBorder()),
+            ),
+            if (shared) ...[
+              const SizedBox(height: 10),
+              TextField(
+                key: const Key('quote-load'),
+                controller: load,
+                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))],
+                style: const TextStyle(fontSize: 18),
+                decoration: InputDecoration(labelText: l.sharedTotalLoad, errorText: loadErr,
+                    errorMaxLines: 2, border: const OutlineInputBorder()),
+              ),
+              const SizedBox(height: 6),
+              Text(l.quoteSharedHint, style: const TextStyle(fontSize: 14)),
+            ],
+          ]),
+          actions: [
+            if (existing != null)
+              TextButton(
+                key: const Key('quote-remove'),
+                onPressed: () {
+                  ref.read(compareQuotesProvider.notifier).set(mandiId, null);
+                  Navigator.of(ctx).pop();
+                },
+                child: Text(l.quoteRemove),
+              ),
+            TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(l.cancel)),
+            FilledButton(key: const Key('quote-save'), onPressed: save, child: Text(l.save)),
+          ],
+        );
+      },
+    ),
+  );
+  // not disposed here: the dialog's fields still use them while it animates out
 }
 
 // ------------------------------------------------------------------ edit costs

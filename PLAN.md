@@ -140,6 +140,7 @@ Each module has: **Goal → Build → Done when (tests)**. Do not start the next
     → best = Guntur, +₹42,500 vs Nellore.
   - [x] Edge cases: zero quantity, mandi with no price today (shows "no recent price", not ₹0), very far mandi.
   - [ ] Distances within ~10% of Google Maps for 3 test routes.
+    - 2026-12-06: Narasannapet −6% ✅, Kothavalasa +10%, Pendurthi +16% ❌. Cause: profile start point is 6.5 km east of Jonnavalasa village (pin and ORS route OK). Re-check after the profile location is corrected.
   - [x] Every result screen shows the "estimate only" note.
 
 ### Module 5 — Fair-price check + sales ledger

@@ -291,4 +291,62 @@ void main() {
       expect((v.shortName('en'), v.shortName('te')), ('lorry', 'లారీ'));
     });
   });
+
+  group('shared total load and driver quotes', () {
+    test('quote Rs 9,000 shared, my 30 q of 80 q -> Rs 3,375 (splitCost rounding)', () {
+      expect(myShareOf(9000, 30, 80), 3375);
+      final b = calculateNetReturn(quantityQ: 30, price: 10000, costs: const CostSettings(),
+          transport: const QuotedTransport(9000, totalLoadQ: 80));
+      expect((b.transport, b.net), (3375, 300000 - 3375));
+    });
+
+    test('quote not shared -> the full Rs 9,000', () {
+      final b = calculateNetReturn(quantityQ: 30, price: 10000, costs: const CostSettings(),
+          transport: const QuotedTransport(9000));
+      expect(b.transport, 9000);
+      expect(const QuotedTransport(9000).shared, isFalse);
+    });
+
+    test('total load less than my quantity is rejected', () {
+      expect(() => myShareOf(9000, 30, 20), throwsArgumentError);
+      expect(() => calculateNetReturn(quantityQ: 30, price: 10000, costs: const CostSettings(),
+          transport: const QuotedTransport(9000, totalLoadQ: 29.9)), throwsArgumentError);
+      expect(() => calculateNetReturn(quantityQ: 30, price: 10000, roadKm: 100, costs: const CostSettings(),
+          transport: const SharedTruck(lorry, totalLoadQ: 25)), throwsArgumentError);
+      // exactly my quantity = I pay it all
+      expect(myShareOf(9000, 30, 30), 9000);
+    });
+
+    test('rounding matches pooling splitCost (my share rounded down)', () {
+      expect(myShareOf(1000, 1, 3), 333); // 333.33 -> 333
+      expect(myShareOf(1000, 2, 3), 666); // 666.67 -> 666 (others pay the leftover)
+    });
+
+    test('shared truck with a total load: share of the vehicle cost', () {
+      // lorry 100 km = Rs 6,000; 40 q of 100 q -> Rs 2,400
+      final b = calculateNetReturn(quantityQ: 40, price: 10000, roadKm: 100, costs: const CostSettings(),
+          transport: const SharedTruck(lorry, totalLoadQ: 100));
+      expect((b.transport, b.trips), (2400, 1));
+      // fewer farmers join -> my share goes up
+      final fewer = calculateNetReturn(quantityQ: 40, price: 10000, roadKm: 100, costs: const CostSettings(),
+          transport: const SharedTruck(lorry, totalLoadQ: 60));
+      expect(fewer.transport, 4000);
+      // total load above capacity needs 2 lorries: 200 q of 300 q -> 2/3 of 12,000
+      expect(calculateNetReturn(quantityQ: 200, price: 10000, roadKm: 100, costs: const CostSettings(),
+          transport: const SharedTruck(lorry, totalLoadQ: 300)).transport, 8000);
+      expect(defaultSharedLoad(40, lorry), 160);
+      expect(defaultSharedLoad(200, lorry), 320);
+    });
+
+    test('a quote applies to its own mandi only', () {
+      final c = compareMandis([cand(1, 'A', 9000, 30), cand(2, 'B', 10000, 90)],
+          quantityQ: 30, costs: const CostSettings(), transport: const OwnVehicle(tractor),
+          quotes: {2: const QuotedTransport(9000, totalLoadQ: 80)});
+      final a = c.ranked.firstWhere((r) => r.candidate.mandiId == 1);
+      final b = c.ranked.firstWhere((r) => r.candidate.mandiId == 2);
+      expect((a.quoted, b.quoted), (false, true));
+      expect(b.breakdown.transport, 3375);
+      expect(a.breakdown.transport, 1500); // tractor minimum charge (30 km x 35 = 1,050)
+    });
+  });
 }

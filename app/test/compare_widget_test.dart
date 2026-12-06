@@ -240,6 +240,82 @@ void main() {
     expect(textOf(t, 'time-2'), 'about 1 h 9 min by road'); // no vehicle: routing time
   });
 
+  testWidgets('driver quote on one card: full price, then shared 30 of 80 q = Rs 3,375; others stay estimates',
+      (t) async {
+    await pumpApp(t, auth: FakeAuth(userId: 'u1'), profiles: FakeProfiles({'u1': located}), prices: varieties(),
+        compare: FakeCompare(candidates: planMandis()), now: now);
+    await goCompare(t);
+    await enterQty(t, '30');
+    final otherBefore = textOf(t, 'net-1');
+    await tapKey(t, 'quote-btn-2');
+    expect(find.byKey(const Key('quote-load')), findsNothing); // own vehicle: no load box
+    await t.enterText(find.byKey(const Key('quote-price')), '9000');
+    await tapKey(t, 'quote-save');
+    expect(textOf(t, 'quote-tag-2'), 'Your quote: ₹9,000');
+    final full = calculateNetReturn(quantityQ: 30, price: 10000, minPrice: 9500, maxPrice: 10500,
+        costs: defaults, transport: const QuotedTransport(9000));
+    expect(textOf(t, 'net-2'), rupeesSigned(full.net));
+    expect(textOf(t, 'net-1'), otherBefore);
+    expect(find.byKey(const Key('quote-tag-1')), findsNothing);
+    await tapKey(t, 'bd-toggle-2');
+    expect(find.descendant(of: find.byKey(const Key('bd-2')), matching: find.text('Transport (your quote)')), findsOneWidget);
+    expect(find.descendant(of: find.byKey(const Key('bd-2')), matching: find.text('− ₹9,000')), findsOneWidget);
+
+    // switch to a shared truck: the quote dialog asks for the total load
+    await t.scrollUntilVisible(find.byKey(const Key('transport-menu')), -250, scrollable: compareList());
+    await tapKey(t, 'transport-menu');
+    await t.tap(find.byKey(const Key('transport-shared')));
+    await t.pumpAndSettle();
+    await scrollTo(t, 'quote-btn-2');
+    await tapKey(t, 'quote-btn-2');
+    await t.enterText(find.byKey(const Key('quote-load')), '20');
+    await tapKey(t, 'quote-save');
+    expect(find.text('Must be at least your 30 q'), findsOneWidget); // rejected, dialog stays
+    await t.enterText(find.byKey(const Key('quote-load')), '80');
+    await tapKey(t, 'quote-save');
+    expect(textOf(t, 'quote-tag-2'), 'Your quote: ₹9,000, your share ₹3,375');
+    if (find.byKey(const Key('bd-2')).evaluate().isEmpty) await tapKey(t, 'bd-toggle-2');
+    expect(find.descendant(of: find.byKey(const Key('bd-2')), matching: find.text('Transport (your share of your quote)')),
+        findsOneWidget);
+    expect(find.descendant(of: find.byKey(const Key('bd-2')), matching: find.text('− ₹3,375')), findsOneWidget);
+
+    // remove the quote -> back to the estimate
+    await tapKey(t, 'quote-btn-2');
+    await tapKey(t, 'quote-remove');
+    expect(find.byKey(const Key('quote-tag-2')), findsNothing);
+  });
+
+  testWidgets('shared truck: total load (default = vehicle full), note, and load below my quantity rejected',
+      (t) async {
+    final profiles = FakeProfiles({'u1': located});
+    await pumpApp(t, auth: FakeAuth(userId: 'u1'), profiles: profiles, prices: varieties(),
+        compare: FakeCompare(candidates: planMandis()), now: now);
+    await goCompare(t);
+    await enterQty(t, '30');
+    await tapKey(t, 'transport-menu');
+    await t.tap(find.byKey(const Key('transport-shared')));
+    await t.pumpAndSettle();
+    // default vehicle = tractor, 40 q
+    expect(find.text('Default: 40 q (vehicle full)'), findsOneWidget);
+    expect(textOf(t, 'shared-note'),
+        'Your share assumes 40 q in total. If fewer farmers join, your share is higher.');
+    await t.enterText(find.byKey(const Key('shared-load-field')), '20');
+    await t.pumpAndSettle();
+    expect(find.text('Must be at least your 30 q'), findsWidgets);
+    expect(find.byKey(const Key('compare-load-too-small')), findsOneWidget);
+    expect(find.byKey(const Key('result-2')), findsNothing);
+    await t.enterText(find.byKey(const Key('shared-load-field')), '35');
+    await t.pumpAndSettle();
+    expect(profiles.savedCosts.last['shared_total_q'], 35.0);
+    expect(textOf(t, 'shared-note'),
+        'Your share assumes 35 q in total. If fewer farmers join, your share is higher.');
+    // Guntur 90 km x Rs 35 = 3,150 per tractor; my 30 of 35 q -> 2,700
+    final b = calculateNetReturn(quantityQ: 30, price: 10000, minPrice: 9500, maxPrice: 10500, roadKm: 90,
+        costs: defaults, transport: SharedTruck(testVehicles.first, totalLoadQ: 35));
+    expect(b.transport, 2700);
+    expect(textOf(t, 'net-2'), rupeesSigned(b.net));
+  });
+
   testWidgets('fixed transport and shared truck (shows both numbers); choice is saved', (t) async {
     final profiles = FakeProfiles({'u1': located});
     await pumpApp(t, auth: FakeAuth(userId: 'u1'), profiles: profiles, prices: varieties(),
@@ -378,6 +454,17 @@ void main() {
           expect(p.getMaxIntrinsicWidth(double.infinity), lessThanOrEqualTo(p.size.width + 0.5),
               reason: (e.widget as Text).data);
         }
+        await tapKey(t, 'quote-btn-4');
+        expect(find.byKey(const Key('quote-load')), findsOneWidget);
+        expect(t.takeException(), isNull, reason: 'quote dialog');
+        await t.enterText(find.byKey(const Key('quote-price')), '45000');
+        await t.enterText(find.byKey(const Key('quote-load')), '1600');
+        await tapKey(t, 'quote-save');
+        expect(find.byKey(const Key('quote-tag-4')), findsOneWidget);
+        expect(t.takeException(), isNull, reason: 'quote tag');
+        await t.scrollUntilVisible(find.byKey(const Key('shared-load-field')), -250, scrollable: compareList());
+        expect(find.byKey(const Key('shared-note')), findsOneWidget);
+        expect(t.takeException(), isNull, reason: 'shared load + note');
         await t.scrollUntilVisible(find.byKey(const Key('edit-costs')), -250, scrollable: compareList());
         await tapKey(t, 'edit-costs');
         expect(t.takeException(), isNull, reason: 'edit costs sheet');

@@ -916,4 +916,65 @@ class AppLocalizationsTe extends AppLocalizations {
   String durationHours(int h) {
     return '$h గం';
   }
+
+  @override
+  String get sharedTotalLoad => 'వాహనంలో మొత్తం సరుకు (క్వి.)';
+
+  @override
+  String sharedTotalLoadDefault(String qty) {
+    return 'డిఫాల్ట్: $qty క్వి. (వాహనం నిండుగా)';
+  }
+
+  @override
+  String loadBelowQuantity(String qty) {
+    return 'కనీసం మీ $qty క్వి. ఉండాలి';
+  }
+
+  @override
+  String sharedShareNote(String total) {
+    return 'మీ వాటా మొత్తం $total క్వి. సరుకు అని లెక్కించబడింది. తక్కువ మంది రైతులు చేరితే మీ వాటా పెరుగుతుంది.';
+  }
+
+  @override
+  String get quoteAdd => 'ఈ మండీకి నా దగ్గర కోట్ ఉంది';
+
+  @override
+  String get quoteEdit => 'నా కోట్ మార్చండి';
+
+  @override
+  String quoteTitle(String mandi) {
+    return '$mandiకి డ్రైవర్ కోట్';
+  }
+
+  @override
+  String get quotePrice => 'మొత్తం రవాణా ధర (₹)';
+
+  @override
+  String get quotePriceInvalid => 'ధరను రూపాయల్లో నమోదు చేయండి';
+
+  @override
+  String get quoteSharedHint =>
+      'ఈ వాహనాన్ని పంచుకుంటున్నారు: మీ భాగం = ధర × మీ క్వి. ÷ మొత్తం సరుకు.';
+
+  @override
+  String get quoteRemove => 'కోట్ తీసివేయండి';
+
+  @override
+  String quoteUsed(String amount) {
+    return 'మీ కోట్: $amount';
+  }
+
+  @override
+  String quoteUsedShare(String amount, String share) {
+    return 'మీ కోట్: $amount, మీ వాటా $share';
+  }
+
+  @override
+  String get bdTransportQuote => 'రవాణా (మీ కోట్)';
+
+  @override
+  String get bdTransportQuoteShare => 'రవాణా (మీ కోట్‌లో మీ వాటా)';
+
+  @override
+  String get cancel => 'రద్దు';
 }

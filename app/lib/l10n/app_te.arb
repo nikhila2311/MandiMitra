@@ -256,5 +256,21 @@
   "costRateNote": "రేటు మీ గ్రామం నుండి మండీ వరకు (ఒక వైపు) కి.మీ.కు. ఖాళీగా తిరిగి వచ్చే ప్రయాణం ఈ రేటులోనే కలిసి ఉంది.",
   "travelByVehicle": "{vehicle}లో సుమారు {time}",
   "travelByRoad": "రోడ్డు మార్గంలో సుమారు {time}",
-  "durationHours": "{h} గం"
+  "durationHours": "{h} గం",
+  "sharedTotalLoad": "వాహనంలో మొత్తం సరుకు (క్వి.)",
+  "sharedTotalLoadDefault": "డిఫాల్ట్: {qty} క్వి. (వాహనం నిండుగా)",
+  "loadBelowQuantity": "కనీసం మీ {qty} క్వి. ఉండాలి",
+  "sharedShareNote": "మీ వాటా మొత్తం {total} క్వి. సరుకు అని లెక్కించబడింది. తక్కువ మంది రైతులు చేరితే మీ వాటా పెరుగుతుంది.",
+  "quoteAdd": "ఈ మండీకి నా దగ్గర కోట్ ఉంది",
+  "quoteEdit": "నా కోట్ మార్చండి",
+  "quoteTitle": "{mandi}కి డ్రైవర్ కోట్",
+  "quotePrice": "మొత్తం రవాణా ధర (₹)",
+  "quotePriceInvalid": "ధరను రూపాయల్లో నమోదు చేయండి",
+  "quoteSharedHint": "ఈ వాహనాన్ని పంచుకుంటున్నారు: మీ భాగం = ధర × మీ క్వి. ÷ మొత్తం సరుకు.",
+  "quoteRemove": "కోట్ తీసివేయండి",
+  "quoteUsed": "మీ కోట్: {amount}",
+  "quoteUsedShare": "మీ కోట్: {amount}, మీ వాటా {share}",
+  "bdTransportQuote": "రవాణా (మీ కోట్)",
+  "bdTransportQuoteShare": "రవాణా (మీ కోట్‌లో మీ వాటా)",
+  "cancel": "రద్దు"
 }

@@ -145,10 +145,36 @@ class FixedTransport extends Transport {
 }
 
 /// Share a vehicle with others: pay for my share of the load (Module 8's
-/// splitCost), assuming the rest of the truck is filled by other farmers.
+/// splitCost). [totalLoadQ] is everyone's produce together (null = the vehicle
+/// full: its capacity, or enough whole vehicles for my quantity).
 class SharedTruck extends Transport {
-  const SharedTruck(this.vehicle);
+  const SharedTruck(this.vehicle, {this.totalLoadQ});
   final VehicleType vehicle;
+  final double? totalLoadQ;
+}
+
+/// A driver's quote for one mandi: the total price for the vehicle. With
+/// [totalLoadQ] the vehicle is shared and I pay my part of the quote.
+class QuotedTransport extends Transport {
+  const QuotedTransport(this.rupees, {this.totalLoadQ});
+  final int rupees;
+  final double? totalLoadQ;
+  bool get shared => totalLoadQ != null;
+}
+
+/// Default total load when sharing: the vehicle full (whole vehicles for my quantity).
+double defaultSharedLoad(double quantityQ, VehicleType v) => tripsNeeded(quantityQ, v.capacityQ) * v.capacityQ;
+
+/// My part of [totalRs] when I bring [quantityQ] of [totalLoadQ] quintals, in whole
+/// rupees, rounded down for me exactly like pooling's splitCost.
+/// Throws [ArgumentError] when the total load is less than my quantity.
+int myShareOf(int totalRs, double quantityQ, double totalLoadQ) {
+  if (!totalLoadQ.isFinite || totalLoadQ + 1e-9 < quantityQ) {
+    throw ArgumentError.value(totalLoadQ, 'totalLoadQ', 'must be at least my quantity');
+  }
+  final others = totalLoadQ - quantityQ;
+  if (others < 1e-9) return totalRs;
+  return splitCost(totalRs, {'me': quantityQ, 'others': others}, owner: 'others')['me']!;
 }
 
 // ------------------------------------------------------------------ calculation
@@ -207,11 +233,11 @@ NetBreakdown calculateNetReturn({
     throw ArgumentError.value(quantityQ, 'quantityQ', 'must be more than 0');
   }
   if (!price.isFinite || price <= 0) throw ArgumentError.value(price, 'price', 'must be more than 0');
-  if (transport is! FixedTransport && (roadKm == null || !roadKm.isFinite || roadKm < 0)) {
+  if ((transport is OwnVehicle || transport is SharedTruck) && (roadKm == null || !roadKm.isFinite || roadKm < 0)) {
     throw ArgumentError.value(roadKm, 'roadKm', 'needed for a vehicle');
   }
-  if (transport is FixedTransport && transport.rupees < 0) {
-    throw ArgumentError.value(transport.rupees, 'rupees', 'must be >= 0');
+  if ((transport is FixedTransport && transport.rupees < 0) || (transport is QuotedTransport && transport.rupees < 0)) {
+    throw ArgumentError.value(transport, 'transport', 'price must be >= 0');
   }
 
   final (transportRs, trips) = _transport(quantityQ, roadKm, transport);
@@ -263,11 +289,11 @@ double? _valid(double? p) => p != null && p.isFinite && p > 0 ? p : null;
 /// Cost of one trip: distance x rate, but never below the minimum charge.
 double tripCost(VehicleType v, double km) => math.max(km * v.ratePerKm, v.minCharge);
 
-/// The vehicle that makes the trip (null for a typed-in transport cost).
+/// The vehicle that makes the trip (null for a typed-in transport cost or quote).
 VehicleType? vehicleOf(Transport t) => switch (t) {
       OwnVehicle(:final vehicle) => vehicle,
       SharedTruck(:final vehicle) => vehicle,
-      FixedTransport() => null,
+      FixedTransport() || QuotedTransport() => null,
     };
 
 /// Travel minutes for [km]: at the vehicle's average speed when there is one,
@@ -287,18 +313,13 @@ int tripsNeeded(double quantityQ, double capacityQ) => (quantityQ / capacityQ - 
     case OwnVehicle(:final vehicle):
       final trips = tripsNeeded(q, vehicle.capacityQ);
       return ((trips * tripCost(vehicle, km!)).round(), trips);
-    case SharedTruck(:final vehicle):
-      final cap = vehicle.capacityQ;
-      final per = tripCost(vehicle, km!);
-      final full = (q / cap + 1e-9).floor(); // vehicles I fill on my own
-      var rest = q - full * cap;
-      if (rest < 1e-9) rest = 0;
-      var rs = (full * per).round();
-      if (rest > 0) {
-        // my share of one vehicle; the other farmers pay for the rest of the load
-        rs += splitCost(per.round(), {'me': rest, 'others': cap - rest}, owner: 'others')['me']!;
-      }
-      return (rs, full + (rest > 0 ? 1 : 0));
+    case SharedTruck(:final vehicle, :final totalLoadQ):
+      final load = totalLoadQ ?? defaultSharedLoad(q, vehicle);
+      final vehicles = tripsNeeded(load, vehicle.capacityQ);
+      final total = (vehicles * tripCost(vehicle, km!)).round();
+      return (myShareOf(total, q, load), vehicles);
+    case QuotedTransport(:final rupees, :final totalLoadQ):
+      return (totalLoadQ == null ? rupees : myShareOf(rupees, q, totalLoadQ), 0);
   }
 }
 
@@ -433,7 +454,12 @@ class CompareResult {
     required this.moreThanNearest,
     required this.extraMinutes,
     required this.isNearest,
+    required this.transport,
   });
+
+  /// How transport was priced for this mandi (a [QuotedTransport] = the farmer's quote).
+  final Transport transport;
+  bool get quoted => transport is QuotedTransport;
 
   final Candidate candidate;
   final NetBreakdown breakdown;
@@ -475,6 +501,7 @@ Comparison compareMandis(
   required CostSettings costs,
   required Transport transport,
   List<NoRecentPrice> noRecent = const [],
+  Map<int, QuotedTransport> quotes = const {},
 }) {
   final priced = <(Candidate, NetBreakdown)>[];
   final noPrice = <NoRecentPrice>[];
@@ -489,7 +516,7 @@ Comparison compareMandis(
     priced.add((
       c,
       calculateNetReturn(quantityQ: quantityQ, price: p, minPrice: c.minPrice, maxPrice: c.maxPrice,
-          roadKm: d.km, costs: costs, transport: transport),
+          roadKm: d.km, costs: costs, transport: quotes[c.mandiId] ?? transport),
     ));
   }
   for (final n in noRecent) {
@@ -521,6 +548,7 @@ Comparison compareMandis(
           moreThanNearest: b.net - nearest.$2.net,
           extraMinutes: (mins(c) - nearestMin).round(),
           isNearest: identical(c, nearest.$1),
+          transport: quotes[c.mandiId] ?? transport,
         ),
     ],
     noPrice: noPrice,

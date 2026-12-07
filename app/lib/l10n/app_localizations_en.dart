@@ -2030,4 +2030,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifUpdate => 'New update';
+
+  @override
+  String chartGrade(String grade) {
+    return 'Grade: $grade';
+  }
+
+  @override
+  String get chartGradeMixed =>
+      'Grade: FAQ where reported, otherwise the median of grades';
 }

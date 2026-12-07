@@ -2009,4 +2009,13 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get notifUpdate => 'కొత్త సమాచారం';
+
+  @override
+  String chartGrade(String grade) {
+    return 'గ్రేడ్: $grade';
+  }
+
+  @override
+  String get chartGradeMixed =>
+      'గ్రేడ్: FAQ ఉన్న రోజు FAQ, లేకపోతే గ్రేడ్‌ల మధ్యస్థ ధర';
 }

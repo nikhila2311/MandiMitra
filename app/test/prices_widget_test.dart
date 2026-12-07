@@ -310,7 +310,7 @@ void main() {
       ..rows = [
         ...chilliRows(),
         priceRow(mandiId: 7, mandi: 'Kurnool', district: 'Kurnool', crop: 'onion', variety: 'Local',
-            grade: 'FAQ', modal: 2569, min: 909, max: 3019, date: kurnoolDate, km: null),
+            grade: 'FAQ', modal: 2569, min: 909, max: 3019, date: kurnoolDate, km: 230),
       ];
     final pooling = FakePooling(mandis: const [
       Mandi(id: 1, name: 'Guntur', district: 'Guntur', state: 'Andhra Pradesh', lat: 16.3, lng: 80.45,

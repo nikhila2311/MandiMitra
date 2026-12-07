@@ -3363,6 +3363,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New update'**
   String get notifUpdate;
+
+  /// No description provided for @chartGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade: {grade}'**
+  String chartGrade(String grade);
+
+  /// No description provided for @chartGradeMixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade: FAQ where reported, otherwise the median of grades'**
+  String get chartGradeMixed;
 }
 
 class _AppLocalizationsDelegate

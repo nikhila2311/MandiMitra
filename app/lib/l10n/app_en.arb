@@ -1676,5 +1676,14 @@
   },
   "notifAFarmer": "A farmer",
   "notifTripOwner": "The trip owner",
-  "notifUpdate": "New update"
+  "notifUpdate": "New update",
+  "chartGrade": "Grade: {grade}",
+  "@chartGrade": {
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      }
+    }
+  },
+  "chartGradeMixed": "Grade: FAQ where reported, otherwise the median of grades"
 }

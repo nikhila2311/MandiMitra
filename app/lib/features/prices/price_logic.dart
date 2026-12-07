@@ -167,3 +167,18 @@ CropSummary summarize(List<PriceRow> rows, {double radiusKm = 100}) {
   final best = sortRows(located, PriceSort.highestPrice).first;
   return CropSummary(nearest: nearest, best: best);
 }
+
+/// Chart x-axis (day index 0..[lastDay], [lastDay] = today): a label every
+/// [every] days counted back from today, so labels never touch.
+bool showDayLabel(double v, {int lastDay = 29, int every = 7}) {
+  final i = v.round();
+  if ((v - i).abs() > 1e-6 || i < 0 || i > lastDay) return false;
+  return (lastDay - i) % every == 0;
+}
+
+/// Grade line under the chart: the single grade used on every day, else null
+/// (FAQ where reported, otherwise the median of grades).
+String? chartSeriesGrade(List<HistoryPoint> pts) {
+  final g = pts.map((p) => p.grade).toSet();
+  return g.length == 1 ? g.first : null;
+}

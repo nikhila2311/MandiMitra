@@ -144,15 +144,16 @@ begin
   -- Old, Older = 1 each (name order); Ancient (T-31) and Far (only at C) excluded.
   perform pg_temp.check(names = 'Red:7,White:3,Old:1,Older:1', 'crop_varieties order/counts: got ' || coalesce(names, 'none'));
 
-  -- 7. price_history: one row per day, 30-day window, grades merged
+  -- 7. price_history: one row per day, 30-day window, one grade per day (011)
   select count(*) into n from public.price_history(pg_temp.m('A'), 'zz_test_crop', 'Red');
   perform pg_temp.check(n = 4, '30-day Red history at A has 4 days (T-29, T-20, T-3, T-1), got ' || n);
   select count(*) into n from public.price_history(pg_temp.m('A'), 'zz_test_crop', 'Red', 7);
   perform pg_temp.check(n = 2, '7-day history has 2 days, got ' || n);
   select * into r from public.price_history(pg_temp.m('A'), 'zz_test_crop', 'Red')
    where arrival_date = public.ist_today() - 1;
-  perform pg_temp.check(r.min_price = 27000 and r.max_price = 29000 and r.modal_price = 28000 and r.grades = 2,
-                        'T-1 merges 2 grades: min 27000, max 29000, modal avg 28000');
+  -- since 011: the FAQ grade when reported that day (same rule as the forecast)
+  perform pg_temp.check(r.min_price = 27000 and r.max_price = 28000 and r.modal_price = 27500 and r.grades = 1
+                        and r.grade = 'FAQ', 'T-1 uses the FAQ grade only: 27000-28000, modal 27500');
   select string_agg(arrival_date::text, ',' order by ord) into names
     from (select h.arrival_date, row_number() over () as ord
             from public.price_history(pg_temp.m('A'), 'zz_test_crop', 'Red') h) q;

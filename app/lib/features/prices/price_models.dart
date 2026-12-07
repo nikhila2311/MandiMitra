@@ -84,20 +84,25 @@ class VarietyCount {
   Map<String, dynamic> toJson() => {'variety': variety, 'row_count': rows};
 }
 
-/// One day of `price_history`.
+/// One day of `price_history`: the FAQ grade when reported that day, else the
+/// median of the grades (same rule as the forecast, 011_chart_series.sql).
 class HistoryPoint {
-  const HistoryPoint({required this.date, required this.min, required this.max, required this.modal});
+  const HistoryPoint({required this.date, required this.min, required this.max, required this.modal, this.grade});
   final DateTime date;
   final double min, max, modal;
+
+  /// Grade used that day; null = median of several grades.
+  final String? grade;
 
   factory HistoryPoint.fromJson(Map<String, dynamic> j) => HistoryPoint(
         date: DateTime.parse(j['arrival_date'] as String),
         min: _d(j['min_price']),
         max: _d(j['max_price']),
         modal: _d(j['modal_price']),
+        grade: j['grade'] as String?,
       );
   Map<String, dynamic> toJson() =>
-      {'arrival_date': _ymd(date), 'min_price': min, 'max_price': max, 'modal_price': modal};
+      {'arrival_date': _ymd(date), 'min_price': min, 'max_price': max, 'modal_price': modal, 'grade': grade};
 }
 
 String _ymd(DateTime d) =>

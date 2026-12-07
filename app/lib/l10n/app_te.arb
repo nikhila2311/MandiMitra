@@ -536,5 +536,7 @@
   "notifCancelledBody": "{date}న {mandi}కి {owner} ట్రిప్ రద్దు చేశారు.",
   "notifAFarmer": "ఒక రైతు",
   "notifTripOwner": "ట్రిప్ యజమాని",
-  "notifUpdate": "కొత్త సమాచారం"
+  "notifUpdate": "కొత్త సమాచారం",
+  "chartGrade": "గ్రేడ్: {grade}",
+  "chartGradeMixed": "గ్రేడ్: FAQ ఉన్న రోజు FAQ, లేకపోతే గ్రేడ్‌ల మధ్యస్థ ధర"
 }

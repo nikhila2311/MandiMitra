@@ -71,11 +71,15 @@ class _MandiDetailScreenState extends ConsumerState<MandiDetailScreen> {
     final latest = ref.watch(mandiLatestProvider(widget.mandiId));
     final rows = latest.value?.value ?? const <PriceRow>[];
     final a = widget.args;
-    final header = a != null
+    // the list/search that opened this page may be a saved copy: the location
+    // flags of the fresh rows win (e.g. a mandi geocoded by hand since)
+    final fresh = rows.isEmpty ? null : MandiInfo.fromRow(rows.first);
+    final header = a == null
+        ? fresh
+        : fresh == null
         ? MandiInfo(a.mandiName, a.district, a.state, a.lat, a.lng, a.locationVerified, a.distanceKm)
-        : rows.isEmpty
-        ? null
-        : MandiInfo.fromRow(rows.first);
+        : MandiInfo(a.mandiName, a.district, a.state, fresh.lat, fresh.lng, fresh.verified,
+            fresh.verified ? (a.distanceKm ?? fresh.distanceKm) : null);
 
     // chart crop: tapped one, else the farmer's crop if it has data here, else the
     // crop with the most recent price here (never open on an empty chart needlessly)
@@ -309,7 +313,9 @@ class _Header extends ConsumerWidget {
           const SizedBox(height: 4),
           Text([row.district, row.state].where((s) => s.isNotEmpty).join(', '), style: const TextStyle(fontSize: 17)),
           const SizedBox(height: 4),
-          Row(
+          // verified but nothing to measure from (no village location): no "not verified"
+          if (dist != null || !row.verified)
+            Row(
             children: [
               Icon(dist == null ? Icons.location_off : Icons.place, size: 20),
               const SizedBox(width: 4),
@@ -488,9 +494,10 @@ class _ChartSectionState extends ConsumerState<_ChartSection> {
                   bottomTitles: AxisTitles(
                     sideTitles: SideTitles(
                       showTitles: true,
-                      interval: 7,
+                      interval: 1,
                       reservedSize: 28,
                       getTitlesWidget: (v, meta) {
+                        if (!showDayLabel(v)) return const SizedBox.shrink();
                         final d = start.add(Duration(days: v.round()));
                         return Text('${d.day}/${d.month}', style: const TextStyle(fontSize: 12));
                       },
@@ -525,6 +532,14 @@ class _ChartSectionState extends ConsumerState<_ChartSection> {
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
           child: Text(l.chartLegend, style: TextStyle(fontSize: 14, color: Colors.grey.shade800)),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 2, 16, 0),
+          child: Text(
+            switch (chartSeriesGrade(pts)) { final g? => l.chartGrade(g), null => l.chartGradeMixed },
+            key: const Key('chart-grade'),
+            style: TextStyle(fontSize: 14, color: Colors.grey.shade800),
+          ),
         ),
         Container(
           key: const Key('picked-day'),

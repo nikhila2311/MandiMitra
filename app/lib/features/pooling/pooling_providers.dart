@@ -18,7 +18,8 @@ final poolingChangesProvider = StreamProvider.autoDispose<int>(
 /// Used from the phone for up to [kMandiListMaxAge]; then refetched when online
 /// (falls back to the saved copy if the fetch fails).
 const kMandiListMaxAge = Duration(days: 1);
-const _mandiListKey = 'mandi_list_v1';
+// v2: refetch once (saved v1 copies could predate hand-geocoded mandis)
+const _mandiListKey = 'mandi_list_v2';
 
 class MandiDirectory {
   const MandiDirectory(this.mandis, this.savedAt, {this.offline = false});

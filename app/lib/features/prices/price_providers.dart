@@ -141,7 +141,8 @@ typedef HistoryQuery = ({int mandiId, String crop, String? variety});
 
 final historyProvider = FutureProvider.family<Cached<List<HistoryPoint>>, HistoryQuery>((ref, q) {
   return trackOffline(ref, () => ref.read(priceCacheProvider).load(
-        key: PriceCache.key(['history', q.mandiId, q.crop, q.variety]),
+        // 'history2': since 011 one grade per day (older saved copies averaged grades)
+        key: PriceCache.key(['history2', q.mandiId, q.crop, q.variety]),
         fetch: () =>
             ref.read(priceRepositoryProvider).history(mandiId: q.mandiId, crop: q.crop, variety: q.variety),
         encode: (v) => [for (final p in v) p.toJson()],

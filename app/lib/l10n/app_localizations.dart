@@ -1595,18 +1595,6 @@ abstract class AppLocalizations {
   /// **'last price {date}'**
   String noRecentLast(String date);
 
-  /// No description provided for @compareEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No mandi within 200 km has a {variety} price in the last 14 days.'**
-  String compareEmpty(String variety);
-
-  /// No description provided for @compareNoVariety.
-  ///
-  /// In en, this message translates to:
-  /// **'No recent prices for this crop near you.'**
-  String get compareNoVariety;
-
   /// No description provided for @compareDistanceNote.
   ///
   /// In en, this message translates to:
@@ -2428,6 +2416,258 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign out anyway'**
   String get signOutAnyway;
+
+  /// No description provided for @fcTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell now or wait?'**
+  String get fcTitle;
+
+  /// No description provided for @fcLatestPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest price {price} ({date})'**
+  String fcLatestPrice(String price, String date);
+
+  /// No description provided for @fcInDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Tomorrow} other{In {days} days}}'**
+  String fcInDays(int days);
+
+  /// No description provided for @fcRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{low} – {high}'**
+  String fcRange(String low, String high);
+
+  /// No description provided for @fcMiddle.
+  ///
+  /// In en, this message translates to:
+  /// **'middle {mid}'**
+  String fcMiddle(String mid);
+
+  /// No description provided for @fcTested.
+  ///
+  /// In en, this message translates to:
+  /// **'Model tested on the last 6 months: typical error ±{error}/q ({pct}% of the time the real price fell inside this range)'**
+  String fcTested(String error, String pct);
+
+  /// No description provided for @fcWaitMayHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting may help: about +{amount} {days, plural, =1{by tomorrow} other{in {days} days}} (not certain)'**
+  String fcWaitMayHelp(String amount, int days);
+
+  /// No description provided for @fcSellReasonable.
+  ///
+  /// In en, this message translates to:
+  /// **'Selling now looks reasonable'**
+  String get fcSellReasonable;
+
+  /// No description provided for @fcUncertain.
+  ///
+  /// In en, this message translates to:
+  /// **'Uncertain — prices could go either way'**
+  String get fcUncertain;
+
+  /// No description provided for @fcSellNowMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Selling now — you need the money now'**
+  String get fcSellNowMoney;
+
+  /// No description provided for @fcRangeOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Likely range only — no clear up or down trend'**
+  String get fcRangeOnly;
+
+  /// No description provided for @fcNoForecastShort.
+  ///
+  /// In en, this message translates to:
+  /// **'No reliable forecast'**
+  String get fcNoForecastShort;
+
+  /// No description provided for @fcDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Price forecasts are estimates, not guarantees. Decide based on your own situation.'**
+  String get fcDisclaimer;
+
+  /// No description provided for @fcSpoilageWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop} spoils quickly. Even a few days of waiting can cost weight and quality.'**
+  String fcSpoilageWarning(String crop);
+
+  /// No description provided for @fcPerQuintal.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} per quintal'**
+  String fcPerQuintal(String amount);
+
+  /// No description provided for @fcGainLine.
+  ///
+  /// In en, this message translates to:
+  /// **'After holding costs ({cost}): {amount}'**
+  String fcGainLine(String cost, String amount);
+
+  /// No description provided for @fcHoldingCosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Holding costs'**
+  String get fcHoldingCosts;
+
+  /// No description provided for @fcHoldingSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage {storage}/q/day · spoilage {pct}%/day'**
+  String fcHoldingSummary(String storage, String pct);
+
+  /// No description provided for @fcEditCosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Change holding costs'**
+  String get fcEditCosts;
+
+  /// No description provided for @fcStorageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage cost (₹ per quintal per day)'**
+  String get fcStorageLabel;
+
+  /// No description provided for @fcSpoilageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Spoilage (% of value lost per day)'**
+  String get fcSpoilageLabel;
+
+  /// No description provided for @fcNeedMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'I need the money now'**
+  String get fcNeedMoney;
+
+  /// No description provided for @fcDefaultsNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting values are rough guesses. Change them to your real costs.'**
+  String get fcDefaultsNote;
+
+  /// No description provided for @fcUseDefaults.
+  ///
+  /// In en, this message translates to:
+  /// **'Use starting values'**
+  String get fcUseDefaults;
+
+  /// No description provided for @fcSavedForecast.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved forecast from {date} (no internet)'**
+  String fcSavedForecast(String date);
+
+  /// No description provided for @fcMadeOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast made on {date}'**
+  String fcMadeOn(String date);
+
+  /// No description provided for @fcLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Bar = likely range · dot = middle · line = latest price'**
+  String get fcLegend;
+
+  /// No description provided for @fcNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast not saved on this phone. Connect to the internet to load it.'**
+  String get fcNotSaved;
+
+  /// No description provided for @fcShowDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Show forecast details'**
+  String get fcShowDetails;
+
+  /// No description provided for @fcHideDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide forecast details'**
+  String get fcHideDetails;
+
+  /// No description provided for @fcLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast could not be loaded. Please try again later.'**
+  String get fcLoadFailed;
+
+  /// No description provided for @fcReasonNotReliable.
+  ///
+  /// In en, this message translates to:
+  /// **'No reliable forecast: our tests show {crop} prices can\'t be forecast reliably yet.'**
+  String fcReasonNotReliable(String crop);
+
+  /// No description provided for @fcReasonHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'No reliable forecast: not enough price history for {crop} at this mandi yet.'**
+  String fcReasonHistory(String crop);
+
+  /// No description provided for @fcReasonStale.
+  ///
+  /// In en, this message translates to:
+  /// **'No reliable forecast: the last forecast here ({date}) is out of date — this mandi has not reported prices recently.'**
+  String fcReasonStale(String date);
+
+  /// No description provided for @fcReasonNoVariety.
+  ///
+  /// In en, this message translates to:
+  /// **'No reliable forecast: no {crop} variety is known at this mandi.'**
+  String fcReasonNoVariety(String crop);
+
+  /// No description provided for @fcRowNotReliable.
+  ///
+  /// In en, this message translates to:
+  /// **'No reliable forecast this far ahead'**
+  String get fcRowNotReliable;
+
+  /// No description provided for @fcHeadSellReasonable.
+  ///
+  /// In en, this message translates to:
+  /// **'No clear benefit in waiting — selling now looks reasonable'**
+  String get fcHeadSellReasonable;
+
+  /// No description provided for @fcSteady.
+  ///
+  /// In en, this message translates to:
+  /// **'Price has been steady at {price} recently; small changes are possible.'**
+  String fcSteady(String price);
+
+  /// No description provided for @compareNoneWithin.
+  ///
+  /// In en, this message translates to:
+  /// **'No {crop} prices within {km} km in the last 14 days.'**
+  String compareNoneWithin(String crop, int km);
+
+  /// No description provided for @compareNoneAll.
+  ///
+  /// In en, this message translates to:
+  /// **'No {crop} prices anywhere in AP or Telangana in the last 14 days.'**
+  String compareNoneAll(String crop);
+
+  /// No description provided for @compareFartherQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare farther mandis?'**
+  String get compareFartherQ;
+
+  /// No description provided for @compareWiden.
+  ///
+  /// In en, this message translates to:
+  /// **'Show {range}'**
+  String compareWiden(String range);
 }
 
 class _AppLocalizationsDelegate

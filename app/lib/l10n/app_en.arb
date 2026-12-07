@@ -612,15 +612,6 @@
       }
     }
   },
-  "compareEmpty": "No mandi within 200 km has a {variety} price in the last 14 days.",
-  "@compareEmpty": {
-    "placeholders": {
-      "variety": {
-        "type": "String"
-      }
-    }
-  },
-  "compareNoVariety": "No recent prices for this crop near you.",
   "compareDistanceNote": "Road distances from OpenRouteService. \"approx.\" = straight line × 1.3.",
   "costRateNote": "Rate is per km from your village to the mandi (one way). The empty return trip is included in the rate.",
   "travelByVehicle": "about {time} by {vehicle}",
@@ -1043,6 +1034,209 @@
     "placeholders": {
       "count": {
         "type": "int"
+      }
+    }
+  },
+  "fcTitle": "Sell now or wait?",
+  "fcLatestPrice": "Latest price {price} ({date})",
+  "@fcLatestPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fcInDays": "{days, plural, =1{Tomorrow} other{In {days} days}}",
+  "@fcInDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "fcRange": "{low} – {high}",
+  "@fcRange": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "fcMiddle": "middle {mid}",
+  "@fcMiddle": {
+    "placeholders": {
+      "mid": {
+        "type": "String"
+      }
+    }
+  },
+  "fcTested": "Model tested on the last 6 months: typical error ±{error}/q ({pct}% of the time the real price fell inside this range)",
+  "@fcTested": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "fcWaitMayHelp": "Waiting may help: about +{amount} {days, plural, =1{by tomorrow} other{in {days} days}} (not certain)",
+  "@fcWaitMayHelp": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "fcSellReasonable": "Selling now looks reasonable",
+  "fcUncertain": "Uncertain — prices could go either way",
+  "fcSellNowMoney": "Selling now — you need the money now",
+  "fcRangeOnly": "Likely range only — no clear up or down trend",
+  "fcNoForecastShort": "No reliable forecast",
+  "fcDisclaimer": "Price forecasts are estimates, not guarantees. Decide based on your own situation.",
+  "fcSpoilageWarning": "{crop} spoils quickly. Even a few days of waiting can cost weight and quality.",
+  "@fcSpoilageWarning": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "fcPerQuintal": "{amount} per quintal",
+  "@fcPerQuintal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "fcGainLine": "After holding costs ({cost}): {amount}",
+  "@fcGainLine": {
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "fcHoldingCosts": "Holding costs",
+  "fcHoldingSummary": "Storage {storage}/q/day · spoilage {pct}%/day",
+  "@fcHoldingSummary": {
+    "placeholders": {
+      "storage": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "fcEditCosts": "Change holding costs",
+  "fcStorageLabel": "Storage cost (₹ per quintal per day)",
+  "fcSpoilageLabel": "Spoilage (% of value lost per day)",
+  "fcNeedMoney": "I need the money now",
+  "fcDefaultsNote": "Starting values are rough guesses. Change them to your real costs.",
+  "fcUseDefaults": "Use starting values",
+  "fcSavedForecast": "Saved forecast from {date} (no internet)",
+  "@fcSavedForecast": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fcMadeOn": "Forecast made on {date}",
+  "@fcMadeOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fcLegend": "Bar = likely range · dot = middle · line = latest price",
+  "fcNotSaved": "Forecast not saved on this phone. Connect to the internet to load it.",
+  "fcShowDetails": "Show forecast details",
+  "fcHideDetails": "Hide forecast details",
+  "fcLoadFailed": "Forecast could not be loaded. Please try again later.",
+  "fcReasonNotReliable": "No reliable forecast: our tests show {crop} prices can't be forecast reliably yet.",
+  "@fcReasonNotReliable": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "fcReasonHistory": "No reliable forecast: not enough price history for {crop} at this mandi yet.",
+  "@fcReasonHistory": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "fcReasonStale": "No reliable forecast: the last forecast here ({date}) is out of date — this mandi has not reported prices recently.",
+  "@fcReasonStale": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fcReasonNoVariety": "No reliable forecast: no {crop} variety is known at this mandi.",
+  "@fcReasonNoVariety": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "fcRowNotReliable": "No reliable forecast this far ahead",
+  "fcHeadSellReasonable": "No clear benefit in waiting — selling now looks reasonable",
+  "fcSteady": "Price has been steady at {price} recently; small changes are possible.",
+  "@fcSteady": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "compareNoneWithin": "No {crop} prices within {km} km in the last 14 days.",
+  "@compareNoneWithin": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "compareNoneAll": "No {crop} prices anywhere in AP or Telangana in the last 14 days.",
+  "@compareNoneAll": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "compareFartherQ": "Compare farther mandis?",
+  "compareWiden": "Show {range}",
+  "@compareWiden": {
+    "placeholders": {
+      "range": {
+        "type": "String"
       }
     }
   }

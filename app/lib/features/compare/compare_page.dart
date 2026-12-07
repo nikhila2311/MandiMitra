@@ -9,10 +9,11 @@ import '../../core/errors.dart';
 import '../../core/router.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/session.dart';
+import '../forecast/forecast_card.dart';
 import '../pooling/find_trips_screen.dart' show FindTripsArgs;
 import '../pooling/pooling_models.dart' show Mandi;
 import '../pooling/pooling_ui.dart' show fmtQ;
-import '../prices/mandis_page.dart' show MenuField;
+import '../prices/mandis_page.dart' show MenuField, radiusLabel;
 import '../prices/price_logic.dart';
 import '../prices/price_models.dart';
 import '../prices/price_providers.dart';
@@ -42,14 +43,15 @@ class ComparePage extends ConsumerWidget {
     final crop = ref.watch(currentCropProvider);
     final origin = ref.watch(compareOriginProvider);
     final variety = ref.watch(compareVarietyProvider(crop));
+    final radius = ref.watch(compareRadiusProvider);
 
     Future<void> refresh() async {
-      ref.invalidate(varietiesProvider((crop: crop, radiusKm: kCompareVarietyRadiusKm)));
+      ref.invalidate(varietiesProvider((crop: crop, radiusKm: compareVarietyRadius(radius))));
       ref.invalidate(vehicleTypesProvider);
       ref.invalidate(costDefaultsProvider(crop));
       final o = origin.value, v = variety.value;
       if (o != null && v != null) {
-        final q = (crop: crop, variety: v, lat: o.$1, lng: o.$2);
+        final q = (crop: crop, variety: v, lat: o.$1, lng: o.$2, radiusKm: radius);
         ref.invalidate(compareDataProvider(q));
         try {
           final r = await ref.read(compareDataProvider(q).future);
@@ -77,6 +79,13 @@ class ComparePage extends ConsumerWidget {
                     onSelected: (c) => ref.read(selectedCropProvider.notifier).set(c),
                   ),
                   _VarietyChips(crop: crop, selected: variety.value),
+                  ChipRow<int?>(
+                    keyPrefix: 'cmp-radius',
+                    items: kCompareRadii,
+                    selected: radius,
+                    label: (km) => radiusLabel(l, km),
+                    onSelected: (km) => ref.read(compareRadiusProvider.notifier).set(km),
+                  ),
                   const _InputCard(),
                   _Results(crop: crop, onRetry: refresh),
                 ],
@@ -97,7 +106,8 @@ class _VarietyChips extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final seen = ref.watch(varietiesProvider((crop: crop, radiusKm: kCompareVarietyRadiusKm))).value?.value ??
+    final radius = compareVarietyRadius(ref.watch(compareRadiusProvider));
+    final seen = ref.watch(varietiesProvider((crop: crop, radiusKm: radius))).value?.value ??
         const <VarietyCount>[];
     final items = <String>[
       ...seen.map((v) => v.variety),
@@ -357,14 +367,15 @@ class _Results extends ConsumerWidget {
     }
     final o = origin.value;
     if (o == null) return _info(l.compareNeedLocation, key: const Key('compare-need-location'));
+    final radius = ref.watch(compareRadiusProvider);
     final v = variety.value;
-    if (v == null) return _info(l.compareNoVariety, key: const Key('compare-no-variety'));
+    if (v == null) return _NoneWithin(crop: crop, radiusKm: radius, key: const Key('compare-no-variety'));
 
     final q = parseCompareQuantity(ref.watch(compareQuantityProvider));
     final settings = ref.watch(compareSettingsProvider);
     final vehicles = ref.watch(vehicleTypesProvider);
     final defaults = ref.watch(costDefaultsProvider(crop));
-    final data = ref.watch(compareDataProvider((crop: crop, variety: v, lat: o.$1, lng: o.$2)));
+    final data = ref.watch(compareDataProvider((crop: crop, variety: v, lat: o.$1, lng: o.$2, radiusKm: radius)));
 
     final err = data.error ?? vehicles.error ?? defaults.error;
     if (err != null && !(data.hasValue && vehicles.hasValue && defaults.hasValue)) {
@@ -401,7 +412,7 @@ class _Results extends ConsumerWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       CachedBanner(data.value!),
       if (best == null)
-        _info(l.compareEmpty(v), key: const Key('compare-empty'))
+        _NoneWithin(crop: crop, radiusKm: radius, key: const Key('compare-empty'))
       else
         Container(
           key: const Key('best-banner'),
@@ -433,6 +444,44 @@ class _Results extends ConsumerWidget {
           child: Text(l.compareDistanceNote, style: TextStyle(fontSize: 13, color: Colors.grey.shade800)),
         ),
     ]);
+  }
+}
+
+/// "No (crop) prices within X km — Compare farther mandis?" + one tap to the next
+/// distance option.
+class _NoneWithin extends ConsumerWidget {
+  const _NoneWithin({super.key, required this.crop, required this.radiusKm});
+  final String crop;
+  final int? radiusKm;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final c = cropLabel(l, crop);
+    final wider = widerRadius(radiusKm);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            radiusKm == null ? l.compareNoneAll(c) : l.compareNoneWithin(c, radiusKm!),
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+          ),
+          if (wider != null) ...[
+            const SizedBox(height: 4),
+            Text(l.compareFartherQ, style: const TextStyle(fontSize: 16)),
+            const SizedBox(height: 8),
+            FilledButton.icon(
+              key: const Key('compare-widen'),
+              icon: const Icon(Icons.zoom_out_map),
+              label: Text(l.compareWiden(radiusLabel(l, wider.$1))),
+              onPressed: () => ref.read(compareRadiusProvider.notifier).set(wider.$1),
+            ),
+          ],
+        ],
+      ),
+    );
   }
 }
 
@@ -561,6 +610,7 @@ class _ResultCardState extends ConsumerState<ResultCard> {
                 child: Text(l.netRange(rupeesSigned(b.low), rupeesSigned(b.high)),
                     key: Key('range-$id'), style: TextStyle(fontSize: 14, color: Colors.grey.shade800)),
               ),
+            ForecastCard(mandiId: id, crop: widget.crop, variety: c.variety, quantityQ: widget.quantityQ, compact: true),
             if (r.transport case QuotedTransport(:final rupees, :final shared))
               Padding(
                 padding: const EdgeInsets.only(top: 4),

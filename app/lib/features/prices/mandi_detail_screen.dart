@@ -8,6 +8,7 @@ import '../../core/crops.dart';
 import '../../core/errors.dart';
 import '../../core/router.dart';
 import '../../l10n/app_localizations.dart';
+import '../forecast/forecast_card.dart';
 import '../pooling/pooling_providers.dart' show clockProvider;
 import '../sales/check_offer_screen.dart' show CheckOfferArgs;
 import '../sales/sales_widgets.dart' show PickedMandi;
@@ -134,6 +135,9 @@ class _MandiDetailScreenState extends ConsumerState<MandiDetailScreen> {
                 _Empty(emptyText)
               else
                 _ChartSection(q: (mandiId: widget.mandiId, crop: crop, variety: chartVariety), emptyText: emptyText),
+              // ---------------- sell now or wait (same crop + variety as the chart)
+              if (latest.hasValue || chartVariety != null)
+                ForecastCard(mandiId: widget.mandiId, crop: crop, variety: chartVariety),
               const Divider(height: 24),
               // ---------------- latest prices, all crops
               Padding(

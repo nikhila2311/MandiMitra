@@ -160,9 +160,9 @@ Each module has: **Goal → Build → Done when (tests)**. Do not start the next
   - Daily GitHub Action writes forecasts to a `forecasts` table.
 - **Build (app):** "Sell now or wait?" card: forecast range + confidence, minus holding cost (storage/day, spoilage risk by crop, user's urgency) → simple verdict: *Sell now* / *Waiting may help* / *Uncertain*.
 - **Done when:**
-  - [ ] Model beats the naive baseline on held-out data (report MAPE for each crop). If it doesn't for a crop, the app shows "no reliable forecast" for that crop — that's an honest, acceptable result.
-  - [ ] Predicted ranges contain the actual price ~80% of the time in backtest.
-  - [ ] Card never shows a single number without its range.
+  - [x] Model beats the naive baseline on held-out data (report MAPE for each crop). If it doesn't for a crop, the app shows "no reliable forecast" for that crop — that's an honest, acceptable result.
+  - [x] Predicted ranges contain the actual price ~80% of the time in backtest.
+  - [x] Card never shows a single number without its range.
 
 ### Module 7 — Live mandi status (crowd reports) + mandi posts
 - **Build:** Report form (vehicles waiting, unload wait, crowd level, buyers active, market open?) — only allowed when the user's GPS is near that mandi. Live status on mandi page via Supabase Realtime. Reports fade (weight drops) over ~4 hours. Short "experience" posts per mandi.

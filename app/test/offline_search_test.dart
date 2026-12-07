@@ -89,6 +89,8 @@ void main() {
     await t.scrollUntilVisible(find.byKey(const Key('latest-onion-Local-FAQ')), 200, scrollable: detailList());
     expect(find.descendant(of: find.byKey(const Key('latest-onion-Local-FAQ')), matching: find.text('₹2,569')),
         findsOneWidget);
+    await t.ensureVisible(find.byKey(const Key('latest-onion-Local-FAQ')));
+    await t.pumpAndSettle();
     await t.tap(find.byKey(const Key('latest-onion-Local-FAQ')));
     await t.pumpAndSettle();
     await t.scrollUntilVisible(find.byKey(const Key('history-chart')), -200, scrollable: detailList());

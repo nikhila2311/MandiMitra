@@ -142,7 +142,9 @@ class _ChipRowState<T> extends State<ChipRow<T>> {
     _shown = key;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final c = _selectedKey.currentContext;
-      if (c != null && c.mounted) {
+      // only when the chip is laid out (an offstage tab's chip row has no size)
+      final box = c != null && c.mounted ? c.findRenderObject() : null;
+      if (c != null && box is RenderBox && box.attached && box.hasSize) {
         Scrollable.ensureVisible(c, alignment: 0.5, duration: const Duration(milliseconds: 200));
       }
     });

@@ -13,6 +13,8 @@ import 'package:mandimitra/features/auth/auth_repository.dart';
 import 'package:mandimitra/features/auth/session.dart';
 import 'package:mandimitra/features/compare/compare_logic.dart';
 import 'package:mandimitra/features/compare/compare_repository.dart';
+import 'package:mandimitra/features/forecast/forecast_logic.dart';
+import 'package:mandimitra/features/forecast/forecast_repository.dart';
 import 'package:mandimitra/features/pooling/pooling_models.dart';
 import 'package:mandimitra/features/pooling/pooling_providers.dart';
 import 'package:mandimitra/features/pooling/pooling_repository.dart';
@@ -228,6 +230,56 @@ class FakePrices implements PriceRepository {
   }
 }
 
+/// In-memory forecast_for. [byKey] 'mandiId|crop|variety' -> rows; anything else
+/// returns 4 rows with no forecast (tier none). [failWith] = offline.
+class FakeForecasts implements ForecastRepository {
+  FakeForecasts([Map<String, List<HorizonForecast>>? byKey, Map<String, DateTime>? lastMadeOn])
+      : byKey = byKey ?? {},
+        lastMadeOn = lastMadeOn ?? {};
+  Map<String, List<HorizonForecast>> byKey;
+
+  /// 'mandiId|crop|variety' -> newest forecast ever made (for "out of date").
+  Map<String, DateTime> lastMadeOn;
+  final lastDateCalls = <String>[];
+  Object? failWith;
+  final calls = <String>[];
+
+  @override
+  Future<List<HorizonForecast>> forecastFor({required int mandiId, required String crop, required String variety}) async {
+    final k = '$mandiId|$crop|$variety';
+    calls.add(k);
+    if (failWith != null) throw failWith!;
+    return byKey[k] ?? [for (final h in const [1, 3, 5, 7]) HorizonForecast(horizonDays: h)];
+  }
+
+  @override
+  Future<DateTime?> lastForecastDate({required int mandiId, required String crop, required String variety}) async {
+    final k = '$mandiId|$crop|$variety';
+    lastDateCalls.add(k);
+    if (failWith != null) throw failWith!;
+    return lastMadeOn[k];
+  }
+}
+
+/// A published forecast row (metrics included).
+HorizonForecast forecastRow({
+  required int h,
+  required double low,
+  required double mid,
+  required double high,
+  double last = 2000,
+  ForecastTier tier = ForecastTier.direction,
+  DateTime? madeOn,
+  double mae = 53,
+  double coverage = 0.86,
+}) =>
+    HorizonForecast(
+      horizonDays: h, madeOn: madeOn ?? DateTime(2026, 12, 6), low: low, mid: mid, high: high,
+      lastPrice: last, lastPriceDate: madeOn ?? DateTime(2026, 12, 6), tier: tier, modelVersion: 'test',
+      n: 1000, maeModel: mae, maeBaseline: mae * 1.07, improvementPct: 7, hitRate: 0.6, coverage: coverage,
+      avgWidthPct: 6, metricsTier: tier,
+    );
+
 const testVehicles = [
   VehicleType(code: 'tractor_trolley', nameEn: 'Tractor with trolley', nameTe: 'ట్రాక్టర్ ట్రాలీ',
       capacityQ: 40, ratePerKm: 35, minCharge: 1500, avgSpeedKmh: 30),
@@ -248,6 +300,7 @@ class FakeCompare implements CompareRepository {
   Object? failWith;
   Object? roadFailWith;
   final candidateCalls = <(String, String?, double, double)>[];
+  final radiusCalls = <double>[];
   final roadCalls = <List<int>>[];
 
   void _check() {
@@ -258,8 +311,12 @@ class FakeCompare implements CompareRepository {
   Future<List<Candidate>> candidates({required double lat, required double lng, required String crop,
       String? variety, double radiusKm = 200, int max = 10}) async {
     candidateCalls.add((crop, variety, lat, lng));
+    radiusCalls.add(radiusKm);
     _check();
-    return candidateRows.where((c) => variety == null || c.variety == variety).toList();
+    return candidateRows
+        .where((c) => variety == null || c.variety == variety)
+        .where((c) => c.straightKm <= radiusKm)
+        .toList();
   }
 
   @override
@@ -381,6 +438,7 @@ Future<ProviderContainer> pumpApp(
   Dialer? dialer,
   PriceRepository? prices,
   CompareRepository? compare,
+  ForecastRepository? forecasts,
   SalesRepository? sales,
   Sharer? sharer,
   Connectivity? connectivity,
@@ -400,6 +458,7 @@ Future<ProviderContainer> pumpApp(
     dialerProvider.overrideWithValue(dialer ?? FakeDialer()),
     priceRepositoryProvider.overrideWithValue(prices ?? FakePrices()),
     compareRepositoryProvider.overrideWithValue(compare ?? FakeCompare()),
+    forecastRepositoryProvider.overrideWithValue(forecasts ?? FakeForecasts()),
     connectivityProvider.overrideWithValue(connectivity ?? FakeConnectivity()),
     salesRepositoryProvider.overrideWithValue(sales ?? FakeSales()),
     sharerProvider.overrideWithValue(sharer ?? FakeSharer()),

@@ -7,6 +7,7 @@ import '../../core/crops.dart';
 import '../../core/router.dart';
 import '../../core/locale.dart';
 import '../../l10n/app_localizations.dart';
+import '../forecast/forecast_card.dart';
 import '../auth/session.dart';
 import '../pooling/pooling_providers.dart' show clockProvider;
 import '../prices/price_logic.dart';
@@ -230,6 +231,8 @@ class _CheckOfferScreenState extends ConsumerState<CheckOfferScreen> {
                     )),
               ),
             ),
+          // sell now or wait, for the mandi + variety being checked
+          if (mandi != null) ForecastCard(mandiId: mandi.id, crop: crop, variety: variety, quantityQ: qty),
         ],
       ),
     );

@@ -884,14 +884,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String compareEmpty(String variety) {
-    return 'No mandi within 200 km has a $variety price in the last 14 days.';
-  }
-
-  @override
-  String get compareNoVariety => 'No recent prices for this crop near you.';
-
-  @override
   String get compareDistanceNote =>
       'Road distances from OpenRouteService. \"approx.\" = straight line × 1.3.';
 
@@ -1406,4 +1398,188 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signOutAnyway => 'Sign out anyway';
+
+  @override
+  String get fcTitle => 'Sell now or wait?';
+
+  @override
+  String fcLatestPrice(String price, String date) {
+    return 'Latest price $price ($date)';
+  }
+
+  @override
+  String fcInDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'In $days days',
+      one: 'Tomorrow',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fcRange(String low, String high) {
+    return '$low – $high';
+  }
+
+  @override
+  String fcMiddle(String mid) {
+    return 'middle $mid';
+  }
+
+  @override
+  String fcTested(String error, String pct) {
+    return 'Model tested on the last 6 months: typical error ±$error/q ($pct% of the time the real price fell inside this range)';
+  }
+
+  @override
+  String fcWaitMayHelp(String amount, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'in $days days',
+      one: 'by tomorrow',
+    );
+    return 'Waiting may help: about +$amount $_temp0 (not certain)';
+  }
+
+  @override
+  String get fcSellReasonable => 'Selling now looks reasonable';
+
+  @override
+  String get fcUncertain => 'Uncertain — prices could go either way';
+
+  @override
+  String get fcSellNowMoney => 'Selling now — you need the money now';
+
+  @override
+  String get fcRangeOnly => 'Likely range only — no clear up or down trend';
+
+  @override
+  String get fcNoForecastShort => 'No reliable forecast';
+
+  @override
+  String get fcDisclaimer =>
+      'Price forecasts are estimates, not guarantees. Decide based on your own situation.';
+
+  @override
+  String fcSpoilageWarning(String crop) {
+    return '$crop spoils quickly. Even a few days of waiting can cost weight and quality.';
+  }
+
+  @override
+  String fcPerQuintal(String amount) {
+    return '$amount per quintal';
+  }
+
+  @override
+  String fcGainLine(String cost, String amount) {
+    return 'After holding costs ($cost): $amount';
+  }
+
+  @override
+  String get fcHoldingCosts => 'Holding costs';
+
+  @override
+  String fcHoldingSummary(String storage, String pct) {
+    return 'Storage $storage/q/day · spoilage $pct%/day';
+  }
+
+  @override
+  String get fcEditCosts => 'Change holding costs';
+
+  @override
+  String get fcStorageLabel => 'Storage cost (₹ per quintal per day)';
+
+  @override
+  String get fcSpoilageLabel => 'Spoilage (% of value lost per day)';
+
+  @override
+  String get fcNeedMoney => 'I need the money now';
+
+  @override
+  String get fcDefaultsNote =>
+      'Starting values are rough guesses. Change them to your real costs.';
+
+  @override
+  String get fcUseDefaults => 'Use starting values';
+
+  @override
+  String fcSavedForecast(String date) {
+    return 'Saved forecast from $date (no internet)';
+  }
+
+  @override
+  String fcMadeOn(String date) {
+    return 'Forecast made on $date';
+  }
+
+  @override
+  String get fcLegend =>
+      'Bar = likely range · dot = middle · line = latest price';
+
+  @override
+  String get fcNotSaved =>
+      'Forecast not saved on this phone. Connect to the internet to load it.';
+
+  @override
+  String get fcShowDetails => 'Show forecast details';
+
+  @override
+  String get fcHideDetails => 'Hide forecast details';
+
+  @override
+  String get fcLoadFailed =>
+      'Forecast could not be loaded. Please try again later.';
+
+  @override
+  String fcReasonNotReliable(String crop) {
+    return 'No reliable forecast: our tests show $crop prices can\'t be forecast reliably yet.';
+  }
+
+  @override
+  String fcReasonHistory(String crop) {
+    return 'No reliable forecast: not enough price history for $crop at this mandi yet.';
+  }
+
+  @override
+  String fcReasonStale(String date) {
+    return 'No reliable forecast: the last forecast here ($date) is out of date — this mandi has not reported prices recently.';
+  }
+
+  @override
+  String fcReasonNoVariety(String crop) {
+    return 'No reliable forecast: no $crop variety is known at this mandi.';
+  }
+
+  @override
+  String get fcRowNotReliable => 'No reliable forecast this far ahead';
+
+  @override
+  String get fcHeadSellReasonable =>
+      'No clear benefit in waiting — selling now looks reasonable';
+
+  @override
+  String fcSteady(String price) {
+    return 'Price has been steady at $price recently; small changes are possible.';
+  }
+
+  @override
+  String compareNoneWithin(String crop, int km) {
+    return 'No $crop prices within $km km in the last 14 days.';
+  }
+
+  @override
+  String compareNoneAll(String crop) {
+    return 'No $crop prices anywhere in AP or Telangana in the last 14 days.';
+  }
+
+  @override
+  String get compareFartherQ => 'Compare farther mandis?';
+
+  @override
+  String compareWiden(String range) {
+    return 'Show $range';
+  }
 }

@@ -887,14 +887,6 @@ class AppLocalizationsTe extends AppLocalizations {
   }
 
   @override
-  String compareEmpty(String variety) {
-    return '200 కి.మీ. లోపు ఏ మండీలోనూ గత 14 రోజుల్లో $variety ధర లేదు.';
-  }
-
-  @override
-  String get compareNoVariety => 'మీ దగ్గర ఈ పంటకు ఇటీవలి ధరలు లేవు.';
-
-  @override
   String get compareDistanceNote =>
       'రోడ్డు దూరాలు OpenRouteService నుండి. \"సుమారు\" = సరళ రేఖ × 1.3.';
 
@@ -1385,4 +1377,189 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get signOutAnyway => 'అయినా సైన్ అవుట్';
+
+  @override
+  String get fcTitle => 'ఇప్పుడే అమ్మాలా లేక ఆగాలా?';
+
+  @override
+  String fcLatestPrice(String price, String date) {
+    return 'తాజా ధర $price ($date)';
+  }
+
+  @override
+  String fcInDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days రోజుల్లో',
+      one: 'రేపు',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String fcRange(String low, String high) {
+    return '$low – $high';
+  }
+
+  @override
+  String fcMiddle(String mid) {
+    return 'మధ్య ధర $mid';
+  }
+
+  @override
+  String fcTested(String error, String pct) {
+    return 'గత 6 నెలలపై పరీక్షించిన మోడల్: సాధారణ తేడా ±$error/క్వి ($pct% సార్లు అసలు ధర ఈ పరిధిలోనే ఉంది)';
+  }
+
+  @override
+  String fcWaitMayHelp(String amount, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days రోజుల్లో',
+      one: 'రేపటికి',
+    );
+    return 'ఆగితే లాభం ఉండొచ్చు: $_temp0 సుమారు +$amount (ఖచ్చితం కాదు)';
+  }
+
+  @override
+  String get fcSellReasonable => 'ఇప్పుడే అమ్మడం సరైనదిగా కనిపిస్తోంది';
+
+  @override
+  String get fcUncertain => 'ఖచ్చితంగా చెప్పలేం — ధర ఏ వైపైనా వెళ్లొచ్చు';
+
+  @override
+  String get fcSellNowMoney => 'ఇప్పుడే అమ్మండి — మీకు ఇప్పుడే డబ్బు అవసరం';
+
+  @override
+  String get fcRangeOnly =>
+      'సంభావ్య ధర పరిధి మాత్రమే — స్పష్టమైన పెరుగుదల లేదా తగ్గుదల లేదు';
+
+  @override
+  String get fcNoForecastShort => 'నమ్మదగిన అంచనా లేదు';
+
+  @override
+  String get fcDisclaimer =>
+      'ధర అంచనాలు అంచనాలు మాత్రమే, హామీ కాదు. మీ పరిస్థితిని బట్టి నిర్ణయం తీసుకోండి.';
+
+  @override
+  String fcSpoilageWarning(String crop) {
+    return '$crop త్వరగా పాడవుతుంది. కొన్ని రోజులు ఆగినా బరువు, నాణ్యత తగ్గొచ్చు.';
+  }
+
+  @override
+  String fcPerQuintal(String amount) {
+    return 'క్వింటాకు $amount';
+  }
+
+  @override
+  String fcGainLine(String cost, String amount) {
+    return 'నిల్వ ఖర్చు ($cost) తర్వాత: $amount';
+  }
+
+  @override
+  String get fcHoldingCosts => 'నిల్వ ఖర్చులు';
+
+  @override
+  String fcHoldingSummary(String storage, String pct) {
+    return 'నిల్వ $storage/క్వి/రోజు · పాడవడం $pct%/రోజు';
+  }
+
+  @override
+  String get fcEditCosts => 'నిల్వ ఖర్చులు మార్చండి';
+
+  @override
+  String get fcStorageLabel => 'నిల్వ ఖర్చు (క్వింటాకు రోజుకు ₹)';
+
+  @override
+  String get fcSpoilageLabel => 'పాడవడం (రోజుకు విలువలో %)';
+
+  @override
+  String get fcNeedMoney => 'నాకు ఇప్పుడే డబ్బు కావాలి';
+
+  @override
+  String get fcDefaultsNote =>
+      'మొదటి విలువలు సుమారు అంచనాలు. మీ నిజమైన ఖర్చులకు మార్చండి.';
+
+  @override
+  String get fcUseDefaults => 'మొదటి విలువలు వాడండి';
+
+  @override
+  String fcSavedForecast(String date) {
+    return '$date నాటి సేవ్ చేసిన అంచనా (ఇంటర్నెట్ లేదు)';
+  }
+
+  @override
+  String fcMadeOn(String date) {
+    return 'అంచనా తేదీ $date';
+  }
+
+  @override
+  String get fcLegend =>
+      'పట్టీ = సంభావ్య పరిధి · చుక్క = మధ్య ధర · గీత = తాజా ధర';
+
+  @override
+  String get fcNotSaved =>
+      'ఈ ఫోన్‌లో అంచనా సేవ్ కాలేదు. లోడ్ చేయడానికి ఇంటర్నెట్‌కు కనెక్ట్ అవ్వండి.';
+
+  @override
+  String get fcShowDetails => 'అంచనా వివరాలు చూపించు';
+
+  @override
+  String get fcHideDetails => 'అంచనా వివరాలు దాచు';
+
+  @override
+  String get fcLoadFailed =>
+      'అంచనా లోడ్ కాలేదు. కొంతసేపటి తర్వాత మళ్ళీ ప్రయత్నించండి.';
+
+  @override
+  String fcReasonNotReliable(String crop) {
+    return 'నమ్మదగిన అంచనా లేదు: మా పరీక్షల ప్రకారం $crop ధరలను ఇంకా నమ్మదగినంతగా అంచనా వేయలేం.';
+  }
+
+  @override
+  String fcReasonHistory(String crop) {
+    return 'నమ్మదగిన అంచనా లేదు: ఈ మండీలో $crop ధరల చరిత్ర ఇంకా సరిపడా లేదు.';
+  }
+
+  @override
+  String fcReasonStale(String date) {
+    return 'నమ్మదగిన అంచనా లేదు: ఇక్కడ చివరి అంచనా ($date) పాతది — ఈ మండీ ఇటీవల ధరలు నివేదించలేదు.';
+  }
+
+  @override
+  String fcReasonNoVariety(String crop) {
+    return 'నమ్మదగిన అంచనా లేదు: ఈ మండీలో $crop రకం తెలియదు.';
+  }
+
+  @override
+  String get fcRowNotReliable => 'ఇంత ముందుకు నమ్మదగిన అంచనా లేదు';
+
+  @override
+  String get fcHeadSellReasonable =>
+      'ఆగడం వల్ల స్పష్టమైన లాభం లేదు — ఇప్పుడే అమ్మడం సరైనదిగా కనిపిస్తోంది';
+
+  @override
+  String fcSteady(String price) {
+    return 'ఇటీవల ధర $price వద్ద స్థిరంగా ఉంది; స్వల్ప మార్పులు రావచ్చు.';
+  }
+
+  @override
+  String compareNoneWithin(String crop, int km) {
+    return 'గత 14 రోజుల్లో $km కి.మీ. లోపు $crop ధరలు లేవు.';
+  }
+
+  @override
+  String compareNoneAll(String crop) {
+    return 'గత 14 రోజుల్లో AP లేదా తెలంగాణలో ఎక్కడా $crop ధరలు లేవు.';
+  }
+
+  @override
+  String get compareFartherQ => 'ఇంకా దూరంలోని మండీలతో పోల్చాలా?';
+
+  @override
+  String compareWiden(String range) {
+    return '$range చూపించు';
+  }
 }

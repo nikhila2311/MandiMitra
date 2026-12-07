@@ -4,7 +4,9 @@ import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mandimitra/features/compare/compare_logic.dart';
 import 'package:mandimitra/features/auth/session.dart';
+import 'package:mandimitra/core/locale.dart' show sharedPrefsProvider;
 import 'package:mandimitra/features/compare/compare_page.dart' show ResultCard, rupeesSigned;
+import 'package:mandimitra/features/compare/compare_providers.dart' show compareRadiusProvider;
 import 'package:mandimitra/features/compare/compare_repository.dart';
 import 'package:mandimitra/features/prices/price_models.dart';
 import 'package:mandimitra/features/prices/price_logic.dart' show formatRupees;
@@ -416,6 +418,71 @@ void main() {
     expect(find.byKey(const Key('result-4')), findsOneWidget);
     expect(find.byKey(const Key('result-1')), findsNothing);
     expect(profiles.savedVarieties.last['red_chilli'], 'White');
+  });
+
+  testWidgets('distance option: 200 km default, 500 / All AP+TS change the search, remembered per user', (t) async {
+    final cmp = FakeCompare(candidates: [...planMandis(), cand(5, 'Kurnool', 11000, 520, straight: 400)]);
+    final c = await pumpApp(t, auth: FakeAuth(userId: 'u1'), profiles: FakeProfiles({'u1': located}),
+        prices: varieties(), compare: cmp, now: now);
+    await goCompare(t);
+    await enterQty(t, '10');
+    expect(cmp.radiusCalls.last, 200);
+    expect(find.byKey(const Key('result-5')), findsNothing);
+    await tapKey(t, 'cmp-radius-500');
+    expect(cmp.radiusCalls.last, 500);
+    expect(find.byKey(const Key('result-5')), findsOneWidget);
+    expect(c.read(sharedPrefsProvider).getInt('compare_radius:u1'), 500);
+    await tapKey(t, 'cmp-radius-all');
+    expect(cmp.radiusCalls.last, 2000);
+    expect(c.read(sharedPrefsProvider).getInt('compare_radius:u1'), -1);
+    expect(c.read(compareRadiusProvider), isNull);
+  });
+
+  testWidgets('remembered distance is used on the next start', (t) async {
+    final cmp = FakeCompare(candidates: planMandis());
+    await pumpApp(t, auth: FakeAuth(userId: 'u1'), profiles: FakeProfiles({'u1': located}),
+        prices: varieties(), compare: cmp, now: now, prefs: {'language': 'en', 'compare_radius:u1': 300});
+    await goCompare(t);
+    await enterQty(t, '10');
+    expect(cmp.radiusCalls.last, 300);
+  });
+
+  testWidgets('nothing within 200 km (red chilli from Vizianagaram): says so, one tap compares farther', (t) async {
+    final cmp = FakeCompare(candidates: [cand(9, 'Guntur', 21000, 420, straight: 330)]);
+    await pumpApp(t, auth: FakeAuth(userId: 'u1'), profiles: FakeProfiles({'u1': located}),
+        prices: varieties(), compare: cmp, now: now);
+    await goCompare(t);
+    await enterQty(t, '10');
+    expect(find.byKey(const Key('compare-empty')), findsOneWidget);
+    expect(find.text('No Red chilli prices within 200 km in the last 14 days.'), findsOneWidget);
+    expect(find.text('Compare farther mandis?'), findsOneWidget);
+    await tapKey(t, 'compare-widen'); // -> 300 km: still nothing
+    expect(cmp.radiusCalls.last, 300);
+    expect(find.text('No Red chilli prices within 300 km in the last 14 days.'), findsOneWidget);
+    expect(find.text('Show 500 km'), findsOneWidget);
+    await tapKey(t, 'compare-widen'); // -> 500 km: Guntur
+    expect(find.byKey(const Key('result-9')), findsOneWidget);
+    expect(find.byKey(const Key('compare-empty')), findsNothing);
+  });
+
+  testWidgets('All AP+TS and still nothing: says so, no widen button', (t) async {
+    await pumpApp(t, auth: FakeAuth(userId: 'u1'), profiles: FakeProfiles({'u1': located}),
+        prices: varieties(), compare: FakeCompare(candidates: const []), now: now,
+        prefs: {'language': 'en', 'compare_radius:u1': -1});
+    await goCompare(t);
+    await enterQty(t, '10');
+    expect(find.text('No Red chilli prices anywhere in AP or Telangana in the last 14 days.'), findsOneWidget);
+    expect(find.byKey(const Key('compare-widen')), findsNothing);
+  });
+
+  testWidgets('no variety nearby: same message with the widen button (te)', (t) async {
+    await pumpApp(t, auth: FakeAuth(userId: 'u1'), profiles: FakeProfiles({'u1': completeProfile.copyWith(lat: 18.1, lng: 83.4, language: 'te')}),
+        prices: FakePrices(), compare: FakeCompare(candidates: const []), now: now, prefs: {'language': 'te'});
+    await goCompare(t);
+    expect(find.byKey(const Key('compare-no-variety')), findsOneWidget);
+    expect(find.textContaining('200 కి.మీ. లోపు'), findsOneWidget);
+    expect(find.text('ఇంకా దూరంలోని మండీలతో పోల్చాలా?'), findsOneWidget);
+    expect(find.byKey(const Key('compare-widen')), findsOneWidget);
   });
 
   testWidgets('no location: asks for it instead of comparing', (t) async {

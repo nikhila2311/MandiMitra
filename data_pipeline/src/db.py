@@ -1,5 +1,5 @@
 """Supabase helpers (service role; never log the key)."""
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import logging
 
@@ -10,6 +10,7 @@ logging.getLogger("httpx").setLevel(logging.WARNING)  # don't log every request 
 from config import env
 
 CHUNK = 500
+log = logging.getLogger("db")
 
 
 def client() -> Client:
@@ -94,7 +95,23 @@ def upsert_prices(sb: Client, rows: list[dict], source: str) -> int:
     return len(payload)
 
 
+STALE_RUN_HOURS = 2
+
+
+def fail_stale_runs(sb: Client, hours: float = STALE_RUN_HOURS) -> int:
+    """Mark 'running' rows started more than `hours` ago as failed/'interrupted'
+    (a run killed mid-way never calls finish_run). -> rows changed."""
+    cutoff = (datetime.now(timezone.utc) - timedelta(hours=hours)).isoformat()
+    rows = (sb.table("fetch_runs")
+            .update({"status": "failed", "error": "interrupted", "finished_at": now_iso()})
+            .eq("status", "running").lt("started_at", cutoff).execute().data)
+    return len(rows or [])
+
+
 def start_run(sb: Client, job: str) -> int:
+    n = fail_stale_runs(sb)
+    if n:
+        log.warning("marked %d stale 'running' fetch_runs row(s) as interrupted", n)
     return sb.table("fetch_runs").insert({"job": job, "status": "running"}).execute().data[0]["id"]
 
 

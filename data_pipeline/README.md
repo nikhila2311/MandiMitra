@@ -45,3 +45,17 @@ Then: `python src/backfill_history.py --mode csv --dry-run` → check counts →
 
 ## Tests
 `python -m pytest data_pipeline/tests -q` (no network).
+
+## Price forecasts (Module 6, `ml/`)
+- `ml/train.py` (weekly, Sundays): refreshes `cache/ml/prices.parquet` from Supabase,
+  runs the 6-month rolling-origin backtest, sets each crop × horizon tier
+  (`direction` / `range` / `none`), retrains on all data, saves `models/current/`
+  (gitignored), upserts `forecast_metrics` and rewrites `docs/model_card.md`.
+  `--no-db` skips Supabase writes.
+- `ml/predict.py` (daily, after the fetch): forecasts 1/3/5/7 days for every eligible
+  series with a price in the last 7 days and upserts only published tiers into
+  `forecasts` (idempotent). `--dry-run` prints a summary only.
+- `ml/backtest.py --period dev` is for method choices (6 months *before* the test
+  window); `--period test --from-preds` re-summarises saved predictions.
+- Scheduled by `scripts/daily_job.ps1` (fetch → Sunday train → predict), registered by
+  `scripts/register_daily_task.ps1`. Logs: `logs/{fetch,train,predict}_YYYY-MM-DD.log`.

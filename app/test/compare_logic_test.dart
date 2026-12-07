@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mandimitra/features/compare/compare_logic.dart';
+import 'package:mandimitra/features/compare/compare_providers.dart' show compareVarietyRadius, widerRadius;
 
 const lorry = VehicleType(code: 'lorry_10w', nameEn: 'Lorry', nameTe: 'లారీ', capacityQ: 160, ratePerKm: 60, minCharge: 5000,
     avgSpeedKmh: 50);
@@ -348,5 +349,15 @@ void main() {
       expect(b.breakdown.transport, 3375);
       expect(a.breakdown.transport, 1500); // tractor minimum charge (30 km x 35 = 1,050)
     });
+  });
+
+  test('distance options: next wider (200 -> 300 -> 500 -> All -> none); variety radius >= 300', () {
+    expect(widerRadius(200), (300,));
+    expect(widerRadius(300), (500,));
+    expect(widerRadius(500), (null,));
+    expect(widerRadius(null), isNull);
+    expect(compareVarietyRadius(200), 300);
+    expect(compareVarietyRadius(500), 500);
+    expect(compareVarietyRadius(null), isNull);
   });
 }

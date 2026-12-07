@@ -9,11 +9,46 @@ import '../prices/price_repository.dart';
 import 'compare_logic.dart';
 import 'compare_repository.dart';
 
-/// Candidate mandis within this straight-line distance.
-const kCompareRadiusKm = 200.0;
+/// Distance options on Compare (straight line); null = all of AP + TS.
+const kCompareRadii = <int?>[200, 300, 500, null];
+const kDefaultCompareRadiusKm = 200;
 
-/// Variety chips on Compare come from this radius (shares the Mandis-tab cache).
+/// Variety chips on Compare come from at least this radius (shares the Mandis-tab cache).
 const kCompareVarietyRadiusKm = 300;
+
+/// Radius for the variety chips: the chosen distance, but never under 300 km.
+int? compareVarietyRadius(int? radiusKm) =>
+    radiusKm == null ? null : (radiusKm < kCompareVarietyRadiusKm ? kCompareVarietyRadiusKm : radiusKm);
+
+/// The next larger distance option ("Compare farther mandis"); null when already All.
+(int?,)? widerRadius(int? radiusKm) {
+  if (radiusKm == null) return null;
+  final i = kCompareRadii.indexOf(radiusKm);
+  return i < 0 || i + 1 >= kCompareRadii.length ? (null,) : (kCompareRadii[i + 1],);
+}
+
+// ------------------------------------------------------------------ distance
+
+/// Chosen distance, remembered per user on this phone (-1 stored = All AP+TS).
+class CompareRadius extends Notifier<int?> {
+  String get _key => 'compare_radius:${ref.read(sessionProvider).userId ?? '-'}';
+
+  @override
+  int? build() {
+    ref.watch(sessionProvider.select((s) => s.userId));
+    final v = ref.read(sharedPrefsProvider).getInt(_key);
+    if (v == null) return kDefaultCompareRadiusKm;
+    if (v < 0) return null;
+    return kCompareRadii.contains(v) ? v : kDefaultCompareRadiusKm;
+  }
+
+  Future<void> set(int? km) async {
+    state = km;
+    await ref.read(sharedPrefsProvider).setInt(_key, km ?? -1);
+  }
+}
+
+final compareRadiusProvider = NotifierProvider<CompareRadius, int?>(CompareRadius.new);
 
 // ------------------------------------------------------------------ location
 
@@ -45,8 +80,9 @@ final compareOriginProvider = FutureProvider<(double, double)?>((ref) async {
 final compareVarietyProvider = FutureProvider.family<String?, String>((ref, crop) async {
   final remembered = ref.watch(rememberedVarietyProvider(crop));
   if (remembered != null) return remembered;
+  final radius = compareVarietyRadius(ref.watch(compareRadiusProvider));
   try {
-    final v = await ref.watch(varietiesProvider((crop: crop, radiusKm: kCompareVarietyRadiusKm)).future);
+    final v = await ref.watch(varietiesProvider((crop: crop, radiusKm: radius)).future);
     return v.value.isEmpty ? null : v.value.first.variety;
   } catch (_) {
     return null;
@@ -204,7 +240,10 @@ class CompareData {
       );
 }
 
-typedef CompareQuery = ({String crop, String variety, double lat, double lng});
+/// [radiusKm] null = all of AP + TS.
+typedef CompareQuery = ({String crop, String variety, double lat, double lng, int? radiusKm});
+
+double _km(int? radiusKm) => radiusKm?.toDouble() ?? kAllRadiusKm;
 
 /// Candidate mandis with road distances. Road distances the database has not
 /// cached yet come from the road-distances Edge Function; if that fails they stay
@@ -212,7 +251,7 @@ typedef CompareQuery = ({String crop, String variety, double lat, double lng});
 /// crop + variety is kept on the phone (with its distances) for offline use.
 final compareDataProvider = FutureProvider.family<Cached<CompareData>, CompareQuery>((ref, q) {
   return trackOffline(ref, () => ref.read(priceCacheProvider).load(
-        key: PriceCache.key(['compare', q.crop, q.variety]),
+        key: PriceCache.key(['compare', q.crop, q.variety, q.radiusKm]),
         fetch: () => fetchCompareData(ref.read(compareRepositoryProvider), q),
         encode: (v) => v.toJson(),
         decode: (j) => CompareData.fromJson(j as Map<String, dynamic>),
@@ -222,7 +261,7 @@ final compareDataProvider = FutureProvider.family<Cached<CompareData>, CompareQu
 
 Future<CompareData> fetchCompareData(CompareRepository repo, CompareQuery q) async {
   var cands = await repo.candidates(
-      lat: q.lat, lng: q.lng, crop: q.crop, variety: q.variety, radiusKm: kCompareRadiusKm);
+      lat: q.lat, lng: q.lng, crop: q.crop, variety: q.variety, radiusKm: _km(q.radiusKm));
   final missing = [for (final c in cands) if (c.roadKm == null) c.mandiId];
   if (missing.isNotEmpty) {
     try {
@@ -242,7 +281,7 @@ Future<CompareData> fetchCompareData(CompareRepository repo, CompareQuery q) asy
   List<NoRecentPrice> noRecent;
   try {
     noRecent = await repo.noRecent(
-        lat: q.lat, lng: q.lng, crop: q.crop, variety: q.variety, radiusKm: kCompareRadiusKm);
+        lat: q.lat, lng: q.lng, crop: q.crop, variety: q.variety, radiusKm: _km(q.radiusKm));
   } catch (_) {
     noRecent = const [];
   }

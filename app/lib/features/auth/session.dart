@@ -7,6 +7,7 @@ import '../../core/config.dart';
 import '../../core/connectivity.dart';
 import '../../core/locale.dart';
 import '../profile/profile.dart';
+import '../alerts/alerts_local.dart';
 import '../sales/sales_local.dart';
 import '../profile/profile_repository.dart';
 import 'auth_repository.dart';
@@ -226,6 +227,14 @@ class SessionController extends Notifier<SessionState> {
 
   Future<void> signOut() async {
     final uid = state.userId;
+    // while still signed in: stop pushes to this phone for this account
+    if (uid != null) {
+      for (final hook in [...ref.read(signOutHooksProvider)]) {
+        try {
+          await hook(uid).timeout(const Duration(seconds: 10));
+        } catch (_) {/* best effort: e.g. send-push drops dead tokens anyway */}
+      }
+    }
     await ref.read(authRepositoryProvider).signOut();
     if (uid != null) {
       final prefs = ref.read(sharedPrefsProvider);
@@ -233,10 +242,16 @@ class SessionController extends Notifier<SessionState> {
       await prefs.remove(_dirtyKey(uid));
       await prefs.remove(_costsDirtyKey(uid));
       await clearLocalSales(prefs, uid); // synced ones reload at next login
+      await clearLocalAlerts(prefs, uid); // rules / inbox reload at next login
     }
     _stopReconnect();
     if (ref.mounted) state = const SessionState(SessionStatus.signedOut);
   }
 }
+
+/// Work done while still signed in, just before sign-out (Module 9: remove this
+/// phone's push token). Features add a hook here instead of the session depending
+/// on them, which would be a provider cycle.
+final signOutHooksProvider = Provider<List<Future<void> Function(String uid)>>((_) => []);
 
 final sessionProvider = NotifierProvider<SessionController, SessionState>(SessionController.new);

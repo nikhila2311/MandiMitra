@@ -4,8 +4,12 @@ register_daily_task.ps1). Steps, each with its own dated log in data_pipeline/lo
   1. fetch_prices.py               -> fetch_YYYY-MM-DD.log
   2. Sundays (India date) only: ml/train.py  -> train_YYYY-MM-DD.log
   3. ml/predict.py                  -> predict_YYYY-MM-DD.log
+  4. src/alerts_daily.py            -> alerts_YYYY-MM-DD.log (price rules, digest,
+                                       forecast alerts, payment reminders -> pushes)
 Predict runs even if the fetch failed (it then forecasts from the prices already in
-the DB); a failed train leaves last week's model in place. Exit code = first failure.
+the DB); a failed train leaves last week's model in place. Alerts run even if an
+earlier step failed (payment reminders don't need fresh prices; a re-run never
+pushes twice). Exit code = first failure.
 Manual run from the repo root:
   powershell -ExecutionPolicy Bypass -File data_pipeline\scripts\daily_job.ps1
 #>
@@ -41,6 +45,7 @@ if ($nowIst.DayOfWeek -eq [DayOfWeek]::Sunday) {
   $codes += Invoke-Step 'train' 'data_pipeline\ml\train.py'
 }
 $codes += Invoke-Step 'predict' 'data_pipeline\ml\predict.py'
+$codes += Invoke-Step 'alerts' 'data_pipeline\src\alerts_daily.py'
 
 $failed = $codes | Where-Object { $_ -ne 0 } | Select-Object -First 1
 if ($failed) { exit $failed } else { exit 0 }

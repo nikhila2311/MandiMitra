@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/crops.dart';
 import '../../core/errors.dart';
 import '../../core/router.dart';
+import '../alerts/rule_form_screen.dart' show RuleFormArgs;
 import '../../l10n/app_localizations.dart';
 import '../auth/session.dart';
 import '../pooling/pooling_logic.dart' show sortMandisByDistance;
@@ -387,7 +388,10 @@ class _RowCard extends StatelessWidget {
               Text(l.minMaxRange(formatRange(r.minPrice!, r.maxPrice!)),
                   style: TextStyle(fontSize: 15, color: Colors.grey.shade800)),
             const SizedBox(height: 4),
-            FreshnessLabel(r.arrivalDate),
+            Row(children: [
+              Expanded(child: FreshnessLabel(r.arrivalDate)),
+              _AlertMe(key: Key('alert-me-${r.mandiId}-${r.variety}-${r.grade}'), row: r, crop: crop, variety: r.variety),
+            ]),
           ]),
         ),
       ),
@@ -420,7 +424,10 @@ class _GroupCard extends StatelessWidget {
             Text('${l.varietyCount(g.varietyCount)} · ${l.perQuintal}',
                 style: TextStyle(fontSize: 15, color: Colors.grey.shade800)),
             const SizedBox(height: 4),
-            FreshnessLabel(g.latestDate),
+            Row(children: [
+              Expanded(child: FreshnessLabel(g.latestDate)),
+              _AlertMe(key: Key('alert-me-${g.mandiId}'), row: g.first, crop: crop, variety: null),
+            ]),
             const Divider(height: 16),
             for (final r in g.rows)
               Padding(
@@ -443,4 +450,27 @@ class _GroupCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Bell on a price card: "Alert me when price goes above/below…" prefilled with this
+/// mandi, crop, variety and price.
+class _AlertMe extends StatelessWidget {
+  const _AlertMe({super.key, required this.row, required this.crop, required this.variety});
+  final PriceRow row;
+  final String crop;
+  final String? variety;
+
+  @override
+  Widget build(BuildContext context) => IconButton(
+        tooltip: AppLocalizations.of(context).alertMeTooltip,
+        icon: const Icon(Icons.add_alert_outlined, color: Color(0xFF1B5E20)),
+        onPressed: () => context.push(Routes.alertRule,
+            extra: RuleFormArgs(
+              crop: crop,
+              variety: variety,
+              mandiId: row.mandiId,
+              mandiName: row.mandiName,
+              price: row.modalPrice,
+            )),
+      );
 }

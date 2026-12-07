@@ -75,6 +75,22 @@ class SettingsScreen extends ConsumerWidget {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push(Routes.editProfile),
           ),
+          ListTile(
+            key: const Key('settings-alerts'),
+            minTileHeight: 64,
+            leading: const Icon(Icons.add_alert, size: 30),
+            title: Text(l.settingsAlerts, style: const TextStyle(fontSize: 20)),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push('${Routes.alerts}?tab=rules'),
+          ),
+          ListTile(
+            key: const Key('settings-notif-prefs'),
+            minTileHeight: 64,
+            leading: const Icon(Icons.notifications, size: 30),
+            title: Text(l.notifSettingsTitle, style: const TextStyle(fontSize: 20)),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push(Routes.alertPrefs),
+          ),
           const Divider(),
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 12),

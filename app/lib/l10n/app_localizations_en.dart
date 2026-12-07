@@ -1582,4 +1582,452 @@ class AppLocalizationsEn extends AppLocalizations {
   String compareWiden(String range) {
     return 'Show $range';
   }
+
+  @override
+  String get alertsTitle => 'Alerts';
+
+  @override
+  String get inboxTab => 'Inbox';
+
+  @override
+  String get myAlertsTab => 'My price alerts';
+
+  @override
+  String get notifSettingsTitle => 'Notification settings';
+
+  @override
+  String get openInbox => 'Notifications';
+
+  @override
+  String unreadCount(int count) {
+    return '$count unread';
+  }
+
+  @override
+  String get inboxEmpty =>
+      'No notifications yet. Price alerts, pooling replies and payment reminders will appear here.';
+
+  @override
+  String get inboxToday => 'Today';
+
+  @override
+  String get inboxYesterday => 'Yesterday';
+
+  @override
+  String get markAllRead => 'Mark all read';
+
+  @override
+  String get inboxSaved => 'Showing notifications saved on this phone.';
+
+  @override
+  String get rulesEmpty =>
+      'No price alerts yet. Add one and we\'ll tell you when the price is right.';
+
+  @override
+  String get addAlert => 'Add price alert';
+
+  @override
+  String get ruleLimitMsg =>
+      'You can have up to 10 alerts. Delete one to add another.';
+
+  @override
+  String ruleCount(int count) {
+    return '$count of 10 alerts';
+  }
+
+  @override
+  String ruleAbove(String crop, String price) {
+    return '$crop goes above $price';
+  }
+
+  @override
+  String ruleBelow(String crop, String price) {
+    return '$crop goes below $price';
+  }
+
+  @override
+  String ruleChange(String crop, String pct) {
+    return '$crop changes by $pct% or more';
+  }
+
+  @override
+  String ruleAtMandi(String mandi) {
+    return 'at $mandi';
+  }
+
+  @override
+  String ruleWithinKm(String km) {
+    return 'any mandi within $km km';
+  }
+
+  @override
+  String get ruleOnOff => 'Alert on or off';
+
+  @override
+  String get newAlertTitle => 'New price alert';
+
+  @override
+  String get editAlertTitle => 'Edit price alert';
+
+  @override
+  String get ruleWhereLabel => 'Where';
+
+  @override
+  String get ruleOneMandi => 'One mandi';
+
+  @override
+  String get ruleNearMe => 'Any mandi near me';
+
+  @override
+  String get ruleChooseMandi => 'Choose mandi';
+
+  @override
+  String get ruleChangeMandi => 'Change';
+
+  @override
+  String get ruleWhenLabel => 'Tell me when the price';
+
+  @override
+  String get ruleTypeAbove => 'Goes above';
+
+  @override
+  String get ruleTypeBelow => 'Goes below';
+
+  @override
+  String get ruleTypeChange => 'Changes by %';
+
+  @override
+  String get rulePriceField => 'Price (₹ per quintal)';
+
+  @override
+  String get rulePctField => 'Change (%)';
+
+  @override
+  String get ruleAtThresholdNote =>
+      'An alert also comes when the price is exactly this amount.';
+
+  @override
+  String get ruleChangeHint =>
+      'Compared with the previous price at that mandi, up or down.';
+
+  @override
+  String ruleLatestPrice(String price) {
+    return 'Latest price here: $price';
+  }
+
+  @override
+  String get ruleCheckedDaily =>
+      'We check prices every evening after the new prices come in.';
+
+  @override
+  String get ruleSave => 'Save alert';
+
+  @override
+  String get ruleDelete => 'Delete alert';
+
+  @override
+  String get ruleDeleteConfirm => 'Delete this alert?';
+
+  @override
+  String get ruleSaved => 'Alert saved.';
+
+  @override
+  String get ruleSavedOffline =>
+      'Saved on this phone. It goes online when you\'re connected.';
+
+  @override
+  String get errThresholdMissing => 'Enter a number';
+
+  @override
+  String get errThresholdInvalid => 'Enter a number above 0';
+
+  @override
+  String get errPriceTooHigh => 'That price is too high';
+
+  @override
+  String get errPctRange => 'Enter 0.5 to 100';
+
+  @override
+  String get errNeedWhere => 'Choose a mandi or a distance';
+
+  @override
+  String get errNeedLocation =>
+      'Add your village location in your profile to use \'near me\'.';
+
+  @override
+  String get alertMeButton => 'Alert me when price goes above/below…';
+
+  @override
+  String get alertMeTooltip => 'Price alert for this mandi';
+
+  @override
+  String get prefPriceAlerts => 'Price alerts';
+
+  @override
+  String get prefPriceAlertsDesc => 'When one of your price alerts matches.';
+
+  @override
+  String get prefDigest => 'Best mandi today';
+
+  @override
+  String get prefDigestDesc =>
+      'Each evening: best price within 100 km compared with your nearest mandi.';
+
+  @override
+  String get prefForecast => 'Sell-or-wait estimates';
+
+  @override
+  String get prefForecastDesc =>
+      'Only when waiting may help, for your crops within 100 km. Estimates, not promises.';
+
+  @override
+  String get prefPooling => 'Truck pooling';
+
+  @override
+  String get prefPoolingDesc => 'Trip requests, replies and cancelled trips.';
+
+  @override
+  String get prefPayments => 'Payment reminders';
+
+  @override
+  String get prefPaymentsDesc =>
+      'A day before the due date, then every 3 days while overdue.';
+
+  @override
+  String get prefOffNote =>
+      'A type that is off still goes to your inbox, without a sound.';
+
+  @override
+  String get quietHours => 'Quiet hours';
+
+  @override
+  String get quietHoursDesc =>
+      'Price, estimate and best-mandi messages wait in the inbox. Pooling and payments still ring.';
+
+  @override
+  String get quietFrom => 'From';
+
+  @override
+  String get quietTo => 'To';
+
+  @override
+  String get pushBlocked =>
+      'Notifications are off for MandiMitra on this phone. Turn them on in phone Settings > Apps > MandiMitra > Notifications.';
+
+  @override
+  String get pushAllow => 'Allow notifications';
+
+  @override
+  String get settingsAlerts => 'Price alerts & inbox';
+
+  @override
+  String get channelPriceAlerts => 'Price alerts';
+
+  @override
+  String get channelPriceAlertsDesc => 'Your price alerts';
+
+  @override
+  String get channelPooling => 'Pooling';
+
+  @override
+  String get channelPoolingDesc => 'Trip requests and replies';
+
+  @override
+  String get channelPayments => 'Payments';
+
+  @override
+  String get channelPaymentsDesc => 'Payment due reminders';
+
+  @override
+  String get channelForecastDigest => 'Forecast & digest';
+
+  @override
+  String get channelForecastDigestDesc =>
+      'Sell-or-wait estimates and best mandi today';
+
+  @override
+  String notifPriceAlertTitle(String crop) {
+    return '$crop price alert';
+  }
+
+  @override
+  String notifPriceAbove(
+    String mandi,
+    String crop,
+    String price,
+    String threshold,
+  ) {
+    return '$mandi: $crop $price/q — at or above your $threshold.';
+  }
+
+  @override
+  String notifPriceBelow(
+    String mandi,
+    String crop,
+    String price,
+    String threshold,
+  ) {
+    return '$mandi: $crop $price/q — at or below your $threshold.';
+  }
+
+  @override
+  String notifPriceChangeTitle(String crop) {
+    return '$crop price change';
+  }
+
+  @override
+  String notifPriceUp(
+    String mandi,
+    String crop,
+    String price,
+    String pct,
+    String prev,
+  ) {
+    return '$mandi: $crop $price/q, up $pct% from $prev.';
+  }
+
+  @override
+  String notifPriceDown(
+    String mandi,
+    String crop,
+    String price,
+    String pct,
+    String prev,
+  ) {
+    return '$mandi: $crop $price/q, down $pct% from $prev.';
+  }
+
+  @override
+  String notifMoreMandis(int count) {
+    return '(+$count more mandis)';
+  }
+
+  @override
+  String get notifSummaryTitle => 'More price alerts';
+
+  @override
+  String notifSummaryBody(int count) {
+    return '$count more alerts matched today.';
+  }
+
+  @override
+  String get notifDigestTitle => 'Best mandis today (within 100 km)';
+
+  @override
+  String notifDigestLine(
+    String crop,
+    String best,
+    String price,
+    String km,
+    String nearest,
+    String nprice,
+    String nkm,
+  ) {
+    return '$crop: $best $price ($km km); nearest $nearest $nprice ($nkm km)';
+  }
+
+  @override
+  String notifDigestSame(String crop, String best, String price, String km) {
+    return '$crop: nearest mandi $best is best, $price ($km km)';
+  }
+
+  @override
+  String get notifDigestNote => 'After a rough transport cost estimate.';
+
+  @override
+  String get notifForecastTitle => 'Waiting may help (estimate)';
+
+  @override
+  String notifForecastBody(
+    String crop,
+    String mandi,
+    String low,
+    String high,
+    int days,
+    String today,
+  ) {
+    return '$crop at $mandi: price may be $low–$high in $days days (estimate; today $today). Not a guarantee.';
+  }
+
+  @override
+  String get notifPayDueTitle => 'Payment due tomorrow';
+
+  @override
+  String notifPayDueTrader(
+    String trader,
+    String amount,
+    String crop,
+    String date,
+  ) {
+    return '$trader owes you $amount for $crop (due $date).';
+  }
+
+  @override
+  String notifPayDueNoTrader(String amount, String crop, String date) {
+    return 'You are owed $amount for $crop (due $date).';
+  }
+
+  @override
+  String get notifPayOverdueTitle => 'Payment overdue';
+
+  @override
+  String notifPayOverdueBody(
+    String amount,
+    String crop,
+    int days,
+    String date,
+  ) {
+    return '$amount for $crop is $days days overdue (due $date).';
+  }
+
+  @override
+  String get notifTripRequestTitle => 'New pooling request';
+
+  @override
+  String notifTripRequestBody(
+    String name,
+    String qty,
+    String mandi,
+    String date,
+  ) {
+    return '$name wants to send $qty q to $mandi on $date.';
+  }
+
+  @override
+  String get notifAcceptedTitle => 'Request accepted';
+
+  @override
+  String notifAcceptedBody(
+    String owner,
+    String qty,
+    String mandi,
+    String date,
+  ) {
+    return '$owner will take your $qty q to $mandi on $date.';
+  }
+
+  @override
+  String get notifRejectedTitle => 'Request declined';
+
+  @override
+  String notifRejectedBody(String owner, String mandi, String date) {
+    return '$owner can\'t take your load to $mandi on $date.';
+  }
+
+  @override
+  String get notifCancelledTitle => 'Trip cancelled';
+
+  @override
+  String notifCancelledBody(String owner, String mandi, String date) {
+    return '$owner cancelled the trip to $mandi on $date.';
+  }
+
+  @override
+  String get notifAFarmer => 'A farmer';
+
+  @override
+  String get notifTripOwner => 'The trip owner';
+
+  @override
+  String get notifUpdate => 'New update';
 }

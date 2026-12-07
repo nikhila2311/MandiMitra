@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/crops.dart';
 import '../../core/router.dart';
 import '../../l10n/app_localizations.dart';
+import '../alerts/alerts_screen.dart' show InboxBell;
 import '../auth/session.dart';
 import '../prices/todays_prices_card.dart';
 
@@ -20,6 +21,7 @@ class HomePage extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l.appName),
         actions: [
+          const InboxBell(),
           IconButton(
             key: const Key('open-settings'),
             tooltip: l.settingsTitle,

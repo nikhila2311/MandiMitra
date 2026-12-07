@@ -7,6 +7,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/crops.dart';
 import '../../core/errors.dart';
 import '../../core/router.dart';
+import '../alerts/rule_form_screen.dart' show RuleFormArgs;
 import '../../l10n/app_localizations.dart';
 import '../forecast/forecast_card.dart';
 import '../pooling/pooling_providers.dart' show clockProvider;
@@ -19,9 +20,22 @@ import 'price_providers.dart';
 import 'price_widgets.dart';
 
 class MandiDetailScreen extends ConsumerStatefulWidget {
-  const MandiDetailScreen({super.key, required this.mandiId, this.args});
+  const MandiDetailScreen({
+    super.key,
+    required this.mandiId,
+    this.args,
+    this.initialCrop,
+    this.initialVariety,
+    this.focusForecast = false,
+  });
   final int mandiId;
   final MandiDetailArgs? args;
+
+  /// From a notification deep link (no [args]): open on this crop / variety.
+  final String? initialCrop, initialVariety;
+
+  /// Scroll to the "sell now or wait" card once it is shown (forecast alert).
+  final bool focusForecast;
 
   @override
   ConsumerState<MandiDetailScreen> createState() => _MandiDetailScreenState();
@@ -29,7 +43,23 @@ class MandiDetailScreen extends ConsumerStatefulWidget {
 
 class _MandiDetailScreenState extends ConsumerState<MandiDetailScreen> {
   /// Crop the farmer came with (from the list / home / their profile order).
-  late final String preferredCrop = widget.args?.crop ?? ref.read(currentCropProvider);
+  late final String preferredCrop = widget.args?.crop ??
+      (kCrops.contains(widget.initialCrop) ? widget.initialCrop! : ref.read(currentCropProvider));
+
+  /// Variety that came with [preferredCrop] (list row or deep link).
+  String? get _preferredVariety => widget.args != null ? widget.args!.variety : widget.initialVariety;
+
+  final _forecastKey = GlobalKey();
+  bool _focused = false;
+
+  void _focusForecastOnce() {
+    if (!widget.focusForecast || _focused) return;
+    _focused = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final c = _forecastKey.currentContext;
+      if (c != null && c.mounted) Scrollable.ensureVisible(c, duration: const Duration(milliseconds: 300));
+    });
+  }
 
   /// Set once the farmer taps a crop / variety / table row here.
   String? _crop;
@@ -50,7 +80,7 @@ class _MandiDetailScreenState extends ConsumerState<MandiDetailScreen> {
     // chart crop: tapped one, else the farmer's crop if it has data here, else the
     // crop with the most recent price here (never open on an empty chart needlessly)
     final crop = _crop ?? (latest.hasValue ? pickChartCrop(rows, preferredCrop) : preferredCrop);
-    final variety = _crop != null ? _variety : (crop == widget.args?.crop ? widget.args?.variety : null);
+    final variety = _crop != null ? _variety : (crop == preferredCrop ? _preferredVariety : null);
     // chart series: chosen variety, else the most traded one at this mandi for the crop
     final cropRows = rows.where((r) => r.crop == crop).toList();
     final chartVariety = variety ?? (cropRows.isEmpty ? null : cropRows.first.variety);
@@ -97,6 +127,25 @@ class _MandiDetailScreenState extends ConsumerState<MandiDetailScreen> {
                     )),
               ),
             ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              child: OutlinedButton.icon(
+                key: const Key('detail-alert-me'),
+                icon: const Icon(Icons.add_alert),
+                label: Text(l.alertMeButton, textAlign: TextAlign.center),
+                onPressed: () {
+                  final at = cropRows.where((r) => r.variety == chartVariety).firstOrNull ?? cropRows.firstOrNull;
+                  context.push(Routes.alertRule,
+                      extra: RuleFormArgs(
+                        crop: crop,
+                        variety: chartVariety,
+                        mandiId: widget.mandiId,
+                        mandiName: header?.name,
+                        price: at?.modalPrice,
+                      ));
+                },
+              ),
+            ),
             const Divider(height: 1),
             if (notSaved)
               _NotSaved(text: l.mandiNotCached, onRetry: () => ref.invalidate(mandiLatestProvider(widget.mandiId))),
@@ -137,7 +186,13 @@ class _MandiDetailScreenState extends ConsumerState<MandiDetailScreen> {
                 _ChartSection(q: (mandiId: widget.mandiId, crop: crop, variety: chartVariety), emptyText: emptyText),
               // ---------------- sell now or wait (same crop + variety as the chart)
               if (latest.hasValue || chartVariety != null)
-                ForecastCard(mandiId: widget.mandiId, crop: crop, variety: chartVariety),
+                KeyedSubtree(
+                  key: _forecastKey,
+                  child: Builder(builder: (_) {
+                    if (latest.hasValue) _focusForecastOnce();
+                    return ForecastCard(mandiId: widget.mandiId, crop: crop, variety: chartVariety);
+                  }),
+                ),
               const Divider(height: 24),
               // ---------------- latest prices, all crops
               Padding(

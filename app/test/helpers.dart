@@ -9,6 +9,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mandimitra/app.dart';
 import 'package:mandimitra/core/connectivity.dart';
 import 'package:mandimitra/core/locale.dart';
+import 'package:mandimitra/features/alerts/alert_models.dart';
+import 'package:mandimitra/features/alerts/alerts_repository.dart';
+import 'package:mandimitra/features/alerts/push_service.dart';
 import 'package:mandimitra/features/auth/auth_repository.dart';
 import 'package:mandimitra/features/auth/session.dart';
 import 'package:mandimitra/features/compare/compare_logic.dart';
@@ -441,6 +444,8 @@ Future<ProviderContainer> pumpApp(
   ForecastRepository? forecasts,
   SalesRepository? sales,
   Sharer? sharer,
+  AlertsRepository? alerts,
+  PushService? push,
   Connectivity? connectivity,
   DateTime? now,
   Map<String, Object> prefs = const {'language': 'en'},
@@ -462,6 +467,8 @@ Future<ProviderContainer> pumpApp(
     connectivityProvider.overrideWithValue(connectivity ?? FakeConnectivity()),
     salesRepositoryProvider.overrideWithValue(sales ?? FakeSales()),
     sharerProvider.overrideWithValue(sharer ?? FakeSharer()),
+    alertsRepositoryProvider.overrideWithValue(alerts ?? FakeAlerts()),
+    pushServiceProvider.overrideWithValue(push ?? FakePush()),
     reconnectIntervalProvider.overrideWithValue(null), // tests call checkConnection() themselves
     if (now != null) clockProvider.overrideWithValue(() => now),
   ], retry: (_, _) => null);
@@ -492,4 +499,145 @@ Future<void> loadAppFonts() async {
 
 abstract final class SignInCancelledForTest {
   static Object make() => SignInCancelled();
+}
+
+/// In-memory Module 9 tables (010_alerts.sql rules: last-write-wins, 10-rule limit,
+/// read_at only). [failWith] = offline.
+class FakeAlerts implements AlertsRepository {
+  final rules = <String, AlertRule>{};
+  NotificationPrefs? prefs;
+  final savedPrefs = <NotificationPrefs>[];
+  List<AppNotification> inbox = [];
+  final readCalls = <List<int>>[];
+  final tokens = <String, String>{}; // token -> user (register_device_token)
+  final tokenCalls = <String>[];
+  Object? failWith;
+  int fetchInboxCalls = 0;
+  final changeCtrl = StreamController<void>.broadcast();
+  String userId = 'u1';
+
+  void _check() {
+    if (failWith != null) throw failWith!;
+  }
+
+  @override
+  Future<List<AlertRule>> fetchRules(String userId) async {
+    _check();
+    return rules.values.where((r) => r.userId == userId).toList();
+  }
+
+  @override
+  Future<AlertRule?> upsertRule(AlertRule r) async {
+    _check();
+    final old = rules[r.id];
+    if (old == null && rules.values.where((x) => x.userId == r.userId).length >= 10) {
+      throw const RuleLimitException();
+    }
+    if (old != null && r.updatedAt.isBefore(old.updatedAt)) return null;
+    return rules[r.id] = r.copyWith(synced: true);
+  }
+
+  @override
+  Future<void> deleteRule(String id) async {
+    _check();
+    rules.remove(id);
+  }
+
+  @override
+  Future<NotificationPrefs?> fetchPrefs(String userId) async {
+    _check();
+    return prefs;
+  }
+
+  @override
+  Future<void> savePrefs(String userId, NotificationPrefs p) async {
+    _check();
+    savedPrefs.add(p);
+    prefs = p;
+  }
+
+  @override
+  Future<List<AppNotification>> fetchInbox(String userId, {int limit = 100}) async {
+    fetchInboxCalls++;
+    _check();
+    return [...inbox]..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+  }
+
+  @override
+  Future<void> markRead(List<int> ids, DateTime at) async {
+    _check();
+    readCalls.add(ids);
+    inbox = [for (final n in inbox) ids.contains(n.id) ? n.markedRead(at) : n];
+  }
+
+  @override
+  Future<void> registerToken(String token, {required String platform, String? appVersion}) async {
+    _check();
+    tokenCalls.add('register $token');
+    tokens[token] = userId;
+  }
+
+  @override
+  Future<void> deleteToken(String token) async {
+    _check();
+    tokenCalls.add('delete $token');
+    tokens.remove(token);
+  }
+
+  @override
+  Stream<void> inboxChanges(String userId) => changeCtrl.stream;
+}
+
+/// Fake FCM + local notifications. [initial] = the push that cold-started the app.
+class FakePush implements PushService {
+  FakePush({this.perm = PushPermission.notDetermined, this.answer = PushPermission.granted, this.initial, this.tokenValue = 'fcm-token-1'});
+  PushPermission perm;
+
+  /// What the user taps in the Android 13 dialog.
+  PushPermission answer;
+  Map<String, String>? initial;
+  String? tokenValue;
+  int requests = 0;
+  int deletes = 0;
+  final shown = <(ForegroundPush, String)>[];
+  final channels = <ChannelNames>[];
+  final tapCtrl = StreamController<Map<String, String>>.broadcast();
+  final fgCtrl = StreamController<ForegroundPush>.broadcast();
+  final refreshCtrl = StreamController<String>.broadcast();
+
+  @override
+  Future<void> init(ChannelNames c) async => channels.add(c);
+  @override
+  Future<PushPermission> permission() async => perm;
+  @override
+  Future<PushPermission> requestPermission() async {
+    requests++;
+    return perm = answer;
+  }
+
+  @override
+  Future<String?> token() async => tokenValue;
+  @override
+  Stream<String> get tokenRefresh => refreshCtrl.stream;
+  @override
+  Future<void> deleteToken() async {
+    deletes++;
+    tokenValue = null;
+  }
+
+  @override
+  Future<Map<String, String>?> initialTap() async {
+    final i = initial;
+    initial = null;
+    return i;
+  }
+
+  @override
+  Stream<Map<String, String>> get taps => tapCtrl.stream;
+  @override
+  Stream<ForegroundPush> get foreground => fgCtrl.stream;
+  @override
+  Future<void> showLocal(ForegroundPush p, {required String channel}) async => shown.add((p, channel));
+  @override
+  Future<String?> appVersion() async => '1.0.0+1';
 }

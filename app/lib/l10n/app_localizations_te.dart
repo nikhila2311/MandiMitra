@@ -1562,4 +1562,451 @@ class AppLocalizationsTe extends AppLocalizations {
   String compareWiden(String range) {
     return '$range చూపించు';
   }
+
+  @override
+  String get alertsTitle => 'హెచ్చరికలు';
+
+  @override
+  String get inboxTab => 'సందేశాలు';
+
+  @override
+  String get myAlertsTab => 'నా ధర హెచ్చరికలు';
+
+  @override
+  String get notifSettingsTitle => 'నోటిఫికేషన్ సెట్టింగ్‌లు';
+
+  @override
+  String get openInbox => 'నోటిఫికేషన్లు';
+
+  @override
+  String unreadCount(int count) {
+    return '$count చదవనివి';
+  }
+
+  @override
+  String get inboxEmpty =>
+      'ఇంకా సందేశాలు లేవు. ధర హెచ్చరికలు, రవాణా జవాబులు, చెల్లింపు గుర్తుచేతలు ఇక్కడ కనిపిస్తాయి.';
+
+  @override
+  String get inboxToday => 'ఈరోజు';
+
+  @override
+  String get inboxYesterday => 'నిన్న';
+
+  @override
+  String get markAllRead => 'అన్నీ చదివినట్లు';
+
+  @override
+  String get inboxSaved => 'ఈ ఫోన్‌లో సేవ్ అయిన సందేశాలు చూపిస్తున్నాం.';
+
+  @override
+  String get rulesEmpty =>
+      'ఇంకా ధర హెచ్చరికలు లేవు. ఒకటి జోడిస్తే, ధర సరిగ్గా ఉన్నప్పుడు మీకు చెబుతాం.';
+
+  @override
+  String get addAlert => 'ధర హెచ్చరిక జోడించు';
+
+  @override
+  String get ruleLimitMsg =>
+      'గరిష్టంగా 10 హెచ్చరికలు మాత్రమే. కొత్తది జోడించడానికి ఒకటి తొలగించండి.';
+
+  @override
+  String ruleCount(int count) {
+    return '10లో $count హెచ్చరికలు';
+  }
+
+  @override
+  String ruleAbove(String crop, String price) {
+    return '$crop ధర $price దాటితే';
+  }
+
+  @override
+  String ruleBelow(String crop, String price) {
+    return '$crop ధర $price కంటే తగ్గితే';
+  }
+
+  @override
+  String ruleChange(String crop, String pct) {
+    return '$crop ధర $pct% లేదా ఎక్కువ మారితే';
+  }
+
+  @override
+  String ruleAtMandi(String mandi) {
+    return '$mandi మండీలో';
+  }
+
+  @override
+  String ruleWithinKm(String km) {
+    return '$km కి.మీ. లోపు ఏ మండీ అయినా';
+  }
+
+  @override
+  String get ruleOnOff => 'హెచ్చరిక ఆన్ / ఆఫ్';
+
+  @override
+  String get newAlertTitle => 'కొత్త ధర హెచ్చరిక';
+
+  @override
+  String get editAlertTitle => 'ధర హెచ్చరిక మార్చండి';
+
+  @override
+  String get ruleWhereLabel => 'ఎక్కడ';
+
+  @override
+  String get ruleOneMandi => 'ఒక మండీ';
+
+  @override
+  String get ruleNearMe => 'నా దగ్గర ఏ మండీ అయినా';
+
+  @override
+  String get ruleChooseMandi => 'మండీ ఎంచుకోండి';
+
+  @override
+  String get ruleChangeMandi => 'మార్చు';
+
+  @override
+  String get ruleWhenLabel => 'ధర ఇలా అయితే చెప్పండి';
+
+  @override
+  String get ruleTypeAbove => 'దాటితే';
+
+  @override
+  String get ruleTypeBelow => 'తగ్గితే';
+
+  @override
+  String get ruleTypeChange => '% మారితే';
+
+  @override
+  String get rulePriceField => 'ధర (క్వింటాకు ₹)';
+
+  @override
+  String get rulePctField => 'మార్పు (%)';
+
+  @override
+  String get ruleAtThresholdNote =>
+      'ధర సరిగ్గా ఈ మొత్తం ఉన్నా హెచ్చరిక వస్తుంది.';
+
+  @override
+  String get ruleChangeHint => 'ఆ మండీ గత ధరతో పోల్చి, పెరిగినా తగ్గినా.';
+
+  @override
+  String ruleLatestPrice(String price) {
+    return 'ఇక్కడ తాజా ధర: $price';
+  }
+
+  @override
+  String get ruleCheckedDaily => 'కొత్త ధరలు వచ్చాక ప్రతి సాయంత్రం చూస్తాం.';
+
+  @override
+  String get ruleSave => 'హెచ్చరిక సేవ్ చేయి';
+
+  @override
+  String get ruleDelete => 'హెచ్చరిక తొలగించు';
+
+  @override
+  String get ruleDeleteConfirm => 'ఈ హెచ్చరికను తొలగించాలా?';
+
+  @override
+  String get ruleSaved => 'హెచ్చరిక సేవ్ అయింది.';
+
+  @override
+  String get ruleSavedOffline =>
+      'ఈ ఫోన్‌లో సేవ్ అయింది. ఇంటర్నెట్ వచ్చాక ఆన్‌లైన్‌లోకి వెళ్తుంది.';
+
+  @override
+  String get errThresholdMissing => 'ఒక సంఖ్య నమోదు చేయండి';
+
+  @override
+  String get errThresholdInvalid => '0 కంటే ఎక్కువ సంఖ్య నమోదు చేయండి';
+
+  @override
+  String get errPriceTooHigh => 'ఆ ధర చాలా ఎక్కువ';
+
+  @override
+  String get errPctRange => '0.5 నుండి 100 మధ్య నమోదు చేయండి';
+
+  @override
+  String get errNeedWhere => 'ఒక మండీ లేదా దూరం ఎంచుకోండి';
+
+  @override
+  String get errNeedLocation =>
+      '\'నా దగ్గర\' వాడటానికి ప్రొఫైల్‌లో మీ గ్రామం లొకేషన్ జోడించండి.';
+
+  @override
+  String get alertMeButton => 'ధర పెరిగినా / తగ్గినా చెప్పండి…';
+
+  @override
+  String get alertMeTooltip => 'ఈ మండీకి ధర హెచ్చరిక';
+
+  @override
+  String get prefPriceAlerts => 'ధర హెచ్చరికలు';
+
+  @override
+  String get prefPriceAlertsDesc => 'మీ ధర హెచ్చరిక సరిపోయినప్పుడు.';
+
+  @override
+  String get prefDigest => 'ఈరోజు మంచి మండీ';
+
+  @override
+  String get prefDigestDesc =>
+      'ప్రతి సాయంత్రం: 100 కి.మీ. లోపు మంచి ధర, మీ దగ్గరి మండీతో పోలిక.';
+
+  @override
+  String get prefForecast => 'అమ్మాలా ఆగాలా అంచనాలు';
+
+  @override
+  String get prefForecastDesc =>
+      'ఆగితే లాభం ఉండొచ్చు అనిపించినప్పుడే, 100 కి.మీ. లోపు మీ పంటలకు. ఇవి అంచనాలు, హామీలు కాదు.';
+
+  @override
+  String get prefPooling => 'వాహన రవాణా';
+
+  @override
+  String get prefPoolingDesc =>
+      'ట్రిప్ అభ్యర్థనలు, జవాబులు, రద్దైన ట్రిప్పులు.';
+
+  @override
+  String get prefPayments => 'చెల్లింపు గుర్తుచేతలు';
+
+  @override
+  String get prefPaymentsDesc =>
+      'గడువుకు ఒక రోజు ముందు, ఆలస్యమైతే ప్రతి 3 రోజులకు.';
+
+  @override
+  String get prefOffNote =>
+      'ఆఫ్ చేసిన రకం సందేశాలు కూడా శబ్దం లేకుండా ఇన్‌బాక్స్‌లో ఉంటాయి.';
+
+  @override
+  String get quietHours => 'నిశ్శబ్ద సమయం';
+
+  @override
+  String get quietHoursDesc =>
+      'ధర, అంచనా, మంచి మండీ సందేశాలు ఇన్‌బాక్స్‌లో ఉంటాయి. రవాణా, చెల్లింపులు మాత్రం వస్తాయి.';
+
+  @override
+  String get quietFrom => 'నుండి';
+
+  @override
+  String get quietTo => 'వరకు';
+
+  @override
+  String get pushBlocked =>
+      'ఈ ఫోన్‌లో మండీమిత్రకు నోటిఫికేషన్లు ఆఫ్‌లో ఉన్నాయి. ఫోన్ సెట్టింగ్‌లు > యాప్‌లు > మండీమిత్ర > నోటిఫికేషన్లలో ఆన్ చేయండి.';
+
+  @override
+  String get pushAllow => 'నోటిఫికేషన్లు అనుమతించు';
+
+  @override
+  String get settingsAlerts => 'ధర హెచ్చరికలు & సందేశాలు';
+
+  @override
+  String get channelPriceAlerts => 'ధర హెచ్చరికలు';
+
+  @override
+  String get channelPriceAlertsDesc => 'మీ ధర హెచ్చరికలు';
+
+  @override
+  String get channelPooling => 'రవాణా';
+
+  @override
+  String get channelPoolingDesc => 'ట్రిప్ అభ్యర్థనలు, జవాబులు';
+
+  @override
+  String get channelPayments => 'చెల్లింపులు';
+
+  @override
+  String get channelPaymentsDesc => 'చెల్లింపు గడువు గుర్తుచేతలు';
+
+  @override
+  String get channelForecastDigest => 'అంచనా & సారాంశం';
+
+  @override
+  String get channelForecastDigestDesc =>
+      'అమ్మాలా ఆగాలా అంచనాలు, ఈరోజు మంచి మండీ';
+
+  @override
+  String notifPriceAlertTitle(String crop) {
+    return '$crop ధర హెచ్చరిక';
+  }
+
+  @override
+  String notifPriceAbove(
+    String mandi,
+    String crop,
+    String price,
+    String threshold,
+  ) {
+    return '$mandi: $crop $price/క్వింటా — మీ $threshold లేదా ఎక్కువ.';
+  }
+
+  @override
+  String notifPriceBelow(
+    String mandi,
+    String crop,
+    String price,
+    String threshold,
+  ) {
+    return '$mandi: $crop $price/క్వింటా — మీ $threshold లేదా తక్కువ.';
+  }
+
+  @override
+  String notifPriceChangeTitle(String crop) {
+    return '$crop ధర మార్పు';
+  }
+
+  @override
+  String notifPriceUp(
+    String mandi,
+    String crop,
+    String price,
+    String pct,
+    String prev,
+  ) {
+    return '$mandi: $crop $price/క్వింటా, గత ధర $prev కంటే $pct% పెరిగింది.';
+  }
+
+  @override
+  String notifPriceDown(
+    String mandi,
+    String crop,
+    String price,
+    String pct,
+    String prev,
+  ) {
+    return '$mandi: $crop $price/క్వింటా, గత ధర $prev కంటే $pct% తగ్గింది.';
+  }
+
+  @override
+  String notifMoreMandis(int count) {
+    return '(+$count మండీలు)';
+  }
+
+  @override
+  String get notifSummaryTitle => 'మరిన్ని ధర హెచ్చరికలు';
+
+  @override
+  String notifSummaryBody(int count) {
+    return 'ఈరోజు మరో $count హెచ్చరికలు సరిపోయాయి.';
+  }
+
+  @override
+  String get notifDigestTitle => 'ఈరోజు మంచి మండీలు (100 కి.మీ. లోపు)';
+
+  @override
+  String notifDigestLine(
+    String crop,
+    String best,
+    String price,
+    String km,
+    String nearest,
+    String nprice,
+    String nkm,
+  ) {
+    return '$crop: $best $price ($km కి.మీ.); దగ్గరిది $nearest $nprice ($nkm కి.మీ.)';
+  }
+
+  @override
+  String notifDigestSame(String crop, String best, String price, String km) {
+    return '$crop: దగ్గరి మండీ $best లోనే మంచి ధర $price ($km కి.మీ.)';
+  }
+
+  @override
+  String get notifDigestNote => 'రవాణా ఖర్చు అంచనాతో.';
+
+  @override
+  String get notifForecastTitle => 'వేచి ఉంటే లాభం ఉండొచ్చు (అంచనా)';
+
+  @override
+  String notifForecastBody(
+    String crop,
+    String mandi,
+    String low,
+    String high,
+    int days,
+    String today,
+  ) {
+    return '$mandiలో $crop: $days రోజుల్లో ధర $low–$high ఉండొచ్చు (అంచనా; ఈరోజు $today). ఇది హామీ కాదు.';
+  }
+
+  @override
+  String get notifPayDueTitle => 'రేపు చెల్లింపు గడువు';
+
+  @override
+  String notifPayDueTrader(
+    String trader,
+    String amount,
+    String crop,
+    String date,
+  ) {
+    return '$trader నుండి $cropకి $amount రావాలి (గడువు $date).';
+  }
+
+  @override
+  String notifPayDueNoTrader(String amount, String crop, String date) {
+    return '$cropకి $amount రావాలి (గడువు $date).';
+  }
+
+  @override
+  String get notifPayOverdueTitle => 'చెల్లింపు ఆలస్యం';
+
+  @override
+  String notifPayOverdueBody(
+    String amount,
+    String crop,
+    int days,
+    String date,
+  ) {
+    return '$cropకి $amount — $days రోజులు ఆలస్యం (గడువు $date).';
+  }
+
+  @override
+  String get notifTripRequestTitle => 'కొత్త రవాణా అభ్యర్థన';
+
+  @override
+  String notifTripRequestBody(
+    String name,
+    String qty,
+    String mandi,
+    String date,
+  ) {
+    return '$name $dateన $mandiకి $qty క్వింటాళ్లు పంపాలనుకుంటున్నారు.';
+  }
+
+  @override
+  String get notifAcceptedTitle => 'అభ్యర్థన అంగీకరించారు';
+
+  @override
+  String notifAcceptedBody(
+    String owner,
+    String qty,
+    String mandi,
+    String date,
+  ) {
+    return '$owner $dateన $mandiకి మీ $qty క్వింటాళ్లు తీసుకెళ్తారు.';
+  }
+
+  @override
+  String get notifRejectedTitle => 'అభ్యర్థన తిరస్కరించారు';
+
+  @override
+  String notifRejectedBody(String owner, String mandi, String date) {
+    return '$dateన $mandiకి మీ సరుకును $owner తీసుకెళ్లలేరు.';
+  }
+
+  @override
+  String get notifCancelledTitle => 'ట్రిప్ రద్దు';
+
+  @override
+  String notifCancelledBody(String owner, String mandi, String date) {
+    return '$dateన $mandiకి $owner ట్రిప్ రద్దు చేశారు.';
+  }
+
+  @override
+  String get notifAFarmer => 'ఒక రైతు';
+
+  @override
+  String get notifTripOwner => 'ట్రిప్ యజమాని';
+
+  @override
+  String get notifUpdate => 'కొత్త సమాచారం';
 }

@@ -6,6 +6,9 @@ __pycache__/
 
 # Secrets
 .env
+# Firebase app config (download from the Firebase console, see docs/push_setup.md)
+app/android/app/google-services.json
+app/ios/Runner/GoogleService-Info.plist
 .env.*
 !.env.example
 

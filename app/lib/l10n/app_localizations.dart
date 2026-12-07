@@ -2668,6 +2668,701 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show {range}'**
   String compareWiden(String range);
+
+  /// No description provided for @alertsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts'**
+  String get alertsTitle;
+
+  /// No description provided for @inboxTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox'**
+  String get inboxTab;
+
+  /// No description provided for @myAlertsTab.
+  ///
+  /// In en, this message translates to:
+  /// **'My price alerts'**
+  String get myAlertsTab;
+
+  /// No description provided for @notifSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification settings'**
+  String get notifSettingsTitle;
+
+  /// No description provided for @openInbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get openInbox;
+
+  /// No description provided for @unreadCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} unread'**
+  String unreadCount(int count);
+
+  /// No description provided for @inboxEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet. Price alerts, pooling replies and payment reminders will appear here.'**
+  String get inboxEmpty;
+
+  /// No description provided for @inboxToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get inboxToday;
+
+  /// No description provided for @inboxYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get inboxYesterday;
+
+  /// No description provided for @markAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all read'**
+  String get markAllRead;
+
+  /// No description provided for @inboxSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing notifications saved on this phone.'**
+  String get inboxSaved;
+
+  /// No description provided for @rulesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No price alerts yet. Add one and we\'ll tell you when the price is right.'**
+  String get rulesEmpty;
+
+  /// No description provided for @addAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Add price alert'**
+  String get addAlert;
+
+  /// No description provided for @ruleLimitMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'You can have up to 10 alerts. Delete one to add another.'**
+  String get ruleLimitMsg;
+
+  /// No description provided for @ruleCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} of 10 alerts'**
+  String ruleCount(int count);
+
+  /// No description provided for @ruleAbove.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop} goes above {price}'**
+  String ruleAbove(String crop, String price);
+
+  /// No description provided for @ruleBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop} goes below {price}'**
+  String ruleBelow(String crop, String price);
+
+  /// No description provided for @ruleChange.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop} changes by {pct}% or more'**
+  String ruleChange(String crop, String pct);
+
+  /// No description provided for @ruleAtMandi.
+  ///
+  /// In en, this message translates to:
+  /// **'at {mandi}'**
+  String ruleAtMandi(String mandi);
+
+  /// No description provided for @ruleWithinKm.
+  ///
+  /// In en, this message translates to:
+  /// **'any mandi within {km} km'**
+  String ruleWithinKm(String km);
+
+  /// No description provided for @ruleOnOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert on or off'**
+  String get ruleOnOff;
+
+  /// No description provided for @newAlertTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New price alert'**
+  String get newAlertTitle;
+
+  /// No description provided for @editAlertTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit price alert'**
+  String get editAlertTitle;
+
+  /// No description provided for @ruleWhereLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Where'**
+  String get ruleWhereLabel;
+
+  /// No description provided for @ruleOneMandi.
+  ///
+  /// In en, this message translates to:
+  /// **'One mandi'**
+  String get ruleOneMandi;
+
+  /// No description provided for @ruleNearMe.
+  ///
+  /// In en, this message translates to:
+  /// **'Any mandi near me'**
+  String get ruleNearMe;
+
+  /// No description provided for @ruleChooseMandi.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose mandi'**
+  String get ruleChooseMandi;
+
+  /// No description provided for @ruleChangeMandi.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get ruleChangeMandi;
+
+  /// No description provided for @ruleWhenLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell me when the price'**
+  String get ruleWhenLabel;
+
+  /// No description provided for @ruleTypeAbove.
+  ///
+  /// In en, this message translates to:
+  /// **'Goes above'**
+  String get ruleTypeAbove;
+
+  /// No description provided for @ruleTypeBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'Goes below'**
+  String get ruleTypeBelow;
+
+  /// No description provided for @ruleTypeChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes by %'**
+  String get ruleTypeChange;
+
+  /// No description provided for @rulePriceField.
+  ///
+  /// In en, this message translates to:
+  /// **'Price (₹ per quintal)'**
+  String get rulePriceField;
+
+  /// No description provided for @rulePctField.
+  ///
+  /// In en, this message translates to:
+  /// **'Change (%)'**
+  String get rulePctField;
+
+  /// No description provided for @ruleAtThresholdNote.
+  ///
+  /// In en, this message translates to:
+  /// **'An alert also comes when the price is exactly this amount.'**
+  String get ruleAtThresholdNote;
+
+  /// No description provided for @ruleChangeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Compared with the previous price at that mandi, up or down.'**
+  String get ruleChangeHint;
+
+  /// No description provided for @ruleLatestPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest price here: {price}'**
+  String ruleLatestPrice(String price);
+
+  /// No description provided for @ruleCheckedDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'We check prices every evening after the new prices come in.'**
+  String get ruleCheckedDaily;
+
+  /// No description provided for @ruleSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save alert'**
+  String get ruleSave;
+
+  /// No description provided for @ruleDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete alert'**
+  String get ruleDelete;
+
+  /// No description provided for @ruleDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this alert?'**
+  String get ruleDeleteConfirm;
+
+  /// No description provided for @ruleSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert saved.'**
+  String get ruleSaved;
+
+  /// No description provided for @ruleSavedOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on this phone. It goes online when you\'re connected.'**
+  String get ruleSavedOffline;
+
+  /// No description provided for @errThresholdMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number'**
+  String get errThresholdMissing;
+
+  /// No description provided for @errThresholdInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number above 0'**
+  String get errThresholdInvalid;
+
+  /// No description provided for @errPriceTooHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'That price is too high'**
+  String get errPriceTooHigh;
+
+  /// No description provided for @errPctRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 0.5 to 100'**
+  String get errPctRange;
+
+  /// No description provided for @errNeedWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a mandi or a distance'**
+  String get errNeedWhere;
+
+  /// No description provided for @errNeedLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your village location in your profile to use \'near me\'.'**
+  String get errNeedLocation;
+
+  /// No description provided for @alertMeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert me when price goes above/below…'**
+  String get alertMeButton;
+
+  /// No description provided for @alertMeTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Price alert for this mandi'**
+  String get alertMeTooltip;
+
+  /// No description provided for @prefPriceAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Price alerts'**
+  String get prefPriceAlerts;
+
+  /// No description provided for @prefPriceAlertsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'When one of your price alerts matches.'**
+  String get prefPriceAlertsDesc;
+
+  /// No description provided for @prefDigest.
+  ///
+  /// In en, this message translates to:
+  /// **'Best mandi today'**
+  String get prefDigest;
+
+  /// No description provided for @prefDigestDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Each evening: best price within 100 km compared with your nearest mandi.'**
+  String get prefDigestDesc;
+
+  /// No description provided for @prefForecast.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell-or-wait estimates'**
+  String get prefForecast;
+
+  /// No description provided for @prefForecastDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Only when waiting may help, for your crops within 100 km. Estimates, not promises.'**
+  String get prefForecastDesc;
+
+  /// No description provided for @prefPooling.
+  ///
+  /// In en, this message translates to:
+  /// **'Truck pooling'**
+  String get prefPooling;
+
+  /// No description provided for @prefPoolingDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip requests, replies and cancelled trips.'**
+  String get prefPoolingDesc;
+
+  /// No description provided for @prefPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment reminders'**
+  String get prefPayments;
+
+  /// No description provided for @prefPaymentsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'A day before the due date, then every 3 days while overdue.'**
+  String get prefPaymentsDesc;
+
+  /// No description provided for @prefOffNote.
+  ///
+  /// In en, this message translates to:
+  /// **'A type that is off still goes to your inbox, without a sound.'**
+  String get prefOffNote;
+
+  /// No description provided for @quietHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet hours'**
+  String get quietHours;
+
+  /// No description provided for @quietHoursDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Price, estimate and best-mandi messages wait in the inbox. Pooling and payments still ring.'**
+  String get quietHoursDesc;
+
+  /// No description provided for @quietFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get quietFrom;
+
+  /// No description provided for @quietTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get quietTo;
+
+  /// No description provided for @pushBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off for MandiMitra on this phone. Turn them on in phone Settings > Apps > MandiMitra > Notifications.'**
+  String get pushBlocked;
+
+  /// No description provided for @pushAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications'**
+  String get pushAllow;
+
+  /// No description provided for @settingsAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Price alerts & inbox'**
+  String get settingsAlerts;
+
+  /// No description provided for @channelPriceAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Price alerts'**
+  String get channelPriceAlerts;
+
+  /// No description provided for @channelPriceAlertsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your price alerts'**
+  String get channelPriceAlertsDesc;
+
+  /// No description provided for @channelPooling.
+  ///
+  /// In en, this message translates to:
+  /// **'Pooling'**
+  String get channelPooling;
+
+  /// No description provided for @channelPoolingDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip requests and replies'**
+  String get channelPoolingDesc;
+
+  /// No description provided for @channelPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get channelPayments;
+
+  /// No description provided for @channelPaymentsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment due reminders'**
+  String get channelPaymentsDesc;
+
+  /// No description provided for @channelForecastDigest.
+  ///
+  /// In en, this message translates to:
+  /// **'Forecast & digest'**
+  String get channelForecastDigest;
+
+  /// No description provided for @channelForecastDigestDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell-or-wait estimates and best mandi today'**
+  String get channelForecastDigestDesc;
+
+  /// No description provided for @notifPriceAlertTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop} price alert'**
+  String notifPriceAlertTitle(String crop);
+
+  /// No description provided for @notifPriceAbove.
+  ///
+  /// In en, this message translates to:
+  /// **'{mandi}: {crop} {price}/q — at or above your {threshold}.'**
+  String notifPriceAbove(
+    String mandi,
+    String crop,
+    String price,
+    String threshold,
+  );
+
+  /// No description provided for @notifPriceBelow.
+  ///
+  /// In en, this message translates to:
+  /// **'{mandi}: {crop} {price}/q — at or below your {threshold}.'**
+  String notifPriceBelow(
+    String mandi,
+    String crop,
+    String price,
+    String threshold,
+  );
+
+  /// No description provided for @notifPriceChangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop} price change'**
+  String notifPriceChangeTitle(String crop);
+
+  /// No description provided for @notifPriceUp.
+  ///
+  /// In en, this message translates to:
+  /// **'{mandi}: {crop} {price}/q, up {pct}% from {prev}.'**
+  String notifPriceUp(
+    String mandi,
+    String crop,
+    String price,
+    String pct,
+    String prev,
+  );
+
+  /// No description provided for @notifPriceDown.
+  ///
+  /// In en, this message translates to:
+  /// **'{mandi}: {crop} {price}/q, down {pct}% from {prev}.'**
+  String notifPriceDown(
+    String mandi,
+    String crop,
+    String price,
+    String pct,
+    String prev,
+  );
+
+  /// No description provided for @notifMoreMandis.
+  ///
+  /// In en, this message translates to:
+  /// **'(+{count} more mandis)'**
+  String notifMoreMandis(int count);
+
+  /// No description provided for @notifSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'More price alerts'**
+  String get notifSummaryTitle;
+
+  /// No description provided for @notifSummaryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} more alerts matched today.'**
+  String notifSummaryBody(int count);
+
+  /// No description provided for @notifDigestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Best mandis today (within 100 km)'**
+  String get notifDigestTitle;
+
+  /// No description provided for @notifDigestLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop}: {best} {price} ({km} km); nearest {nearest} {nprice} ({nkm} km)'**
+  String notifDigestLine(
+    String crop,
+    String best,
+    String price,
+    String km,
+    String nearest,
+    String nprice,
+    String nkm,
+  );
+
+  /// No description provided for @notifDigestSame.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop}: nearest mandi {best} is best, {price} ({km} km)'**
+  String notifDigestSame(String crop, String best, String price, String km);
+
+  /// No description provided for @notifDigestNote.
+  ///
+  /// In en, this message translates to:
+  /// **'After a rough transport cost estimate.'**
+  String get notifDigestNote;
+
+  /// No description provided for @notifForecastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting may help (estimate)'**
+  String get notifForecastTitle;
+
+  /// No description provided for @notifForecastBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop} at {mandi}: price may be {low}–{high} in {days} days (estimate; today {today}). Not a guarantee.'**
+  String notifForecastBody(
+    String crop,
+    String mandi,
+    String low,
+    String high,
+    int days,
+    String today,
+  );
+
+  /// No description provided for @notifPayDueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment due tomorrow'**
+  String get notifPayDueTitle;
+
+  /// No description provided for @notifPayDueTrader.
+  ///
+  /// In en, this message translates to:
+  /// **'{trader} owes you {amount} for {crop} (due {date}).'**
+  String notifPayDueTrader(
+    String trader,
+    String amount,
+    String crop,
+    String date,
+  );
+
+  /// No description provided for @notifPayDueNoTrader.
+  ///
+  /// In en, this message translates to:
+  /// **'You are owed {amount} for {crop} (due {date}).'**
+  String notifPayDueNoTrader(String amount, String crop, String date);
+
+  /// No description provided for @notifPayOverdueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment overdue'**
+  String get notifPayOverdueTitle;
+
+  /// No description provided for @notifPayOverdueBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} for {crop} is {days} days overdue (due {date}).'**
+  String notifPayOverdueBody(String amount, String crop, int days, String date);
+
+  /// No description provided for @notifTripRequestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New pooling request'**
+  String get notifTripRequestTitle;
+
+  /// No description provided for @notifTripRequestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} wants to send {qty} q to {mandi} on {date}.'**
+  String notifTripRequestBody(
+    String name,
+    String qty,
+    String mandi,
+    String date,
+  );
+
+  /// No description provided for @notifAcceptedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request accepted'**
+  String get notifAcceptedTitle;
+
+  /// No description provided for @notifAcceptedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{owner} will take your {qty} q to {mandi} on {date}.'**
+  String notifAcceptedBody(String owner, String qty, String mandi, String date);
+
+  /// No description provided for @notifRejectedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Request declined'**
+  String get notifRejectedTitle;
+
+  /// No description provided for @notifRejectedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{owner} can\'t take your load to {mandi} on {date}.'**
+  String notifRejectedBody(String owner, String mandi, String date);
+
+  /// No description provided for @notifCancelledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip cancelled'**
+  String get notifCancelledTitle;
+
+  /// No description provided for @notifCancelledBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{owner} cancelled the trip to {mandi} on {date}.'**
+  String notifCancelledBody(String owner, String mandi, String date);
+
+  /// No description provided for @notifAFarmer.
+  ///
+  /// In en, this message translates to:
+  /// **'A farmer'**
+  String get notifAFarmer;
+
+  /// No description provided for @notifTripOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'The trip owner'**
+  String get notifTripOwner;
+
+  /// No description provided for @notifUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'New update'**
+  String get notifUpdate;
 }
 
 class _AppLocalizationsDelegate

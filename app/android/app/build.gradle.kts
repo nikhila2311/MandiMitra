@@ -1,15 +1,19 @@
 plugins {
     id("com.android.application")
+    id("com.google.gms.google-services") // FCM (Module 9)
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
 
 android {
     namespace = "com.nikhila.mandimitra"
-    compileSdk = flutter.compileSdkVersion
+    // 37: flutter_local_notifications 23 + androidx.core 1.19 need it (targetSdk unchanged)
+    compileSdk = 37
     ndkVersion = "30.0.16248370"
 
     compileOptions {
+        // flutter_local_notifications needs Java 8+ API desugaring
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
@@ -46,4 +50,8 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }

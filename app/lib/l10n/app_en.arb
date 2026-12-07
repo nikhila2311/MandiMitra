@@ -1239,5 +1239,442 @@
         "type": "String"
       }
     }
-  }
+  },
+  "alertsTitle": "Alerts",
+  "inboxTab": "Inbox",
+  "myAlertsTab": "My price alerts",
+  "notifSettingsTitle": "Notification settings",
+  "openInbox": "Notifications",
+  "unreadCount": "{count} unread",
+  "@unreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inboxEmpty": "No notifications yet. Price alerts, pooling replies and payment reminders will appear here.",
+  "inboxToday": "Today",
+  "inboxYesterday": "Yesterday",
+  "markAllRead": "Mark all read",
+  "inboxSaved": "Showing notifications saved on this phone.",
+  "rulesEmpty": "No price alerts yet. Add one and we'll tell you when the price is right.",
+  "addAlert": "Add price alert",
+  "ruleLimitMsg": "You can have up to 10 alerts. Delete one to add another.",
+  "ruleCount": "{count} of 10 alerts",
+  "@ruleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ruleAbove": "{crop} goes above {price}",
+  "@ruleAbove": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleBelow": "{crop} goes below {price}",
+  "@ruleBelow": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleChange": "{crop} changes by {pct}% or more",
+  "@ruleChange": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleAtMandi": "at {mandi}",
+  "@ruleAtMandi": {
+    "placeholders": {
+      "mandi": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleWithinKm": "any mandi within {km} km",
+  "@ruleWithinKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleOnOff": "Alert on or off",
+  "newAlertTitle": "New price alert",
+  "editAlertTitle": "Edit price alert",
+  "ruleWhereLabel": "Where",
+  "ruleOneMandi": "One mandi",
+  "ruleNearMe": "Any mandi near me",
+  "ruleChooseMandi": "Choose mandi",
+  "ruleChangeMandi": "Change",
+  "ruleWhenLabel": "Tell me when the price",
+  "ruleTypeAbove": "Goes above",
+  "ruleTypeBelow": "Goes below",
+  "ruleTypeChange": "Changes by %",
+  "rulePriceField": "Price (₹ per quintal)",
+  "rulePctField": "Change (%)",
+  "ruleAtThresholdNote": "An alert also comes when the price is exactly this amount.",
+  "ruleChangeHint": "Compared with the previous price at that mandi, up or down.",
+  "ruleLatestPrice": "Latest price here: {price}",
+  "@ruleLatestPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleCheckedDaily": "We check prices every evening after the new prices come in.",
+  "ruleSave": "Save alert",
+  "ruleDelete": "Delete alert",
+  "ruleDeleteConfirm": "Delete this alert?",
+  "ruleSaved": "Alert saved.",
+  "ruleSavedOffline": "Saved on this phone. It goes online when you're connected.",
+  "errThresholdMissing": "Enter a number",
+  "errThresholdInvalid": "Enter a number above 0",
+  "errPriceTooHigh": "That price is too high",
+  "errPctRange": "Enter 0.5 to 100",
+  "errNeedWhere": "Choose a mandi or a distance",
+  "errNeedLocation": "Add your village location in your profile to use 'near me'.",
+  "alertMeButton": "Alert me when price goes above/below…",
+  "alertMeTooltip": "Price alert for this mandi",
+  "prefPriceAlerts": "Price alerts",
+  "prefPriceAlertsDesc": "When one of your price alerts matches.",
+  "prefDigest": "Best mandi today",
+  "prefDigestDesc": "Each evening: best price within 100 km compared with your nearest mandi.",
+  "prefForecast": "Sell-or-wait estimates",
+  "prefForecastDesc": "Only when waiting may help, for your crops within 100 km. Estimates, not promises.",
+  "prefPooling": "Truck pooling",
+  "prefPoolingDesc": "Trip requests, replies and cancelled trips.",
+  "prefPayments": "Payment reminders",
+  "prefPaymentsDesc": "A day before the due date, then every 3 days while overdue.",
+  "prefOffNote": "A type that is off still goes to your inbox, without a sound.",
+  "quietHours": "Quiet hours",
+  "quietHoursDesc": "Price, estimate and best-mandi messages wait in the inbox. Pooling and payments still ring.",
+  "quietFrom": "From",
+  "quietTo": "To",
+  "pushBlocked": "Notifications are off for MandiMitra on this phone. Turn them on in phone Settings > Apps > MandiMitra > Notifications.",
+  "pushAllow": "Allow notifications",
+  "settingsAlerts": "Price alerts & inbox",
+  "channelPriceAlerts": "Price alerts",
+  "channelPriceAlertsDesc": "Your price alerts",
+  "channelPooling": "Pooling",
+  "channelPoolingDesc": "Trip requests and replies",
+  "channelPayments": "Payments",
+  "channelPaymentsDesc": "Payment due reminders",
+  "channelForecastDigest": "Forecast & digest",
+  "channelForecastDigestDesc": "Sell-or-wait estimates and best mandi today",
+  "notifPriceAlertTitle": "{crop} price alert",
+  "@notifPriceAlertTitle": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPriceAbove": "{mandi}: {crop} {price}/q — at or above your {threshold}.",
+  "@notifPriceAbove": {
+    "placeholders": {
+      "mandi": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "threshold": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPriceBelow": "{mandi}: {crop} {price}/q — at or below your {threshold}.",
+  "@notifPriceBelow": {
+    "placeholders": {
+      "mandi": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "threshold": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPriceChangeTitle": "{crop} price change",
+  "@notifPriceChangeTitle": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPriceUp": "{mandi}: {crop} {price}/q, up {pct}% from {prev}.",
+  "@notifPriceUp": {
+    "placeholders": {
+      "mandi": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      },
+      "prev": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPriceDown": "{mandi}: {crop} {price}/q, down {pct}% from {prev}.",
+  "@notifPriceDown": {
+    "placeholders": {
+      "mandi": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      },
+      "prev": {
+        "type": "String"
+      }
+    }
+  },
+  "notifMoreMandis": "(+{count} more mandis)",
+  "@notifMoreMandis": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifSummaryTitle": "More price alerts",
+  "notifSummaryBody": "{count} more alerts matched today.",
+  "@notifSummaryBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifDigestTitle": "Best mandis today (within 100 km)",
+  "notifDigestLine": "{crop}: {best} {price} ({km} km); nearest {nearest} {nprice} ({nkm} km)",
+  "@notifDigestLine": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "best": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "km": {
+        "type": "String"
+      },
+      "nearest": {
+        "type": "String"
+      },
+      "nprice": {
+        "type": "String"
+      },
+      "nkm": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDigestSame": "{crop}: nearest mandi {best} is best, {price} ({km} km)",
+  "@notifDigestSame": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "best": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDigestNote": "After a rough transport cost estimate.",
+  "notifForecastTitle": "Waiting may help (estimate)",
+  "notifForecastBody": "{crop} at {mandi}: price may be {low}–{high} in {days} days (estimate; today {today}). Not a guarantee.",
+  "@notifForecastBody": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "mandi": {
+        "type": "String"
+      },
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      },
+      "today": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPayDueTitle": "Payment due tomorrow",
+  "notifPayDueTrader": "{trader} owes you {amount} for {crop} (due {date}).",
+  "@notifPayDueTrader": {
+    "placeholders": {
+      "trader": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPayDueNoTrader": "You are owed {amount} for {crop} (due {date}).",
+  "@notifPayDueNoTrader": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPayOverdueTitle": "Payment overdue",
+  "notifPayOverdueBody": "{amount} for {crop} is {days} days overdue (due {date}).",
+  "@notifPayOverdueBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifTripRequestTitle": "New pooling request",
+  "notifTripRequestBody": "{name} wants to send {qty} q to {mandi} on {date}.",
+  "@notifTripRequestBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "qty": {
+        "type": "String"
+      },
+      "mandi": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifAcceptedTitle": "Request accepted",
+  "notifAcceptedBody": "{owner} will take your {qty} q to {mandi} on {date}.",
+  "@notifAcceptedBody": {
+    "placeholders": {
+      "owner": {
+        "type": "String"
+      },
+      "qty": {
+        "type": "String"
+      },
+      "mandi": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifRejectedTitle": "Request declined",
+  "notifRejectedBody": "{owner} can't take your load to {mandi} on {date}.",
+  "@notifRejectedBody": {
+    "placeholders": {
+      "owner": {
+        "type": "String"
+      },
+      "mandi": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifCancelledTitle": "Trip cancelled",
+  "notifCancelledBody": "{owner} cancelled the trip to {mandi} on {date}.",
+  "@notifCancelledBody": {
+    "placeholders": {
+      "owner": {
+        "type": "String"
+      },
+      "mandi": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifAFarmer": "A farmer",
+  "notifTripOwner": "The trip owner",
+  "notifUpdate": "New update"
 }

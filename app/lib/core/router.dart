@@ -2,6 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/alerts/alerts_screen.dart';
+import '../features/alerts/notification_prefs_screen.dart';
+import '../features/alerts/rule_form_screen.dart';
 import '../features/auth/login_screen.dart';
 import '../features/auth/session.dart';
 import '../features/compare/compare_page.dart';
@@ -33,6 +36,9 @@ abstract class Routes {
   static const editProfile = '/settings/profile';
   static const checkOffer = '/check-offer';
   static const sale = '/sale';
+  static const alerts = '/alerts';
+  static const alertRule = '/alerts/rule';
+  static const alertPrefs = '/alerts/prefs';
 }
 
 const _entryRoutes = {Routes.splash, Routes.login, Routes.setup};
@@ -82,6 +88,20 @@ final routerProvider = Provider<GoRouter>((ref) {
         ],
       ),
       GoRoute(
+        path: Routes.alerts,
+        builder: (_, s) => AlertsScreen(
+          key: ValueKey(s.uri.queryParameters['tab']),
+          tab: s.uri.queryParameters['tab'] == 'rules' ? AlertsTab.rules : AlertsTab.inbox,
+        ),
+        routes: [
+          GoRoute(
+            path: 'rule',
+            builder: (_, s) => RuleFormScreen(args: s.extra is RuleFormArgs ? s.extra as RuleFormArgs : const RuleFormArgs()),
+          ),
+          GoRoute(path: 'prefs', builder: (_, _) => const NotificationPrefsScreen()),
+        ],
+      ),
+      GoRoute(
         path: Routes.checkOffer,
         builder: (_, s) => CheckOfferScreen(args: s.extra is CheckOfferArgs ? s.extra as CheckOfferArgs : null),
       ),
@@ -102,9 +122,13 @@ final routerProvider = Provider<GoRouter>((ref) {
               routes: [
                 GoRoute(
                   path: 'mandi/:id',
+                  // query parameters: deep links from notifications (crop, variety, forecast=1)
                   builder: (_, s) => MandiDetailScreen(
                     mandiId: int.parse(s.pathParameters['id']!),
                     args: s.extra is MandiDetailArgs ? s.extra as MandiDetailArgs : null,
+                    initialCrop: s.uri.queryParameters['crop'],
+                    initialVariety: s.uri.queryParameters['variety'],
+                    focusForecast: s.uri.queryParameters['forecast'] == '1',
                   ),
                 ),
               ],

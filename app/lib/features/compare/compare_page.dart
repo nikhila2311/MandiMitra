@@ -7,6 +7,8 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/crops.dart';
 import '../../core/errors.dart';
 import '../../core/router.dart';
+import '../mandi_status/status_providers.dart' show MandiIds;
+import '../mandi_status/status_widgets.dart' show LiveStatusBadge;
 import '../../l10n/app_localizations.dart';
 import '../auth/session.dart';
 import '../forecast/forecast_card.dart';
@@ -21,6 +23,7 @@ import '../prices/price_widgets.dart';
 import '../profile/location_service.dart';
 import 'compare_logic.dart';
 import 'compare_providers.dart';
+import '../voice/voice_sheet.dart' show VoiceMicButton;
 
 /// "₹4,83,000" / "−₹34,000".
 String rupeesSigned(int v) => v < 0 ? '−${formatRupees(-v)}' : formatRupees(v);
@@ -62,6 +65,7 @@ class ComparePage extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(l.compareTitle)),
+      floatingActionButton: const VoiceMicButton(),
       body: Column(
         children: [
           Expanded(
@@ -69,7 +73,7 @@ class ComparePage extends ConsumerWidget {
               onRefresh: refresh,
               child: ListView(
                 key: const Key('compare-list'),
-                padding: const EdgeInsets.only(bottom: 16),
+                padding: const EdgeInsets.only(bottom: 96), // room for the mic button
                 children: [
                   ChipRow<String>(
                     keyPrefix: 'crop',
@@ -408,6 +412,7 @@ class _Results extends ConsumerWidget {
       quotes: quotes,
     );
     final best = cmp.best, nearest = cmp.nearest;
+    final among = MandiIds(cmp.ranked.map((r) => r.candidate.mandiId));
 
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       CachedBanner(data.value!),
@@ -436,7 +441,7 @@ class _Results extends ConsumerWidget {
         ),
       for (final (i, r) in cmp.ranked.indexed)
         ResultCard(key: Key('result-${r.candidate.mandiId}'), rank: i + 1, result: r, quantityQ: q,
-            crop: crop, origin: o, transport: transport),
+            crop: crop, origin: o, transport: transport, among: among),
       if (cmp.noPrice.isNotEmpty) _NoRecentList(cmp.noPrice),
       if (best != null)
         Padding(
@@ -513,8 +518,11 @@ class _NoRecentList extends StatelessWidget {
 /// One ranked mandi: net big, difference vs nearest, tap for the full breakdown.
 class ResultCard extends ConsumerStatefulWidget {
   const ResultCard({super.key, required this.rank, required this.result, required this.quantityQ,
-      required this.crop, required this.origin, required this.transport});
+      required this.crop, required this.origin, required this.transport, this.among});
   final int rank;
+
+  /// every mandi on the result list (one live-status call); null = no status chip
+  final MandiIds? among;
   final CompareResult result;
   final double quantityQ;
   final String crop;
@@ -576,6 +584,7 @@ class _ResultCardState extends ConsumerState<ResultCard> {
                 ]),
               ),
             ]),
+            if (widget.among != null) LiveStatusBadge(mandiId: id, among: widget.among!),
             const SizedBox(height: 6),
             VarietyGrade(c.variety, c.grade, size: 16),
             Wrap(spacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [

@@ -39,6 +39,7 @@ class NotificationPrefsScreen extends ConsumerWidget {
       (PrefKind.forecastAlerts, l.prefForecast, l.prefForecastDesc),
       (PrefKind.pooling, l.prefPooling, l.prefPoolingDesc),
       (PrefKind.payments, l.prefPayments, l.prefPaymentsDesc),
+      (PrefKind.mandiBusy, l.prefMandiBusy, l.prefMandiBusyDesc),
     ];
     return Scaffold(
       appBar: AppBar(title: Text(l.notifSettingsTitle)),

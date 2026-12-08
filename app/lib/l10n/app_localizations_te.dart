@@ -1781,7 +1781,7 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get quietHoursDesc =>
-      'ధర, అంచనా, మంచి మండీ సందేశాలు ఇన్‌బాక్స్‌లో ఉంటాయి. రవాణా, చెల్లింపులు మాత్రం వస్తాయి.';
+      'ధర, అంచనా, మంచి మండీ, మండీ రద్దీ సందేశాలు ఇన్‌బాక్స్‌లో ఉంటాయి. రవాణా, చెల్లింపులు మాత్రం వస్తాయి.';
 
   @override
   String get quietFrom => 'నుండి';
@@ -2018,4 +2018,739 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get chartGradeMixed =>
       'గ్రేడ్: FAQ ఉన్న రోజు FAQ, లేకపోతే గ్రేడ్‌ల మధ్యస్థ ధర';
+
+  @override
+  String get statusTitle => 'ప్రస్తుత పరిస్థితి';
+
+  @override
+  String get crowdLow => 'తక్కువ రద్దీ';
+
+  @override
+  String get crowdMedium => 'మోస్తరు రద్దీ';
+
+  @override
+  String get crowdHigh => 'ఎక్కువ రద్దీ';
+
+  @override
+  String get crowdVeryHigh => 'చాలా ఎక్కువ రద్దీ';
+
+  @override
+  String get crowdChoiceLow => 'తక్కువ';
+
+  @override
+  String get crowdChoiceMedium => 'మోస్తరు';
+
+  @override
+  String get crowdChoiceHigh => 'ఎక్కువ';
+
+  @override
+  String get crowdChoiceVeryHigh => 'చాలా ఎక్కువ';
+
+  @override
+  String get badgeLow => 'రద్దీ లేదు';
+
+  @override
+  String get badgeMedium => 'కొంత రద్దీ';
+
+  @override
+  String get badgeHigh => 'రద్దీ';
+
+  @override
+  String get badgeVeryHigh => 'చాలా రద్దీ';
+
+  @override
+  String waitHM(int h, int m) {
+    return '$h గం $m ని';
+  }
+
+  @override
+  String waitH(int h) {
+    return '$h గం';
+  }
+
+  @override
+  String waitM(int m) {
+    return '$m ని';
+  }
+
+  @override
+  String get agoJustNow => 'ఇప్పుడే';
+
+  @override
+  String agoText(String time) {
+    return '$time క్రితం';
+  }
+
+  @override
+  String statusWait(String wait) {
+    return 'దించడానికి సుమారు $wait వేచి ఉండాలి';
+  }
+
+  @override
+  String statusVehicles(int n) {
+    return '~$n వాహనాలు వేచి ఉన్నాయి';
+  }
+
+  @override
+  String statusBuyers(int n) {
+    return 'కొనుగోలుదారులు: $n';
+  }
+
+  @override
+  String get statusOpen => 'మార్కెట్ తెరిచి ఉంది';
+
+  @override
+  String get statusClosed => 'మార్కెట్ మూసి ఉంది';
+
+  @override
+  String statusBasedOn(int count, String ago) {
+    return '$count నివేదికల ఆధారంగా · తాజాది $ago';
+  }
+
+  @override
+  String get statusNoReports => 'గత 4 గంటల్లో నివేదికలు లేవు';
+
+  @override
+  String get statusNoReportsHint =>
+      'మీరు ఈ మండీలో ఉన్నారా? ఇక్కడ ఎలా ఉందో ఇతరులకు చెప్పండి.';
+
+  @override
+  String get statusFromFarmers =>
+      'మండీలోని రైతులు చెప్పినది. సరిగ్గా ఉండకపోవచ్చు.';
+
+  @override
+  String statusOfflineAt(String time) {
+    return 'చివరిగా $timeకి లోడ్ అయింది (ఆఫ్‌లైన్)';
+  }
+
+  @override
+  String get statusLoadFailed => 'ప్రస్తుత పరిస్థితి లోడ్ కాలేదు.';
+
+  @override
+  String get reportNowButton => 'ఇప్పుడు ఎలా ఉందో చెప్పండి';
+
+  @override
+  String get reportFormTitle => 'ఇప్పుడు ఎలా ఉంది?';
+
+  @override
+  String get reportCrowdQ => 'రద్దీ ఎంత ఉంది?';
+
+  @override
+  String get reportWaitQ => 'దించడానికి వేచి ఉండే సమయం';
+
+  @override
+  String get reportVehiclesQ => 'వేచి ఉన్న వాహనాలు';
+
+  @override
+  String get reportBuyersQ => 'ఇప్పుడు కొంటున్న వ్యాపారులు';
+
+  @override
+  String get reportOpenQ => 'మార్కెట్ తెరిచి ఉందా?';
+
+  @override
+  String get reportOpenYes => 'తెరిచి ఉంది';
+
+  @override
+  String get reportOpenNo => 'మూసి ఉంది';
+
+  @override
+  String get notSure => 'తెలియదు';
+
+  @override
+  String get reportNoteLabel => 'చిన్న మాట (ఐచ్ఛికం)';
+
+  @override
+  String get reportNoteHint => 'ఉదా: గేట్ 2 దగ్గర త్వరగా అవుతోంది';
+
+  @override
+  String get reportSend => 'నివేదిక పంపండి';
+
+  @override
+  String get reportNeedCrowd => 'రద్దీ ఎంత ఉందో ఎంచుకోండి.';
+
+  @override
+  String get reportNoteTooLong => 'చిన్న మాట 140 అక్షరాల లోపు ఉండాలి.';
+
+  @override
+  String get reportCheckingLocation => 'మీరు మండీలో ఉన్నారో చూస్తున్నాం…';
+
+  @override
+  String get reportSent => 'ధన్యవాదాలు! మీ నివేదిక అందరికీ కనిపిస్తుంది.';
+
+  @override
+  String get reportPrivacy =>
+      'ఇతరులకు విలువలు, సమయం మాత్రమే కనిపిస్తాయి — మీ పేరు లేదా లొకేషన్ కాదు.';
+
+  @override
+  String get reportOnlyAtMandi =>
+      'మీరు మండీలో (2 కి.మీ. లోపల) ఉన్నప్పుడే నివేదిక పంపగలరు.';
+
+  @override
+  String errTooFar(String km) {
+    return 'మీరు సుమారు $km కి.మీ. దూరంలో ఉన్నారు. మీరు మండీలో (2 కి.మీ. లోపల) ఉన్నప్పుడే నివేదిక పంపగలరు.';
+  }
+
+  @override
+  String errTooSoon(int min) {
+    return 'మీరు ఇక్కడ కొద్దిసేపటి క్రితమే నివేదిక పంపారు. $min నిమిషాల తర్వాత మళ్లీ పంపవచ్చు.';
+  }
+
+  @override
+  String get errDailyLimit =>
+      'ఈరోజు మీరు 10 నివేదికలు పంపారు, అదే గరిష్ఠం. రేపు మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get errMandiUnverified =>
+      'ఈ మండీ లొకేషన్ ఇంకా నిర్ధారణ కాలేదు, అందుకే ఇక్కడ నివేదికలు పంపలేరు.';
+
+  @override
+  String get errLocationDenied =>
+      'మీరు మండీలో ఉన్నారో చూడటానికి లొకేషన్ అనుమతి ఇవ్వండి.';
+
+  @override
+  String get errLocationOff => 'లొకేషన్ (GPS) ఆన్ చేసి మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get errLocationFailed =>
+      'మీ లొకేషన్ దొరకలేదు. బయటకు వచ్చి మళ్లీ ప్రయత్నించండి.';
+
+  @override
+  String get errOfflineReport =>
+      'మీరు ఆఫ్‌లైన్‌లో ఉన్నారు. నివేదికను తర్వాత పంపడానికి దాచలేం — అప్పటికి అది పాతబడుతుంది. ఇంటర్నెట్ ఉన్నప్పుడు పంపండి.';
+
+  @override
+  String get errOfflinePost =>
+      'మీరు ఆఫ్‌లైన్‌లో ఉన్నారు. సూచనలు, ఓట్లు ఇంటర్నెట్ ఉన్నప్పుడే పంపగలరు.';
+
+  @override
+  String get errBadWords =>
+      'దయచేసి మర్యాదగా రాయండి — కొన్ని పదాలు అనుమతించబడవు.';
+
+  @override
+  String get errPostLimit => 'రోజుకు 3 సూచనలు మాత్రమే రాయగలరు.';
+
+  @override
+  String get errOwnReport => 'మీ సొంత నివేదికకు ఓటు వేయలేరు.';
+
+  @override
+  String get errOwnPost => 'మీ సొంత సూచనను ఫిర్యాదు చేయలేరు.';
+
+  @override
+  String get errReportExpired => 'ఈ నివేదిక పాతది, ఓటు వేయలేరు.';
+
+  @override
+  String get errRemoved => 'ఇది తీసివేయబడింది.';
+
+  @override
+  String recentReportsTitle(int count) {
+    return 'ఇటీవలి నివేదికలు ($count)';
+  }
+
+  @override
+  String reportWaitShort(String wait) {
+    return '$wait నిరీక్షణ';
+  }
+
+  @override
+  String reportVehiclesShort(int n) {
+    return '$n వాహనాలు';
+  }
+
+  @override
+  String reportBuyersShort(int n) {
+    return '$n వ్యాపారులు';
+  }
+
+  @override
+  String get stillRight => 'ఇంకా ఇలాగే ఉందా?';
+
+  @override
+  String get voteYes => 'అవును, ఇలాగే ఉంది';
+
+  @override
+  String get voteNo => 'లేదు, మారింది';
+
+  @override
+  String get voteNearOnly =>
+      'మీరు మండీలో (2 కి.మీ. లోపల) ఉన్నప్పుడు \"ఇంకా ఇలాగే ఉందా?\"కి జవాబు ఇవ్వగలరు.';
+
+  @override
+  String get voteNeedLocation =>
+      '\"ఇంకా ఇలాగే ఉందా?\"కి జవాబు ఇవ్వడానికి లొకేషన్ ఆన్ చేయండి.';
+
+  @override
+  String get voteCheckLocation => 'నా లొకేషన్ చూడండి';
+
+  @override
+  String get ownReportTag => 'మీ నివేదిక';
+
+  @override
+  String get voteThanks =>
+      'ధన్యవాదాలు! ఇది ఇతరులకు నివేదికలను నమ్మడానికి సహాయపడుతుంది.';
+
+  @override
+  String get postsTitle => 'రైతుల సూచనలు';
+
+  @override
+  String get postsEmpty =>
+      'ఇంకా సూచనలు లేవు. ఈ మండీ గురించి ఉపయోగపడేది చెప్పండి.';
+
+  @override
+  String get writeTip => 'సూచన రాయండి';
+
+  @override
+  String get tipLabel => 'మీ సూచన';
+
+  @override
+  String get tipHint => 'ఉదా: వ్యాపారులు మధ్యాహ్నం 2కి వెళ్లిపోతారు';
+
+  @override
+  String get tipTooShort => 'కనీసం 5 అక్షరాలు రాయండి.';
+
+  @override
+  String get tipCropLabel => 'పంట (ఐచ్ఛికం)';
+
+  @override
+  String get tipAnyCrop => 'ఏ పంట అయినా';
+
+  @override
+  String get tipPost => 'పోస్ట్ చేయండి';
+
+  @override
+  String get tipPosted => 'సూచన పోస్ట్ అయింది. ధన్యవాదాలు!';
+
+  @override
+  String get tipRules =>
+      'మర్యాదగా రాయండి. రోజుకు 3 సూచనలు. 3 మంది రైతులు ఫిర్యాదు చేసిన సూచనలు దాచబడతాయి.';
+
+  @override
+  String get tipMenu => 'మరిన్ని ఎంపికలు';
+
+  @override
+  String get flagTip => 'ఈ సూచనపై ఫిర్యాదు';
+
+  @override
+  String get flagWhy => 'ఇందులో తప్పు ఏమిటి?';
+
+  @override
+  String get flagWrongInfo => 'తప్పు సమాచారం';
+
+  @override
+  String get flagAbusive => 'దూషణ';
+
+  @override
+  String get flagSpam => 'అనవసర ప్రచారం';
+
+  @override
+  String get flagOther => 'ఇతరం';
+
+  @override
+  String get flagDone =>
+      'ధన్యవాదాలు. 3 మంది రైతులు ఫిర్యాదు చేసిన సూచనలు దాచబడతాయి.';
+
+  @override
+  String get flagHidden => 'ధన్యవాదాలు. ఈ సూచన ఇప్పుడు దాచబడింది.';
+
+  @override
+  String get flaggedByYou => 'మీరు దీనిపై ఫిర్యాదు చేశారు';
+
+  @override
+  String get yourTip => 'మీ సూచన';
+
+  @override
+  String get deleteTip => 'నా సూచన తొలగించండి';
+
+  @override
+  String get deleteTipConfirm => 'ఈ సూచన తొలగించాలా?';
+
+  @override
+  String get tipDeleted => 'సూచన తొలగించబడింది.';
+
+  @override
+  String statusBadge(String word, String wait, String ago) {
+    return '$word · ~$wait నిరీక్షణ · $ago';
+  }
+
+  @override
+  String statusBadgeNoWait(String word, String ago) {
+    return '$word · $ago';
+  }
+
+  @override
+  String notifMandiBusyTitle(String mandi) {
+    return '$mandi మండీలో రద్దీ';
+  }
+
+  @override
+  String notifMandiBusyBody(String wait, String vehicles, String date) {
+    return 'ఇప్పుడు దించడానికి సుమారు $wait వేచి ఉండాలి$vehicles. మీ ట్రిప్ $dateన. రైతుల నివేదికల ఆధారంగా.';
+  }
+
+  @override
+  String notifVehiclesPart(int n) {
+    return ' (~$n వాహనాలు)';
+  }
+
+  @override
+  String get prefMandiBusy => 'నా ట్రిప్ రోజున మండీ రద్దీ';
+
+  @override
+  String get prefMandiBusyDesc =>
+      'ఈరోజు లేదా రేపు మీ ట్రిప్ ఉన్న మండీలో దించడానికి ఎక్కువ సమయం (2 గంటలు లేదా ఎక్కువ) పడుతుందని రైతులు చెప్పినప్పుడు.';
+
+  @override
+  String get channelMandiStatus => 'మండీ రద్దీ';
+
+  @override
+  String get channelMandiStatusDesc => 'మీ ట్రిప్ మండీలో ఎక్కువ నిరీక్షణ';
+
+  @override
+  String get tripMandiStatusTitle => 'ఇప్పుడు మండీలో';
+
+  @override
+  String get vaTitle => 'మాట్లాడి అడగండి';
+
+  @override
+  String get vaListening => 'వింటున్నాను… ఇప్పుడు మాట్లాడండి';
+
+  @override
+  String get vaTapMic => 'మైక్ నొక్కి మీ ప్రశ్న అడగండి';
+
+  @override
+  String get vaExample =>
+      'ఉదాహరణ: \"50 క్వింటాళ్ళ మిర్చి ఎక్కడ అమ్మితే ఎక్కువ లాభం?\"';
+
+  @override
+  String get vaTypeInstead => 'టైప్ చేయండి';
+
+  @override
+  String get vaTypeHint => 'మీ ప్రశ్న టైప్ చేయండి';
+
+  @override
+  String get vaSend => 'అడుగు';
+
+  @override
+  String get vaHeard => 'మీరు అన్నది';
+
+  @override
+  String get vaUnderstood => 'అర్థమైంది';
+
+  @override
+  String get vaEditHint => 'మార్చడానికి చిప్ నొక్కండి';
+
+  @override
+  String get vaThinking => 'ఆలోచిస్తున్నాను…';
+
+  @override
+  String get vaOpenDetails => 'వివరాలు చూడండి';
+
+  @override
+  String get vaStop => 'ఆపు';
+
+  @override
+  String get vaReplay => 'మళ్ళీ వినండి';
+
+  @override
+  String get vaAskAgainButton => 'మళ్ళీ అడగండి';
+
+  @override
+  String get vaSpeechLanguage => 'మాట్లాడే భాష';
+
+  @override
+  String vaChipQty(String qty) {
+    return '$qty క్వింటాళ్ళు';
+  }
+
+  @override
+  String vaChipOffer(String price) {
+    return 'ఆఫర్ $price';
+  }
+
+  @override
+  String vaChipDays(int days) {
+    return '$days రోజులు';
+  }
+
+  @override
+  String get vaEditQuantity => 'పరిమాణం (క్వింటాళ్ళు)';
+
+  @override
+  String get vaEditOffer => 'వ్యాపారి ఆఫర్ (క్వింటాల్‌కు ₹)';
+
+  @override
+  String get vaEditMandi => 'మండి పేరు';
+
+  @override
+  String get vaOk => 'సరే';
+
+  @override
+  String get vaCancel => 'రద్దు';
+
+  @override
+  String get vaIntentWhere => 'ఎక్కడ అమ్మాలి';
+
+  @override
+  String get vaIntentPrice => 'ధర';
+
+  @override
+  String get vaIntentOffer => 'ఆఫర్ చెక్';
+
+  @override
+  String get vaIntentWait => 'అమ్మాలా ఆగాలా';
+
+  @override
+  String get vaIntentDues => 'నా బాకీలు';
+
+  @override
+  String get vaIntentOpen => 'స్క్రీన్ తెరువు';
+
+  @override
+  String get vaIntentHelp => 'సహాయం';
+
+  @override
+  String get vaIntentUnknown => 'అర్థం కాలేదు';
+
+  @override
+  String get vaAskCrop => 'ఏ పంట?';
+
+  @override
+  String get vaAskQuantity => 'ఎన్ని క్వింటాళ్ళు?';
+
+  @override
+  String get vaAskOffer => 'వ్యాపారి క్వింటాల్‌కు ఎంత ఇస్తున్నారు?';
+
+  @override
+  String get vaAskAgain => 'క్షమించండి, అర్థం కాలేదు. దయచేసి మళ్ళీ చెప్పండి.';
+
+  @override
+  String get vaGiveUp => 'అన్ని వివరాలు అందలేదు. స్క్రీన్ తెరిచి నింపండి.';
+
+  @override
+  String vaWhere(
+    String qty,
+    String crop,
+    String variety,
+    String mandi,
+    String net,
+    String more,
+    String nearest,
+  ) {
+    return '$qty క్వింటాళ్ళ $crop ($variety రకం) $mandi మార్కెట్‌లో అమ్మితే ఎక్కువ లాభం. ఖర్చులు పోను సుమారు $net చేతికి వస్తాయి. దగ్గరలోని $nearest మార్కెట్ కంటే $more ఎక్కువ.';
+  }
+
+  @override
+  String vaWhereNearest(
+    String qty,
+    String crop,
+    String variety,
+    String mandi,
+    String net,
+  ) {
+    return '$qty క్వింటాళ్ళ $crop ($variety రకం) మీ దగ్గరలోని $mandi మార్కెట్‌లో అమ్మడమే మంచిది. ఖర్చులు పోను సుమారు $net చేతికి వస్తాయి.';
+  }
+
+  @override
+  String vaWhereNone(String crop) {
+    return 'మీరు ఎంచుకున్న దూరంలో $cropకి ఈ మధ్య ధరలు లేవు.';
+  }
+
+  @override
+  String get vaNeedLocation =>
+      'మార్కెట్లను పోల్చడానికి మీ ఊరు తెలియాలి. సెట్టింగ్స్‌లో మీ ఊరు పెట్టండి.';
+
+  @override
+  String get vaNoTransport =>
+      'మీ రవాణా ఎంపిక పూర్తి కాలేదు. Compare తెరిచి సెట్ చేయండి.';
+
+  @override
+  String vaPrice(
+    String crop,
+    String variety,
+    String mandi,
+    String price,
+    String when,
+  ) {
+    return '$mandi మార్కెట్‌లో $crop ($variety రకం) $when ధర క్వింటాలుకు $price.';
+  }
+
+  @override
+  String get vaNearestNote => '(ఈ మధ్య ధర ఉన్న దగ్గరి మార్కెట్)';
+
+  @override
+  String vaMandiNotFound(String name) {
+    return '\"$name\" అనే మార్కెట్ దొరకలేదు.';
+  }
+
+  @override
+  String vaNoPrice(String crop, String mandi) {
+    return '$mandi మార్కెట్‌లో $cropకి ఈ మధ్య ధర లేదు.';
+  }
+
+  @override
+  String vaNoPriceNear(String crop) {
+    return 'మీ దగ్గరలో $cropకి ఈ మధ్య ధర లేదు.';
+  }
+
+  @override
+  String get vaWhenToday => 'ఈ రోజు';
+
+  @override
+  String get vaWhenYesterday => 'నిన్నటి';
+
+  @override
+  String vaOffer(
+    String offer,
+    String mandi,
+    String verdict,
+    String modal,
+    String when,
+  ) {
+    return '$mandi మార్కెట్‌లో వ్యాపారి ఇస్తున్న $offer ధర $verdict. అక్కడ $when ధర క్వింటాలుకు $modal.';
+  }
+
+  @override
+  String vaOfferLess(String diff) {
+    return 'అంటే క్వింటాలుకు $diff తక్కువ.';
+  }
+
+  @override
+  String vaOfferMore(String diff) {
+    return 'అంటే క్వింటాలుకు $diff ఎక్కువ.';
+  }
+
+  @override
+  String vaOfferTotalLess(String qty, String total) {
+    return '$qty క్వింటాళ్ళకు మొత్తం $total తక్కువ వస్తుంది.';
+  }
+
+  @override
+  String vaOfferTotalMore(String qty, String total) {
+    return '$qty క్వింటాళ్ళకు మొత్తం $total ఎక్కువ వస్తుంది.';
+  }
+
+  @override
+  String vaOfferNoRef(String crop, String mandi) {
+    return '$mandi మార్కెట్‌లో $cropకి ఈ మధ్య ధర లేదు, కాబట్టి ఆఫర్‌ను పోల్చలేను.';
+  }
+
+  @override
+  String vaWait(String crop, String mandi, String headline) {
+    return '$mandi మార్కెట్‌లో $crop: $headline';
+  }
+
+  @override
+  String vaDues(String total, int count, int overdue) {
+    String _temp0 = intl.Intl.pluralLogic(
+      overdue,
+      locale: localeName,
+      other: 'వాటిలో $overdue గడువు దాటాయి.',
+      one: 'వాటిలో ఒకటి గడువు దాటింది.',
+      zero: 'గడువు దాటినవి ఏమీ లేవు.',
+    );
+    return 'ఈ సీజన్‌లో మీకు ఇంకా $total రావాలి ($count అమ్మకాలు). $_temp0';
+  }
+
+  @override
+  String get vaDuesNone => 'ఈ సీజన్‌లో మీకు రావాల్సిన బాకీలు ఏమీ లేవు.';
+
+  @override
+  String get vaHelp =>
+      'మీరు అడగవచ్చు: ఎక్కడ అమ్మాలి (\"50 క్వింటాళ్ళ మిర్చి ఎక్కడ అమ్మితే లాభం?\"), మండిలో ధర, వ్యాపారి ఆఫర్ సరైనదా, ఇప్పుడు అమ్మాలా ఆగాలా, మీ బాకీలు.';
+
+  @override
+  String vaOpening(String screen) {
+    return '$screen తెరుస్తున్నాను.';
+  }
+
+  @override
+  String get vaDisclaimerEstimate =>
+      'ఇది అంచనా మాత్రమే. అమ్మే ముందు మార్కెట్‌లో ఒకసారి చూసుకోండి.';
+
+  @override
+  String get vaOfflineData => 'ఆఫ్‌లైన్: సేవ్ చేసిన డేటా వాడుతున్నాం.';
+
+  @override
+  String get vaOfflineSpeech =>
+      'ఆఫ్‌లైన్‌లో మాట్లాడి అడగడం పనిచేయకపోవచ్చు. ప్రశ్న టైప్ చేయండి.';
+
+  @override
+  String get vaMicExplain =>
+      'మీరు అడిగేటప్పుడు మాత్రమే మైక్ వాడతాం. మీరు చెప్పిన మాటలు టెక్స్ట్‌గా మాత్రమే ప్రశ్న అర్థం చేసుకోవడానికి పంపుతాం.';
+
+  @override
+  String get vaAllowMic => 'మైక్ అనుమతించు';
+
+  @override
+  String get vaMicDenied =>
+      'మైక్రోఫోన్ అనుమతి లేదు. టైప్ చేయవచ్చు, లేదా ఫోన్ సెట్టింగ్స్‌లో మైక్ అనుమతించండి.';
+
+  @override
+  String get vaSttUnavailable =>
+      'ఈ ఫోన్‌లో మాట గుర్తింపు అందుబాటులో లేదు. దయచేసి టైప్ చేయండి.';
+
+  @override
+  String get vaNoSpeech =>
+      'ఏమీ వినిపించలేదు. మళ్ళీ మైక్ నొక్కండి, లేదా టైప్ చేయండి.';
+
+  @override
+  String get vaTtsMissing =>
+      'ఈ ఫోన్‌లో తెలుగు వాయిస్ లేదు, అందుకే జవాబు రాసి చూపిస్తున్నాం. వినడానికి Google Speech Services లో తెలుగు జోడించండి.';
+
+  @override
+  String get vaError => 'ఏదో పొరపాటు జరిగింది. మళ్ళీ ప్రయత్నించండి.';
+
+  @override
+  String get vaAnswerIn => 'జవాబు భాష';
+
+  @override
+  String get vaAnswerAuto => 'మీరు అడిగిన భాషలోనే';
+
+  @override
+  String get vaTtsOpenSettings => 'తెలుగు వాయిస్ జోడించండి';
+
+  @override
+  String vaWaitGainPerQ(Object mandi, Object crop, Object amount, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days రోజులు',
+      one: 'రేపటి వరకు',
+    );
+    return '$mandi మార్కెట్‌లో $crop: $_temp0 ఆగితే క్వింటాలుకు సుమారు $amount ఎక్కువ రావచ్చు (ఖచ్చితం కాదు).';
+  }
+
+  @override
+  String vaWaitGainTotal(
+    Object mandi,
+    Object crop,
+    Object amount,
+    Object qty,
+    int days,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days రోజులు',
+      one: 'రేపటి వరకు',
+    );
+    return '$mandi మార్కెట్‌లో $crop: $_temp0 ఆగితే $qty క్వింటాళ్ళకు నిల్వ ఖర్చులు పోను సుమారు $amount ఎక్కువ రావచ్చు (ఖచ్చితం కాదు).';
+  }
+
+  @override
+  String get vaWhenDayBefore => 'మొన్నటి';
+
+  @override
+  String vaWhenOnDate(int day, String date) {
+    return '$dayవ తేదీ';
+  }
+
+  @override
+  String vaWaitRange(Object mandi, Object crop) {
+    return '$mandi మార్కెట్‌లో $crop: ధర పెరుగుతుందా తగ్గుతుందా స్పష్టంగా చెప్పలేం.';
+  }
+
+  @override
+  String vaWaitRangeAsked(int days) {
+    return '$days రోజులకు ధర పెరుగుతుందా తగ్గుతుందా స్పష్టంగా చెప్పలేం.';
+  }
 }

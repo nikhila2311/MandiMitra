@@ -29,9 +29,12 @@ DateTime dateOnly(DateTime d) => DateTime(d.year, d.month, d.day);
 
 class Mandi {
   const Mandi({required this.id, required this.name, required this.district, required this.state,
-      this.lat, this.lng, this.geocodeStatus});
+      this.lat, this.lng, this.geocodeStatus, this.nameTe});
   final int id;
   final String name, district, state;
+
+  /// Telugu-script name (mandis.name_te, migration 014); null = use [name].
+  final String? nameTe;
   final double? lat, lng;
   final String? geocodeStatus;
 
@@ -47,11 +50,12 @@ class Mandi {
         lat: _dn(j['lat']),
         lng: _dn(j['lng']),
         geocodeStatus: j['geocode_status'] as String?,
+        nameTe: j['name_te'] as String?,
       );
 
   Map<String, dynamic> toJson() => {
         'id': id, 'name': name, 'district': district, 'state': state,
-        'lat': lat, 'lng': lng, 'geocode_status': geocodeStatus,
+        'lat': lat, 'lng': lng, 'geocode_status': geocodeStatus, 'name_te': nameTe,
       };
 
   String get label => '$name ($district)';

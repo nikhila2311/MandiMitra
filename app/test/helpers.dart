@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/services.dart' show ByteData, FontLoader;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mandimitra/app.dart';
@@ -18,6 +19,9 @@ import 'package:mandimitra/features/compare/compare_logic.dart';
 import 'package:mandimitra/features/compare/compare_repository.dart';
 import 'package:mandimitra/features/forecast/forecast_logic.dart';
 import 'package:mandimitra/features/forecast/forecast_repository.dart';
+import 'package:mandimitra/features/mandi_status/status_models.dart';
+import 'package:mandimitra/features/mandi_status/status_providers.dart';
+import 'package:mandimitra/features/mandi_status/status_repository.dart';
 import 'package:mandimitra/features/pooling/pooling_models.dart';
 import 'package:mandimitra/features/pooling/pooling_providers.dart';
 import 'package:mandimitra/features/pooling/pooling_repository.dart';
@@ -447,8 +451,10 @@ Future<ProviderContainer> pumpApp(
   AlertsRepository? alerts,
   PushService? push,
   Connectivity? connectivity,
+  MandiStatusRepository? status,
   DateTime? now,
   Map<String, Object> prefs = const {'language': 'en'},
+  List<Override> overrides = const [],
 }) async {
   SharedPreferences.setMockInitialValues(prefs);
   final sp = await SharedPreferences.getInstance();
@@ -470,7 +476,10 @@ Future<ProviderContainer> pumpApp(
     alertsRepositoryProvider.overrideWithValue(alerts ?? FakeAlerts()),
     pushServiceProvider.overrideWithValue(push ?? FakePush()),
     reconnectIntervalProvider.overrideWithValue(null), // tests call checkConnection() themselves
+    mandiStatusRepositoryProvider.overrideWithValue(status ?? FakeMandiStatus()),
+    statusRefreshIntervalProvider.overrideWithValue(null),
     if (now != null) clockProvider.overrideWithValue(() => now),
+    ...overrides,
   ], retry: (_, _) => null);
   addTearDown(container.dispose);
   await tester.binding.setSurfaceSize(const Size(480, 1400));
@@ -640,4 +649,120 @@ class FakePush implements PushService {
   Future<void> showLocal(ForegroundPush p, {required String channel}) async => shown.add((p, channel));
   @override
   Future<String?> appVersion() async => '1.0.0+1';
+}
+
+/// In-memory 012 backend (live status, reports, votes, tips). [failWith] = offline;
+/// [refuse] makes the next write throw (e.g. StatusException(tooSoon)).
+/// [ping] simulates a Realtime change on mandi_activity.
+class FakeMandiStatus implements MandiStatusRepository {
+  FakeMandiStatus({Map<int, MandiStatus>? statuses, Map<int, List<MandiReport>>? reports,
+      Map<int, List<MandiPost>>? posts, Map<int, MandiPlace>? places})
+      : statuses = statuses ?? {},
+        reportsBy = reports ?? {},
+        postsBy = posts ?? {},
+        places = places ?? {};
+  Map<int, MandiStatus> statuses;
+  Map<int, List<MandiReport>> reportsBy;
+  Map<int, List<MandiPost>> postsBy;
+  Map<int, MandiPlace> places;
+  Object? failWith;
+  Object? refuse;
+  final statusCalls = <int>[];
+  final manyCalls = <List<int>>[];
+  final submitted = <(int, double, double, ReportDraft)>[];
+  final votes = <(int, bool, double, double)>[];
+  final created = <(int, String, String?)>[];
+  final flags = <(int, FlagReason)>[];
+  final deleted = <int>[];
+  final activityCtrl = StreamController<int>.broadcast();
+
+  void ping(int mandiId) => activityCtrl.add(mandiId);
+
+  void _check() {
+    if (failWith != null) throw failWith!;
+  }
+
+  void _write() {
+    _check();
+    final r = refuse;
+    if (r != null) {
+      refuse = null;
+      throw r;
+    }
+  }
+
+  @override
+  Future<MandiStatus> status(int mandiId) async {
+    statusCalls.add(mandiId);
+    _check();
+    return statuses[mandiId] ?? MandiStatus(mandiId: mandiId);
+  }
+
+  @override
+  Future<Map<int, MandiStatus>> statusMany(List<int> mandiIds) async {
+    manyCalls.add(mandiIds);
+    _check();
+    return {for (final id in mandiIds) if (statuses[id]?.live ?? false) id: statuses[id]!};
+  }
+
+  @override
+  Future<List<MandiReport>> reports(int mandiId) async {
+    _check();
+    return reportsBy[mandiId] ?? const [];
+  }
+
+  @override
+  Future<List<MandiPost>> posts(int mandiId) async {
+    _check();
+    return postsBy[mandiId] ?? const [];
+  }
+
+  @override
+  Future<MandiPlace?> place(int mandiId) async {
+    _check();
+    return places[mandiId];
+  }
+
+  @override
+  Future<void> submitReport(int mandiId, double lat, double lng, ReportDraft d) async {
+    _write();
+    submitted.add((mandiId, lat, lng, d));
+  }
+
+  @override
+  Future<void> vote(int reportId, bool stillTrue, double lat, double lng) async {
+    _write();
+    votes.add((reportId, stillTrue, lat, lng));
+  }
+
+  @override
+  Future<void> createPost(int mandiId, String text, String? crop) async {
+    _write();
+    created.add((mandiId, text.trim(), crop));
+  }
+
+  @override
+  Future<void> deletePost(int postId) async {
+    _write();
+    deleted.add(postId);
+    postsBy = {for (final e in postsBy.entries) e.key: e.value.where((p) => p.id != postId).toList()};
+  }
+
+  int flagsToHide = 3;
+  final _flagCount = <int, int>{};
+  @override
+  Future<bool> flagPost(int postId, FlagReason reason) async {
+    _write();
+    flags.add((postId, reason));
+    final n = _flagCount[postId] = (_flagCount[postId] ?? 0) + 1;
+    if (n >= flagsToHide) {
+      postsBy = {for (final e in postsBy.entries) e.key: e.value.where((p) => p.id != postId).toList()};
+      return true;
+    }
+    return false;
+  }
+
+  @override
+  Stream<int> activity({int? mandiId}) =>
+      activityCtrl.stream.where((id) => mandiId == null || id == mandiId);
 }

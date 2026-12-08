@@ -51,6 +51,8 @@ dependencies:
   firebase_messaging: ^17.1.0
   flutter_local_notifications: ^23.0.4
   package_info_plus: ^10.2.2
+  speech_to_text: ^7.5.0
+  flutter_tts: ^4.2.5
 
 dev_dependencies:
   flutter_test:

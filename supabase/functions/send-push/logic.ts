@@ -3,7 +3,13 @@ import { compose, type Lang } from "./texts.ts";
 
 export const MAX_IDS = 500;
 
-export type Category = "price_alerts" | "best_mandi_digest" | "forecast_alerts" | "pooling" | "payments";
+export type Category =
+  | "price_alerts"
+  | "best_mandi_digest"
+  | "forecast_alerts"
+  | "pooling"
+  | "payments"
+  | "mandi_busy";
 
 export function categoryOf(type: string): Category {
   switch (type) {
@@ -17,6 +23,8 @@ export function categoryOf(type: string): Category {
     case "payment_due":
     case "payment_overdue":
       return "payments";
+    case "mandi_busy":
+      return "mandi_busy";
     default:
       return "pooling"; // trip_request, request_accepted, request_rejected, trip_cancelled
   }
@@ -28,10 +36,11 @@ export function channelOf(type: string): string {
   if (c === "price_alerts") return "price_alerts";
   if (c === "pooling") return "pooling";
   if (c === "payments") return "payments";
+  if (c === "mandi_busy") return "mandi_status";
   return "forecast_digest";
 }
 
-/** Pooling and payment messages still push during quiet hours. */
+/** Pooling and payment messages still push during quiet hours (mandi_busy waits). */
 export function quietApplies(type: string): boolean {
   const c = categoryOf(type);
   return c !== "pooling" && c !== "payments";
@@ -43,6 +52,7 @@ export interface Prefs {
   forecast_alerts: boolean;
   pooling: boolean;
   payments: boolean;
+  mandi_busy: boolean;
   quiet_start: string; // "21:00:00"
   quiet_end: string; // "07:00:00"
 }
@@ -53,6 +63,7 @@ export const DEFAULT_PREFS: Prefs = {
   forecast_alerts: false,
   pooling: true,
   payments: true,
+  mandi_busy: true,
   quiet_start: "21:00:00",
   quiet_end: "07:00:00",
 };

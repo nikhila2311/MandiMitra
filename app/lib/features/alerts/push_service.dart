@@ -23,7 +23,7 @@ class ChannelNames {
   final Map<String, (String, String)> names;
 }
 
-const kChannelIds = ['price_alerts', 'pooling', 'payments', 'forecast_digest'];
+const kChannelIds = ['price_alerts', 'pooling', 'payments', 'forecast_digest', 'mandi_status'];
 
 /// Everything the app needs from FCM + local notifications (fakes in tests).
 abstract class PushService {

@@ -125,7 +125,7 @@ int? parseDbTime(Object? v) {
 
 String dbTime(DayMinutes m) => '${(m ~/ 60).toString().padLeft(2, '0')}:${(m % 60).toString().padLeft(2, '0')}';
 
-enum PrefKind { priceAlerts, bestMandiDigest, forecastAlerts, pooling, payments }
+enum PrefKind { priceAlerts, bestMandiDigest, forecastAlerts, pooling, payments, mandiBusy }
 
 class NotificationPrefs {
   const NotificationPrefs({
@@ -134,11 +134,12 @@ class NotificationPrefs {
     this.forecastAlerts = false,
     this.pooling = true,
     this.payments = true,
+    this.mandiBusy = true,
     this.quietStart = 21 * 60,
     this.quietEnd = 7 * 60,
   });
 
-  final bool priceAlerts, bestMandiDigest, forecastAlerts, pooling, payments;
+  final bool priceAlerts, bestMandiDigest, forecastAlerts, pooling, payments, mandiBusy;
   final DayMinutes quietStart, quietEnd;
 
   bool get quietOff => quietStart == quietEnd;
@@ -149,6 +150,7 @@ class NotificationPrefs {
         PrefKind.forecastAlerts => forecastAlerts,
         PrefKind.pooling => pooling,
         PrefKind.payments => payments,
+        PrefKind.mandiBusy => mandiBusy,
       };
 
   NotificationPrefs withKind(PrefKind k, bool v) => copyWith(
@@ -157,6 +159,7 @@ class NotificationPrefs {
         forecastAlerts: k == PrefKind.forecastAlerts ? v : null,
         pooling: k == PrefKind.pooling ? v : null,
         payments: k == PrefKind.payments ? v : null,
+        mandiBusy: k == PrefKind.mandiBusy ? v : null,
       );
 
   NotificationPrefs copyWith({
@@ -165,6 +168,7 @@ class NotificationPrefs {
     bool? forecastAlerts,
     bool? pooling,
     bool? payments,
+    bool? mandiBusy,
     DayMinutes? quietStart,
     DayMinutes? quietEnd,
   }) =>
@@ -174,6 +178,7 @@ class NotificationPrefs {
         forecastAlerts: forecastAlerts ?? this.forecastAlerts,
         pooling: pooling ?? this.pooling,
         payments: payments ?? this.payments,
+        mandiBusy: mandiBusy ?? this.mandiBusy,
         quietStart: quietStart ?? this.quietStart,
         quietEnd: quietEnd ?? this.quietEnd,
       );
@@ -184,6 +189,7 @@ class NotificationPrefs {
         forecastAlerts: (j['forecast_alerts'] as bool?) ?? false,
         pooling: (j['pooling'] as bool?) ?? true,
         payments: (j['payments'] as bool?) ?? true,
+        mandiBusy: (j['mandi_busy'] as bool?) ?? true,
         quietStart: parseDbTime(j['quiet_start']) ?? 21 * 60,
         quietEnd: parseDbTime(j['quiet_end']) ?? 7 * 60,
       );
@@ -194,6 +200,7 @@ class NotificationPrefs {
         'forecast_alerts': forecastAlerts,
         'pooling': pooling,
         'payments': payments,
+        'mandi_busy': mandiBusy,
         'quiet_start': dbTime(quietStart),
         'quiet_end': dbTime(quietEnd),
       };
@@ -206,11 +213,13 @@ class NotificationPrefs {
       other.forecastAlerts == forecastAlerts &&
       other.pooling == pooling &&
       other.payments == payments &&
+      other.mandiBusy == mandiBusy &&
       other.quietStart == quietStart &&
       other.quietEnd == quietEnd;
 
   @override
-  int get hashCode => Object.hash(priceAlerts, bestMandiDigest, forecastAlerts, pooling, payments, quietStart, quietEnd);
+  int get hashCode =>
+      Object.hash(priceAlerts, bestMandiDigest, forecastAlerts, pooling, payments, mandiBusy, quietStart, quietEnd);
 }
 
 /// One inbox row (`notifications`). Texts are composed on the phone from [type] +

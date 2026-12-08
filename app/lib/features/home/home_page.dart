@@ -8,6 +8,7 @@ import '../../l10n/app_localizations.dart';
 import '../alerts/alerts_screen.dart' show InboxBell;
 import '../auth/session.dart';
 import '../prices/todays_prices_card.dart';
+import '../voice/voice_sheet.dart' show VoiceMicButton;
 
 class HomePage extends ConsumerWidget {
   const HomePage({super.key});
@@ -18,6 +19,7 @@ class HomePage extends ConsumerWidget {
     final t = Theme.of(context).textTheme;
     final p = ref.watch(sessionProvider).profile;
     return Scaffold(
+      floatingActionButton: const VoiceMicButton(),
       appBar: AppBar(
         title: Text(l.appName),
         actions: [
@@ -32,7 +34,7 @@ class HomePage extends ConsumerWidget {
         ],
       ),
       body: ListView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.fromLTRB(20, 20, 20, 100), // room for the mic button
         children: [
           if (ref.watch(sessionProvider.select((s) => s.offline)))
             Container(

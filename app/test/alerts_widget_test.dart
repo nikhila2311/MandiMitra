@@ -394,6 +394,7 @@ void main() {
       'payment due': ({'type': 'payment_due', 'sale_id': 's1'}, SaleFormScreen, Routes.sale),
       'payment overdue': ({'type': 'payment_overdue', 'sale_id': 's1'}, SaleFormScreen, Routes.sale),
       'summary': ({'type': 'price_summary'}, AlertsScreen, '/alerts?tab=inbox'),
+      'mandi busy': ({'type': 'mandi_busy', 'mandi_id': '7', 'trip_id': '3'}, MandiDetailScreen, '/mandis/mandi/7'),
     };
 
     for (final e in cases.entries) {

@@ -1,9 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/crops.dart';
+import '../../core/router.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/session.dart';
+import '../mandi_status/status_widgets.dart' show LiveStatusCard;
 import 'pooling_logic.dart';
 import 'pooling_models.dart';
 import 'pooling_providers.dart';
@@ -37,6 +40,15 @@ class TripDetailScreen extends ConsumerWidget {
               children: [
                 _Summary(d: d),
                 const SizedBox(height: 16),
+                // the destination mandi right now (crowd reports)
+                if (!d.trip.isClosed)
+                  LiveStatusCard(
+                    key: const Key('trip-mandi-status'),
+                    mandiId: d.trip.mandiId,
+                    title: l.tripMandiStatusTitle,
+                    margin: const EdgeInsets.only(bottom: 16),
+                    onTap: () => context.push('${Routes.mandis}/mandi/${d.trip.mandiId}'),
+                  ),
                 _CostSplit(d: d, viewer: uid, myQuantity: myQuantity),
                 const SizedBox(height: 16),
                 if (d.isConfirmedMember(uid) && d.accepted.isNotEmpty) ...[

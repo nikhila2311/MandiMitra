@@ -61,7 +61,7 @@ Future<FakePooling> pumpOffline(WidgetTester t, {Map<String, Object> extra = con
       prefs: {
         'language': 'en',
         'profile_cache:u1': jsonEncode(located.toJson()),
-        'mandi_list_v2': savedList(now.subtract(const Duration(days: 2))),
+        'mandi_list_v3': savedList(now.subtract(const Duration(days: 2))),
         ...extra,
       });
   return pooling;
@@ -143,7 +143,7 @@ void main() {
     await openSearch(t);
     expect(pooling.mandisCalls, 1);
     final sp = await SharedPreferences.getInstance();
-    final saved = jsonDecode(sp.getString('mandi_list_v2')!) as Map<String, dynamic>;
+    final saved = jsonDecode(sp.getString('mandi_list_v3')!) as Map<String, dynamic>;
     expect((saved['data'] as List).length, 3);
     expect((saved['data'] as List).first, containsPair('geocode_status', 'ok'));
 
@@ -151,7 +151,7 @@ void main() {
     await t.pumpWidget(const SizedBox());
     final p2 = FakePooling(mandis: mandis);
     await pumpApp(t, auth: FakeAuth(userId: 'u1'), profiles: FakeProfiles({'u1': located}), pooling: p2,
-        now: now.add(const Duration(hours: 3)), prefs: {'language': 'en', 'mandi_list_v2': sp.getString('mandi_list_v2')!});
+        now: now.add(const Duration(hours: 3)), prefs: {'language': 'en', 'mandi_list_v3': sp.getString('mandi_list_v3')!});
     await openSearch(t);
     expect(p2.mandisCalls, 0);
     expect(find.descendant(of: find.byType(BottomSheet), matching: find.text('Kurnool')), findsOneWidget);

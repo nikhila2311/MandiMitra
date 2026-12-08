@@ -391,6 +391,10 @@ void main() {
         }
 
         await tapKey(t, 'mandi-group-1');
+        expect(find.byKey(const Key('live-status-1')), findsOneWidget); // live status on top
+        expect(t.takeException(), isNull, reason: 'detail top');
+        // the chart is below the live status card at 360x740
+        await t.scrollUntilVisible(find.byKey(const Key('history-chart')), 200, scrollable: detailList());
         expect(find.byKey(const Key('history-chart')), findsOneWidget);
         expect(t.takeException(), isNull, reason: 'detail');
         await t.scrollUntilVisible(find.byKey(const Key('latest-cotton-Bunny-FAQ')), 300, scrollable: detailList());

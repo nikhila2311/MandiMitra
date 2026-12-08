@@ -91,7 +91,7 @@ class SupabasePoolingRepository implements PoolingRepository {
 
   @override
   Future<List<Mandi>> mandis() => _run(() async {
-        final rows = await _db.from('mandis').select('id, name, district, state, lat, lng, geocode_status').order('name');
+        final rows = await _db.from('mandis').select('id, name, district, state, lat, lng, geocode_status, name_te').order('name');
         return rows.map(Mandi.fromJson).toList();
       });
 

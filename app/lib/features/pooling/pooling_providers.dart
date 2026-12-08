@@ -19,7 +19,8 @@ final poolingChangesProvider = StreamProvider.autoDispose<int>(
 /// (falls back to the saved copy if the fetch fails).
 const kMandiListMaxAge = Duration(days: 1);
 // v2: refetch once (saved v1 copies could predate hand-geocoded mandis)
-const _mandiListKey = 'mandi_list_v2';
+// v3: refetch once for the Telugu names (name_te, migration 014)
+const _mandiListKey = 'mandi_list_v3';
 
 class MandiDirectory {
   const MandiDirectory(this.mandis, this.savedAt, {this.offline = false});

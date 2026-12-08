@@ -10,6 +10,8 @@ import '../../core/router.dart';
 import '../alerts/rule_form_screen.dart' show RuleFormArgs;
 import '../../l10n/app_localizations.dart';
 import '../forecast/forecast_card.dart';
+import '../mandi_status/status_providers.dart';
+import '../mandi_status/status_widgets.dart';
 import '../pooling/pooling_providers.dart' show clockProvider;
 import '../sales/check_offer_screen.dart' show CheckOfferArgs;
 import '../sales/sales_widgets.dart' show PickedMandi;
@@ -98,6 +100,9 @@ class _MandiDetailScreenState extends ConsumerState<MandiDetailScreen> {
       body: RefreshIndicator(
         onRefresh: () async {
           ref.invalidate(mandiLatestProvider(widget.mandiId));
+          ref.invalidate(mandiStatusProvider(widget.mandiId));
+          ref.invalidate(mandiReportsProvider(widget.mandiId));
+          ref.invalidate(mandiPostsProvider(widget.mandiId));
           if (chartVariety != null) {
             ref.invalidate(historyProvider((mandiId: widget.mandiId, crop: crop, variety: chartVariety)));
           }
@@ -115,6 +120,8 @@ class _MandiDetailScreenState extends ConsumerState<MandiDetailScreen> {
           children: [
             if (latest.hasValue) CachedBanner(latest.value!),
             if (header != null) _Header(info: header),
+            // ---------------- live status (crowd reports), always on top
+            MandiStatusSection(mandiId: widget.mandiId, mandiName: header?.name ?? ''),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
               child: FilledButton.icon(
@@ -223,6 +230,8 @@ class _MandiDetailScreenState extends ConsumerState<MandiDetailScreen> {
                   child: Center(child: CircularProgressIndicator()),
                 ),
               },
+            const Divider(height: 32),
+            MandiPostsSection(mandiId: widget.mandiId),
           ],
         ),
       ),

@@ -19,12 +19,16 @@ import 'sale.dart';
 import 'sale_form_screen.dart';
 import 'sales_widgets.dart';
 
-/// Where "Check an offer" was opened from (mandi detail passes its mandi + crop).
+/// Where "Check an offer" was opened from (mandi detail passes its mandi + crop;
+/// the voice assistant also fills the quantity and the trader's offer).
 class CheckOfferArgs {
-  const CheckOfferArgs({this.mandi, this.crop, this.variety});
+  const CheckOfferArgs({this.mandi, this.crop, this.variety, this.quantityQ, this.offer});
   final PickedMandi? mandi;
   final String? crop, variety;
+  final double? quantityQ, offer;
 }
+
+String _plain(double v) => v == v.roundToDouble() ? v.toInt().toString() : v.toString();
 
 /// Mandis offered for the check: within this distance of the farmer.
 const kOfferMandiRadiusKm = 150;
@@ -63,7 +67,9 @@ class _CheckOfferScreenState extends ConsumerState<CheckOfferScreen> {
         (saved != null && kCrops.contains(saved) ? saved : ref.read(currentCropProvider));
     _variety = widget.args?.variety;
     _mandi = widget.args?.mandi;
-    _qty = TextEditingController(text: sp.getString(_qtyKey) ?? '');
+    final q = widget.args?.quantityQ, o = widget.args?.offer;
+    _qty = TextEditingController(text: q != null ? _plain(q) : (sp.getString(_qtyKey) ?? ''));
+    if (o != null) _offer.text = _plain(o);
   }
 
   @override

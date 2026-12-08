@@ -6,6 +6,8 @@ import '../../core/crops.dart';
 import '../../core/errors.dart';
 import '../../core/router.dart';
 import '../alerts/rule_form_screen.dart' show RuleFormArgs;
+import '../mandi_status/status_providers.dart' show MandiIds;
+import '../mandi_status/status_widgets.dart' show LiveStatusBadge;
 import '../../l10n/app_localizations.dart';
 import '../auth/session.dart';
 import '../pooling/pooling_logic.dart' show sortMandisByDistance;
@@ -16,6 +18,7 @@ import 'price_logic.dart';
 import 'price_models.dart';
 import 'price_providers.dart';
 import 'price_widgets.dart';
+import '../voice/voice_sheet.dart' show VoiceMicButton;
 
 /// Mandis tab: crop -> variety -> nearby mandis with latest prices.
 class MandisPage extends ConsumerWidget {
@@ -44,6 +47,7 @@ class MandisPage extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(l.pricesTitle)),
+      floatingActionButton: const VoiceMicButton(),
       body: Column(
         children: [
           ChipRow<String>(
@@ -249,9 +253,9 @@ class _PriceList extends StatelessWidget {
   final int? radiusKm;
   final Future<void> Function() onRetry;
 
-  List<Widget> _cards(List<PriceRow> rows) => allVarieties
-      ? [for (final g in groupByMandi(rows, sort)) _GroupCard(group: g, crop: crop)]
-      : [for (final r in sortRows(rows, sort)) _RowCard(row: r, crop: crop)];
+  List<Widget> _cards(List<PriceRow> rows, MandiIds among) => allVarieties
+      ? [for (final g in groupByMandi(rows, sort)) _GroupCard(group: g, crop: crop, among: among)]
+      : [for (final r in sortRows(rows, sort)) _RowCard(row: r, crop: crop, among: among)];
 
   @override
   Widget build(BuildContext context) {
@@ -260,6 +264,8 @@ class _PriceList extends StatelessWidget {
     switch (prices) {
       case AsyncValue(:final value?):
         final rows = value.value;
+        // one live-status call for every mandi on the list
+        final among = MandiIds(rows.map((r) => r.mandiId));
         final main = splitUnverified ? rows.where((r) => r.distanceKm != null).toList() : rows;
         final hidden = splitUnverified ? rows.where((r) => r.distanceKm == null).toList() : const <PriceRow>[];
         if (main.isEmpty) {
@@ -269,7 +275,7 @@ class _PriceList extends StatelessWidget {
                 key: const Key('no-prices'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 18)),
           ));
         }
-        children.addAll(_cards(main));
+        children.addAll(_cards(main, among));
         if (hidden.isNotEmpty) {
           final n = hidden.map((r) => r.mandiId).toSet().length;
           children.add(Card(
@@ -280,7 +286,7 @@ class _PriceList extends StatelessWidget {
               leading: const Icon(Icons.location_off),
               title: Text(l.unverifiedSection(n), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
               childrenPadding: const EdgeInsets.symmetric(horizontal: 8),
-              children: _cards(hidden),
+              children: _cards(hidden, among),
             ),
           ));
         }
@@ -292,7 +298,7 @@ class _PriceList extends StatelessWidget {
     return ListView(
       key: const Key('price-list'),
       physics: const AlwaysScrollableScrollPhysics(),
-      padding: const EdgeInsets.fromLTRB(12, 4, 12, 24),
+      padding: const EdgeInsets.fromLTRB(12, 4, 12, 96), // room for the mic button
       children: children,
     );
   }
@@ -357,9 +363,10 @@ class _MandiTitle extends StatelessWidget {
 
 /// One price (one variety + grade) at one mandi.
 class _RowCard extends StatelessWidget {
-  const _RowCard({required this.row, required this.crop});
+  const _RowCard({required this.row, required this.crop, required this.among});
   final PriceRow row;
   final String crop;
+  final MandiIds among;
 
   @override
   Widget build(BuildContext context) {
@@ -382,6 +389,7 @@ class _RowCard extends StatelessWidget {
                 Text(l.perQuintal, style: TextStyle(fontSize: 13, color: Colors.grey.shade700)),
               ]),
             ]),
+            LiveStatusBadge(mandiId: r.mandiId, among: among),
             const SizedBox(height: 8),
             VarietyGrade(r.variety, r.grade),
             if (r.minPrice != null && r.maxPrice != null)
@@ -402,9 +410,10 @@ class _RowCard extends StatelessWidget {
 /// "All varieties": one card per mandi with the range and every variety + grade.
 /// The card's price date is the newest one; an older row shows its own date + age.
 class _GroupCard extends StatelessWidget {
-  const _GroupCard({required this.group, required this.crop});
+  const _GroupCard({required this.group, required this.crop, required this.among});
   final MandiGroup group;
   final String crop;
+  final MandiIds among;
 
   @override
   Widget build(BuildContext context) {
@@ -419,6 +428,7 @@ class _GroupCard extends StatelessWidget {
           padding: const EdgeInsets.all(14),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             _MandiTitle(g.first),
+            LiveStatusBadge(mandiId: g.mandiId, among: among),
             const SizedBox(height: 6),
             Text(g.rangeText, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
             Text('${l.varietyCount(g.varietyCount)} · ${l.perQuintal}',

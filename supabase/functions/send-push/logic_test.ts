@@ -22,10 +22,11 @@ import {
   type Prefs,
   type PushMessage,
   type PushStatus,
+  quietApplies,
   type SendResult,
 } from "./logic.ts";
 import { classifyFcmError, fcmBody, fcmSender, parseServiceAccount, type ServiceAccount } from "./fcm.ts";
-import { compose, inr, shortDate } from "./texts.ts";
+import { compose, inr, shortDate, waitText } from "./texts.ts";
 
 const A = "aaaaaaaa-0000-4000-8000-00000000000a";
 const B = "bbbbbbbb-0000-4000-8000-00000000000b";
@@ -265,8 +266,11 @@ Deno.test("every type has en + te text, forecast says may/estimate", () => {
     "request_accepted",
     "request_rejected",
     "trip_cancelled",
+    "mandi_busy",
   ];
   const d = {
+    unload_wait_min: 135,
+    vehicles_waiting: 40,
     crop: "cotton",
     mandi_name: "Adoni",
     price: 7000,
@@ -381,6 +385,49 @@ Deno.test("push carries route + ids as strings and the right channel", async () 
   assertEquals(categoryOf("trip_cancelled"), "pooling");
   assertEquals(channelOf("digest"), "forecast_digest");
   assertEquals(channelOf("payment_overdue"), "payments");
+  assertEquals(categoryOf("mandi_busy"), "mandi_busy");
+  assertEquals(channelOf("mandi_busy"), "mandi_status");
+});
+
+Deno.test("mandi_busy text en + te", () => {
+  const d = { mandi_name: "Guntur", unload_wait_min: 135, vehicles_waiting: 40, travel_date: "2026-12-08" };
+  assertEquals(compose("mandi_busy", d, "en"), {
+    title: "Guntur is busy",
+    body: "About 2 h 15 min unloading wait now (~40 vehicles). Your trip is on 8 Dec. Based on farmers' reports.",
+  });
+  assertEquals(compose("mandi_busy", d, "te"), {
+    title: "Guntur మండీలో రద్దీ",
+    body: "ఇప్పుడు దించడానికి సుమారు 2 గం 15 ని వేచి ఉండాలి (~40 వాహనాలు). మీ ట్రిప్ 8 డిసెంన. రైతుల నివేదికల ఆధారంగా.",
+  });
+  const noVehicles = compose("mandi_busy", { ...d, unload_wait_min: 120, vehicles_waiting: null }, "en");
+  assertEquals(noVehicles.body, "About 2 h unloading wait now. Your trip is on 8 Dec. Based on farmers' reports.");
+  assertEquals(waitText(45, "en"), "45 min");
+  assertEquals(waitText(60, "te"), "1 గం");
+});
+
+Deno.test("mandi_busy: own pref switch, held in quiet hours", async () => {
+  const busy = (id: number) =>
+    priceRow(id, A, {
+      type: "mandi_busy",
+      data: { route: "/mandis/mandi/7", mandi_id: 7, mandi_name: "Guntur", unload_wait_min: 150, trip_id: 3 },
+    });
+  const off = fake({ rows: [busy(1)], prefs: { [A]: { mandi_busy: false } } });
+  await deliver([1], off.deps);
+  assertEquals(off.sent.length, 0);
+  assertEquals(off.saved[0].status, "inbox_only");
+
+  const night = fake({ rows: [busy(2)], now: NIGHT });
+  await deliver([2], night.deps);
+  assertEquals(night.sent.length, 0);
+  assertEquals(night.saved[0].status, "quiet");
+
+  const on = fake({ rows: [busy(3)] });
+  await deliver([3], on.deps);
+  assertEquals(on.sent[0].channel, "mandi_status");
+  assertEquals(on.sent[0].data.route, "/mandis/mandi/7");
+  assertEquals(on.sent[0].data.trip_id, "3");
+  assertEquals(on.saved[0].title, "Guntur మండీలో రద్దీ");
+  assert(quietApplies("mandi_busy"));
 });
 
 Deno.test("classifyFcmError", () => {

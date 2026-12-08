@@ -57,6 +57,16 @@ function withVariety(d: Data, lang: Lang): string {
   return d.variety ? `${c} (${d.variety})` : c;
 }
 
+/** 135 -> "2 h 15 min" / "2 గం 15 ని"; 45 -> "45 min"; 120 -> "2 h". */
+export function waitText(min: unknown, lang: Lang): string {
+  const v = Math.max(0, Math.round(Number(min)));
+  if (!Number.isFinite(v)) return "";
+  const h = Math.floor(v / 60), m = v % 60;
+  const [hu, mu] = lang === "te" ? ["గం", "ని"] : ["h", "min"];
+  if (h === 0) return `${m} ${mu}`;
+  return m === 0 ? `${h} ${hu}` : `${h} ${hu} ${m} ${mu}`;
+}
+
 export interface Text {
   title: string;
   body: string;
@@ -217,6 +227,20 @@ export function compose(type: string, d: Data, lang: Lang): Text {
           title: "Trip cancelled",
           body: `${d.owner_name || "The owner"} cancelled the trip to ${d.mandi_name} on ${date}.`,
         };
+    case "mandi_busy": {
+      const wait = waitText(d.unload_wait_min, lang);
+      const n = Number(d.vehicles_waiting);
+      const hasN = d.vehicles_waiting !== null && d.vehicles_waiting !== undefined && Number.isFinite(n);
+      return lang === "te"
+        ? {
+          title: `${d.mandi_name} మండీలో రద్దీ`,
+          body: `ఇప్పుడు దించడానికి సుమారు ${wait} వేచి ఉండాలి${hasN ? ` (~${n} వాహనాలు)` : ""}. మీ ట్రిప్ ${date}న. రైతుల నివేదికల ఆధారంగా.`,
+        }
+        : {
+          title: `${d.mandi_name} is busy`,
+          body: `About ${wait} unloading wait now${hasN ? ` (~${n} vehicles)` : ""}. Your trip is on ${date}. Based on farmers' reports.`,
+        };
+    }
     default:
       return lang === "te" ? { title: "మండిమిత్ర", body: "కొత్త సమాచారం" } : { title: "MandiMitra", body: "New update" };
   }

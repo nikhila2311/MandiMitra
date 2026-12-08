@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/crops.dart';
 import '../../l10n/app_localizations.dart';
+import '../mandi_status/status_logic.dart' show formatWait;
 import '../prices/price_logic.dart' show formatRupees;
 import 'alert_logic.dart';
 import 'alert_models.dart';
@@ -100,6 +101,13 @@ import 'alert_models.dart';
         'request_rejected' => (l.notifRejectedTitle, l.notifRejectedBody(owner, mandi, dt)),
         _ => (l.notifCancelledTitle, l.notifCancelledBody(owner, mandi, dt)),
       };
+    case 'mandi_busy':
+      final wait = d['unload_wait_min'] is num ? formatWait(l, (d['unload_wait_min'] as num).toInt()) : '';
+      final v = d['vehicles_waiting'];
+      return (
+        l.notifMandiBusyTitle(mandi),
+        l.notifMandiBusyBody(wait, v is num ? l.notifVehiclesPart(v.toInt()) : '', date(d['travel_date'])),
+      );
     default:
       return (n.title.isEmpty ? l.appName : n.title, n.body.isEmpty ? l.notifUpdate : n.body);
   }
@@ -109,5 +117,6 @@ IconData notificationIcon(String type) => switch (channelFor(type)) {
       'price_alerts' => Icons.notifications_active,
       'pooling' => Icons.local_shipping,
       'payments' => Icons.payments,
+      'mandi_status' => Icons.groups,
       _ => type == 'forecast' ? Icons.insights : Icons.storefront,
     };

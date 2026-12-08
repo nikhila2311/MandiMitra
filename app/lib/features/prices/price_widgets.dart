@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart' show RenderAbstractViewport;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -134,7 +135,14 @@ class _ChipRowState<T> extends State<ChipRow<T>> {
   }
 
   final _selectedKey = GlobalKey();
+  final _scroll = ScrollController();
   Object? _shown;
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
 
   void _reveal() {
     final key = (widget.selected, widget.items.length);
@@ -144,8 +152,15 @@ class _ChipRowState<T> extends State<ChipRow<T>> {
       final c = _selectedKey.currentContext;
       // only when the chip is laid out (an offstage tab's chip row has no size)
       final box = c != null && c.mounted ? c.findRenderObject() : null;
-      if (c != null && box is RenderBox && box.attached && box.hasSize) {
-        Scrollable.ensureVisible(c, alignment: 0.5, duration: const Duration(milliseconds: 200));
+      if (c == null || box is! RenderBox || !box.attached || !box.hasSize || !_scroll.hasClients) return;
+      // scroll only this row sideways (Scrollable.ensureVisible would also scroll the page
+      // and push the top of the screen out of view)
+      final viewport = RenderAbstractViewport.maybeOf(box);
+      if (viewport == null) return;
+      final p = _scroll.position;
+      final to = viewport.getOffsetToReveal(box, 0.5).offset.clamp(p.minScrollExtent, p.maxScrollExtent);
+      if ((to - p.pixels).abs() > 0.5) {
+        _scroll.animateTo(to, duration: const Duration(milliseconds: 200), curve: Curves.easeOut);
       }
     });
   }
@@ -157,6 +172,7 @@ class _ChipRowState<T> extends State<ChipRow<T>> {
     return SizedBox(
       height: 60,
       child: SingleChildScrollView(
+        controller: _scroll,
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
         child: Row(children: [

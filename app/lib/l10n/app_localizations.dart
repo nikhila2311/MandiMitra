@@ -3050,7 +3050,7 @@ abstract class AppLocalizations {
   /// No description provided for @quietHoursDesc.
   ///
   /// In en, this message translates to:
-  /// **'Price, estimate and best-mandi messages wait in the inbox. Pooling and payments still ring.'**
+  /// **'Price, estimate, best-mandi and busy-mandi messages wait in the inbox. Pooling and payments still ring.'**
   String get quietHoursDesc;
 
   /// No description provided for @quietFrom.
@@ -3375,6 +3375,1172 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Grade: FAQ where reported, otherwise the median of grades'**
   String get chartGradeMixed;
+
+  /// No description provided for @statusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Live status'**
+  String get statusTitle;
+
+  /// No description provided for @crowdLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low crowd'**
+  String get crowdLow;
+
+  /// No description provided for @crowdMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium crowd'**
+  String get crowdMedium;
+
+  /// No description provided for @crowdHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High crowd'**
+  String get crowdHigh;
+
+  /// No description provided for @crowdVeryHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Very high crowd'**
+  String get crowdVeryHigh;
+
+  /// No description provided for @crowdChoiceLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get crowdChoiceLow;
+
+  /// No description provided for @crowdChoiceMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get crowdChoiceMedium;
+
+  /// No description provided for @crowdChoiceHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get crowdChoiceHigh;
+
+  /// No description provided for @crowdChoiceVeryHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Very high'**
+  String get crowdChoiceVeryHigh;
+
+  /// No description provided for @badgeLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not busy'**
+  String get badgeLow;
+
+  /// No description provided for @badgeMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Some crowd'**
+  String get badgeMedium;
+
+  /// No description provided for @badgeHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Busy'**
+  String get badgeHigh;
+
+  /// No description provided for @badgeVeryHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Very busy'**
+  String get badgeVeryHigh;
+
+  /// No description provided for @waitHM.
+  ///
+  /// In en, this message translates to:
+  /// **'{h} h {m} min'**
+  String waitHM(int h, int m);
+
+  /// No description provided for @waitH.
+  ///
+  /// In en, this message translates to:
+  /// **'{h} h'**
+  String waitH(int h);
+
+  /// No description provided for @waitM.
+  ///
+  /// In en, this message translates to:
+  /// **'{m} min'**
+  String waitM(int m);
+
+  /// No description provided for @agoJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'just now'**
+  String get agoJustNow;
+
+  /// No description provided for @agoText.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} ago'**
+  String agoText(String time);
+
+  /// No description provided for @statusWait.
+  ///
+  /// In en, this message translates to:
+  /// **'About {wait} unloading wait'**
+  String statusWait(String wait);
+
+  /// No description provided for @statusVehicles.
+  ///
+  /// In en, this message translates to:
+  /// **'~{n} vehicles waiting'**
+  String statusVehicles(int n);
+
+  /// No description provided for @statusBuyers.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyers: {n}'**
+  String statusBuyers(int n);
+
+  /// No description provided for @statusOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Market open'**
+  String get statusOpen;
+
+  /// No description provided for @statusClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Market closed'**
+  String get statusClosed;
+
+  /// No description provided for @statusBasedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on {count, plural, =1{1 report} other{{count} reports}} · newest {ago}'**
+  String statusBasedOn(int count, String ago);
+
+  /// No description provided for @statusNoReports.
+  ///
+  /// In en, this message translates to:
+  /// **'No reports in the last 4 hours'**
+  String get statusNoReports;
+
+  /// No description provided for @statusNoReportsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you at this mandi? Tell others how it is.'**
+  String get statusNoReportsHint;
+
+  /// No description provided for @statusFromFarmers.
+  ///
+  /// In en, this message translates to:
+  /// **'Told by farmers at the mandi. May not be exact.'**
+  String get statusFromFarmers;
+
+  /// No description provided for @statusOfflineAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Last loaded {time} (offline)'**
+  String statusOfflineAt(String time);
+
+  /// No description provided for @statusLoadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the live status.'**
+  String get statusLoadFailed;
+
+  /// No description provided for @reportNowButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Report how it is now'**
+  String get reportNowButton;
+
+  /// No description provided for @reportFormTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How is it now?'**
+  String get reportFormTitle;
+
+  /// No description provided for @reportCrowdQ.
+  ///
+  /// In en, this message translates to:
+  /// **'How crowded is it?'**
+  String get reportCrowdQ;
+
+  /// No description provided for @reportWaitQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Unloading wait'**
+  String get reportWaitQ;
+
+  /// No description provided for @reportVehiclesQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicles waiting'**
+  String get reportVehiclesQ;
+
+  /// No description provided for @reportBuyersQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyers buying now'**
+  String get reportBuyersQ;
+
+  /// No description provided for @reportOpenQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Is the market open?'**
+  String get reportOpenQ;
+
+  /// No description provided for @reportOpenYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get reportOpenYes;
+
+  /// No description provided for @reportOpenNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get reportOpenNo;
+
+  /// No description provided for @notSure.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure'**
+  String get notSure;
+
+  /// No description provided for @reportNoteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Short note (optional)'**
+  String get reportNoteLabel;
+
+  /// No description provided for @reportNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Gate 2 is faster'**
+  String get reportNoteHint;
+
+  /// No description provided for @reportSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send report'**
+  String get reportSend;
+
+  /// No description provided for @reportNeedCrowd.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how crowded it is.'**
+  String get reportNeedCrowd;
+
+  /// No description provided for @reportNoteTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the note under 140 letters.'**
+  String get reportNoteTooLong;
+
+  /// No description provided for @reportCheckingLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking that you\'re at the mandi…'**
+  String get reportCheckingLocation;
+
+  /// No description provided for @reportSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you! Your report is shared.'**
+  String get reportSent;
+
+  /// No description provided for @reportPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Others see only the values and the time — never your name or location.'**
+  String get reportPrivacy;
+
+  /// No description provided for @reportOnlyAtMandi.
+  ///
+  /// In en, this message translates to:
+  /// **'You can report only when you\'re at the mandi (within 2 km).'**
+  String get reportOnlyAtMandi;
+
+  /// No description provided for @errTooFar.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re about {km} km away. You can report only when you\'re at the mandi (within 2 km).'**
+  String errTooFar(String km);
+
+  /// No description provided for @errTooSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'You reported here a short while ago. You can report again in {min} min.'**
+  String errTooSoon(int min);
+
+  /// No description provided for @errDailyLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve sent 10 reports today, the most allowed. Please try again tomorrow.'**
+  String get errDailyLimit;
+
+  /// No description provided for @errMandiUnverified.
+  ///
+  /// In en, this message translates to:
+  /// **'This mandi\'s location isn\'t confirmed yet, so reports are off here.'**
+  String get errMandiUnverified;
+
+  /// No description provided for @errLocationDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow location so we can check that you\'re at the mandi.'**
+  String get errLocationDenied;
+
+  /// No description provided for @errLocationOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on location (GPS) and try again.'**
+  String get errLocationOff;
+
+  /// No description provided for @errLocationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t get your location. Step into the open and try again.'**
+  String get errLocationFailed;
+
+  /// No description provided for @errOfflineReport.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Reports can\'t be saved to send later — they\'d be out of date. Send it when you have internet.'**
+  String get errOfflineReport;
+
+  /// No description provided for @errOfflinePost.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline. Tips and votes can be sent only with internet.'**
+  String get errOfflinePost;
+
+  /// No description provided for @errBadWords.
+  ///
+  /// In en, this message translates to:
+  /// **'Please write politely — some words aren\'t allowed.'**
+  String get errBadWords;
+
+  /// No description provided for @errPostLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You can write up to 3 tips a day.'**
+  String get errPostLimit;
+
+  /// No description provided for @errOwnReport.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t vote on your own report.'**
+  String get errOwnReport;
+
+  /// No description provided for @errOwnPost.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t report your own tip.'**
+  String get errOwnPost;
+
+  /// No description provided for @errReportExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This report is too old to vote on.'**
+  String get errReportExpired;
+
+  /// No description provided for @errRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'This was removed.'**
+  String get errRemoved;
+
+  /// No description provided for @recentReportsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent reports ({count})'**
+  String recentReportsTitle(int count);
+
+  /// No description provided for @reportWaitShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{wait} wait'**
+  String reportWaitShort(String wait);
+
+  /// No description provided for @reportVehiclesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} vehicles'**
+  String reportVehiclesShort(int n);
+
+  /// No description provided for @reportBuyersShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} buyers'**
+  String reportBuyersShort(int n);
+
+  /// No description provided for @stillRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Still right?'**
+  String get stillRight;
+
+  /// No description provided for @voteYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, still right'**
+  String get voteYes;
+
+  /// No description provided for @voteNo.
+  ///
+  /// In en, this message translates to:
+  /// **'No, it has changed'**
+  String get voteNo;
+
+  /// No description provided for @voteNearOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'You can answer \"Still right?\" when you\'re at the mandi (within 2 km).'**
+  String get voteNearOnly;
+
+  /// No description provided for @voteNeedLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on location to answer \"Still right?\".'**
+  String get voteNeedLocation;
+
+  /// No description provided for @voteCheckLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Check my location'**
+  String get voteCheckLocation;
+
+  /// No description provided for @ownReportTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Your report'**
+  String get ownReportTag;
+
+  /// No description provided for @voteThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks! It helps others trust the reports.'**
+  String get voteThanks;
+
+  /// No description provided for @postsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tips from farmers'**
+  String get postsTitle;
+
+  /// No description provided for @postsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No tips yet. Share something useful about this mandi.'**
+  String get postsEmpty;
+
+  /// No description provided for @writeTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a tip'**
+  String get writeTip;
+
+  /// No description provided for @tipLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tip'**
+  String get tipLabel;
+
+  /// No description provided for @tipHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Buyers leave by 2 pm'**
+  String get tipHint;
+
+  /// No description provided for @tipTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Write at least 5 letters.'**
+  String get tipTooShort;
+
+  /// No description provided for @tipCropLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop (optional)'**
+  String get tipCropLabel;
+
+  /// No description provided for @tipAnyCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Any crop'**
+  String get tipAnyCrop;
+
+  /// No description provided for @tipPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Post'**
+  String get tipPost;
+
+  /// No description provided for @tipPosted.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip posted. Thank you!'**
+  String get tipPosted;
+
+  /// No description provided for @tipRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Be polite. Up to 3 tips a day. Tips reported by 3 farmers are hidden.'**
+  String get tipRules;
+
+  /// No description provided for @tipMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get tipMenu;
+
+  /// No description provided for @flagTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Report this tip'**
+  String get flagTip;
+
+  /// No description provided for @flagWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'What is wrong with it?'**
+  String get flagWhy;
+
+  /// No description provided for @flagWrongInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong information'**
+  String get flagWrongInfo;
+
+  /// No description provided for @flagAbusive.
+  ///
+  /// In en, this message translates to:
+  /// **'Abusive'**
+  String get flagAbusive;
+
+  /// No description provided for @flagSpam.
+  ///
+  /// In en, this message translates to:
+  /// **'Spam'**
+  String get flagSpam;
+
+  /// No description provided for @flagOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get flagOther;
+
+  /// No description provided for @flagDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks. Tips reported by 3 farmers are hidden.'**
+  String get flagDone;
+
+  /// No description provided for @flagHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks. This tip is now hidden.'**
+  String get flagHidden;
+
+  /// No description provided for @flaggedByYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You reported this tip'**
+  String get flaggedByYou;
+
+  /// No description provided for @yourTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Your tip'**
+  String get yourTip;
+
+  /// No description provided for @deleteTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my tip'**
+  String get deleteTip;
+
+  /// No description provided for @deleteTipConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this tip?'**
+  String get deleteTipConfirm;
+
+  /// No description provided for @tipDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip deleted.'**
+  String get tipDeleted;
+
+  /// No description provided for @statusBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'{word} · ~{wait} wait · {ago}'**
+  String statusBadge(String word, String wait, String ago);
+
+  /// No description provided for @statusBadgeNoWait.
+  ///
+  /// In en, this message translates to:
+  /// **'{word} · {ago}'**
+  String statusBadgeNoWait(String word, String ago);
+
+  /// No description provided for @notifMandiBusyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{mandi} is busy'**
+  String notifMandiBusyTitle(String mandi);
+
+  /// No description provided for @notifMandiBusyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'About {wait} unloading wait now{vehicles}. Your trip is on {date}. Based on farmers\' reports.'**
+  String notifMandiBusyBody(String wait, String vehicles, String date);
+
+  /// No description provided for @notifVehiclesPart.
+  ///
+  /// In en, this message translates to:
+  /// **' (~{n} vehicles)'**
+  String notifVehiclesPart(int n);
+
+  /// No description provided for @prefMandiBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Busy mandi on my trip day'**
+  String get prefMandiBusy;
+
+  /// No description provided for @prefMandiBusyDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'When farmers report a long unloading wait (2 h or more) at the mandi of your trip today or tomorrow.'**
+  String get prefMandiBusyDesc;
+
+  /// No description provided for @channelMandiStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandi crowd'**
+  String get channelMandiStatus;
+
+  /// No description provided for @channelMandiStatusDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Long waits at the mandi of your trip'**
+  String get channelMandiStatusDesc;
+
+  /// No description provided for @tripMandiStatusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'At the mandi now'**
+  String get tripMandiStatusTitle;
+
+  /// No description provided for @vaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask by voice'**
+  String get vaTitle;
+
+  /// No description provided for @vaListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening… speak now'**
+  String get vaListening;
+
+  /// No description provided for @vaTapMic.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the mic and ask your question'**
+  String get vaTapMic;
+
+  /// No description provided for @vaExample.
+  ///
+  /// In en, this message translates to:
+  /// **'For example: \"Where should I sell 50 quintals of chilli?\"'**
+  String get vaExample;
+
+  /// No description provided for @vaTypeInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Type instead'**
+  String get vaTypeInstead;
+
+  /// No description provided for @vaTypeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your question'**
+  String get vaTypeHint;
+
+  /// No description provided for @vaSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask'**
+  String get vaSend;
+
+  /// No description provided for @vaHeard.
+  ///
+  /// In en, this message translates to:
+  /// **'You said'**
+  String get vaHeard;
+
+  /// No description provided for @vaUnderstood.
+  ///
+  /// In en, this message translates to:
+  /// **'Understood'**
+  String get vaUnderstood;
+
+  /// No description provided for @vaEditHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a chip to change it'**
+  String get vaEditHint;
+
+  /// No description provided for @vaThinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking…'**
+  String get vaThinking;
+
+  /// No description provided for @vaOpenDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Open details'**
+  String get vaOpenDetails;
+
+  /// No description provided for @vaStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get vaStop;
+
+  /// No description provided for @vaReplay.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay'**
+  String get vaReplay;
+
+  /// No description provided for @vaAskAgainButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask again'**
+  String get vaAskAgainButton;
+
+  /// No description provided for @vaSpeechLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech language'**
+  String get vaSpeechLanguage;
+
+  /// No description provided for @vaChipQty.
+  ///
+  /// In en, this message translates to:
+  /// **'{qty} q'**
+  String vaChipQty(String qty);
+
+  /// No description provided for @vaChipOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer {price}'**
+  String vaChipOffer(String price);
+
+  /// No description provided for @vaChipDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String vaChipDays(int days);
+
+  /// No description provided for @vaEditQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity (quintals)'**
+  String get vaEditQuantity;
+
+  /// No description provided for @vaEditOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Trader\'s offer (₹ per quintal)'**
+  String get vaEditOffer;
+
+  /// No description provided for @vaEditMandi.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandi name'**
+  String get vaEditMandi;
+
+  /// No description provided for @vaOk.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get vaOk;
+
+  /// No description provided for @vaCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get vaCancel;
+
+  /// No description provided for @vaIntentWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Where to sell'**
+  String get vaIntentWhere;
+
+  /// No description provided for @vaIntentPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get vaIntentPrice;
+
+  /// No description provided for @vaIntentOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Check offer'**
+  String get vaIntentOffer;
+
+  /// No description provided for @vaIntentWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell or wait'**
+  String get vaIntentWait;
+
+  /// No description provided for @vaIntentDues.
+  ///
+  /// In en, this message translates to:
+  /// **'My dues'**
+  String get vaIntentDues;
+
+  /// No description provided for @vaIntentOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open screen'**
+  String get vaIntentOpen;
+
+  /// No description provided for @vaIntentHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get vaIntentHelp;
+
+  /// No description provided for @vaIntentUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure'**
+  String get vaIntentUnknown;
+
+  /// No description provided for @vaAskCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Which crop is it?'**
+  String get vaAskCrop;
+
+  /// No description provided for @vaAskQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'How many quintals?'**
+  String get vaAskQuantity;
+
+  /// No description provided for @vaAskOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'What price per quintal is the trader offering?'**
+  String get vaAskOffer;
+
+  /// No description provided for @vaAskAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Sorry, I didn\'t understand. Please say it again.'**
+  String get vaAskAgain;
+
+  /// No description provided for @vaGiveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'I couldn\'t get all the details. Open the screen to fill them in.'**
+  String get vaGiveUp;
+
+  /// No description provided for @vaWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Best for {qty} quintals of {crop} ({variety}): {mandi}, about {net} after costs. That is {more} more than the nearest mandi, {nearest}.'**
+  String vaWhere(
+    String qty,
+    String crop,
+    String variety,
+    String mandi,
+    String net,
+    String more,
+    String nearest,
+  );
+
+  /// No description provided for @vaWhereNearest.
+  ///
+  /// In en, this message translates to:
+  /// **'Best for {qty} quintals of {crop} ({variety}): {mandi}, your nearest mandi, about {net} after costs.'**
+  String vaWhereNearest(
+    String qty,
+    String crop,
+    String variety,
+    String mandi,
+    String net,
+  );
+
+  /// No description provided for @vaWhereNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No recent {crop} prices near you within the Compare distance.'**
+  String vaWhereNone(String crop);
+
+  /// No description provided for @vaNeedLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'I need your location to compare mandis. Set your village in Settings.'**
+  String get vaNeedLocation;
+
+  /// No description provided for @vaNoTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Your transport choice is incomplete. Open Compare to set it.'**
+  String get vaNoTransport;
+
+  /// No description provided for @vaPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop} ({variety}) at {mandi}: {price} per quintal, {when}.'**
+  String vaPrice(
+    String crop,
+    String variety,
+    String mandi,
+    String price,
+    String when,
+  );
+
+  /// No description provided for @vaNearestNote.
+  ///
+  /// In en, this message translates to:
+  /// **'(nearest mandi with a recent price)'**
+  String get vaNearestNote;
+
+  /// No description provided for @vaMandiNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'I couldn\'t find a mandi called \"{name}\".'**
+  String vaMandiNotFound(String name);
+
+  /// No description provided for @vaNoPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'No recent price for {crop} at {mandi}.'**
+  String vaNoPrice(String crop, String mandi);
+
+  /// No description provided for @vaNoPriceNear.
+  ///
+  /// In en, this message translates to:
+  /// **'No recent {crop} price near you.'**
+  String vaNoPriceNear(String crop);
+
+  /// No description provided for @vaWhenToday.
+  ///
+  /// In en, this message translates to:
+  /// **'today'**
+  String get vaWhenToday;
+
+  /// No description provided for @vaWhenYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'yesterday'**
+  String get vaWhenYesterday;
+
+  /// No description provided for @vaOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer {offer} at {mandi}: {verdict}. Latest price there: {modal} per quintal, {when}.'**
+  String vaOffer(
+    String offer,
+    String mandi,
+    String verdict,
+    String modal,
+    String when,
+  );
+
+  /// No description provided for @vaOfferLess.
+  ///
+  /// In en, this message translates to:
+  /// **'That is {diff} less per quintal.'**
+  String vaOfferLess(String diff);
+
+  /// No description provided for @vaOfferMore.
+  ///
+  /// In en, this message translates to:
+  /// **'That is {diff} more per quintal.'**
+  String vaOfferMore(String diff);
+
+  /// No description provided for @vaOfferTotalLess.
+  ///
+  /// In en, this message translates to:
+  /// **'For {qty} quintals: {total} less.'**
+  String vaOfferTotalLess(String qty, String total);
+
+  /// No description provided for @vaOfferTotalMore.
+  ///
+  /// In en, this message translates to:
+  /// **'For {qty} quintals: {total} more.'**
+  String vaOfferTotalMore(String qty, String total);
+
+  /// No description provided for @vaOfferNoRef.
+  ///
+  /// In en, this message translates to:
+  /// **'No recent price for {crop} at {mandi} to compare the offer with.'**
+  String vaOfferNoRef(String crop, String mandi);
+
+  /// No description provided for @vaWait.
+  ///
+  /// In en, this message translates to:
+  /// **'{crop} at {mandi}: {headline}'**
+  String vaWait(String crop, String mandi, String headline);
+
+  /// No description provided for @vaDues.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending dues this season: {total} from {count} sales. {overdue, plural, =0{None is overdue.} =1{1 is overdue.} other{{overdue} are overdue.}}'**
+  String vaDues(String total, int count, int overdue);
+
+  /// No description provided for @vaDuesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No pending dues this season.'**
+  String get vaDuesNone;
+
+  /// No description provided for @vaHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'You can ask: where to sell (\"Where should I sell 50 quintals of chilli?\"), the price at a mandi, whether a trader\'s offer is fair, whether to sell now or wait, and your pending dues.'**
+  String get vaHelp;
+
+  /// No description provided for @vaOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening {screen}.'**
+  String vaOpening(String screen);
+
+  /// No description provided for @vaDisclaimerEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate only. Check at the mandi before you sell.'**
+  String get vaDisclaimerEstimate;
+
+  /// No description provided for @vaOfflineData.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline: using saved data.'**
+  String get vaOfflineData;
+
+  /// No description provided for @vaOfflineSpeech.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice input may not work offline. Type your question instead.'**
+  String get vaOfflineSpeech;
+
+  /// No description provided for @vaMicExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'MandiMitra uses the microphone only while you ask. Only the words you say, as text, are sent to understand the question.'**
+  String get vaMicExplain;
+
+  /// No description provided for @vaAllowMic.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow microphone'**
+  String get vaAllowMic;
+
+  /// No description provided for @vaMicDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone permission is off. You can still type, or allow the microphone in phone Settings.'**
+  String get vaMicDenied;
+
+  /// No description provided for @vaSttUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech recognition is not available on this phone. Please type.'**
+  String get vaSttUnavailable;
+
+  /// No description provided for @vaNoSpeech.
+  ///
+  /// In en, this message translates to:
+  /// **'I didn\'t hear anything. Tap the mic and try again, or type.'**
+  String get vaNoSpeech;
+
+  /// No description provided for @vaTtsMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'No Telugu voice on this phone, so the answer is shown as text. Add Telugu in Google Speech Services to hear it.'**
+  String get vaTtsMissing;
+
+  /// No description provided for @vaError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get vaError;
+
+  /// No description provided for @vaAnswerIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Answer in'**
+  String get vaAnswerIn;
+
+  /// No description provided for @vaAnswerAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Same language as your question'**
+  String get vaAnswerAuto;
+
+  /// No description provided for @vaTtsOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Telugu voice'**
+  String get vaTtsOpenSettings;
+
+  /// No description provided for @vaWaitGainPerQ.
+  ///
+  /// In en, this message translates to:
+  /// **'{mandi}: {crop} — waiting may help: about {amount} more per quintal {days, plural, =1{by tomorrow} other{in {days} days}} (not certain).'**
+  String vaWaitGainPerQ(Object mandi, Object crop, Object amount, int days);
+
+  /// No description provided for @vaWaitGainTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{mandi}: {crop} — waiting may help: about {amount} more for {qty} q {days, plural, =1{by tomorrow} other{in {days} days}}, after holding costs (not certain).'**
+  String vaWaitGainTotal(
+    Object mandi,
+    Object crop,
+    Object amount,
+    Object qty,
+    int days,
+  );
+
+  /// No description provided for @vaWhenDayBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'the day before yesterday'**
+  String get vaWhenDayBefore;
+
+  /// No description provided for @vaWhenOnDate.
+  ///
+  /// In en, this message translates to:
+  /// **'on {date}'**
+  String vaWhenOnDate(int day, String date);
+
+  /// No description provided for @vaWaitRange.
+  ///
+  /// In en, this message translates to:
+  /// **'{mandi}: {crop} — we can\'t say clearly whether the price will go up or down.'**
+  String vaWaitRange(Object mandi, Object crop);
+
+  /// No description provided for @vaWaitRangeAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'For {days} days we can\'t say clearly whether the price will go up or down.'**
+  String vaWaitRangeAsked(int days);
 }
 
 class _AppLocalizationsDelegate

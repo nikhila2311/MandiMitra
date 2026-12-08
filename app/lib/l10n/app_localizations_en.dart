@@ -1802,7 +1802,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quietHoursDesc =>
-      'Price, estimate and best-mandi messages wait in the inbox. Pooling and payments still ring.';
+      'Price, estimate, best-mandi and busy-mandi messages wait in the inbox. Pooling and payments still ring.';
 
   @override
   String get quietFrom => 'From';
@@ -2039,4 +2039,743 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get chartGradeMixed =>
       'Grade: FAQ where reported, otherwise the median of grades';
+
+  @override
+  String get statusTitle => 'Live status';
+
+  @override
+  String get crowdLow => 'Low crowd';
+
+  @override
+  String get crowdMedium => 'Medium crowd';
+
+  @override
+  String get crowdHigh => 'High crowd';
+
+  @override
+  String get crowdVeryHigh => 'Very high crowd';
+
+  @override
+  String get crowdChoiceLow => 'Low';
+
+  @override
+  String get crowdChoiceMedium => 'Medium';
+
+  @override
+  String get crowdChoiceHigh => 'High';
+
+  @override
+  String get crowdChoiceVeryHigh => 'Very high';
+
+  @override
+  String get badgeLow => 'Not busy';
+
+  @override
+  String get badgeMedium => 'Some crowd';
+
+  @override
+  String get badgeHigh => 'Busy';
+
+  @override
+  String get badgeVeryHigh => 'Very busy';
+
+  @override
+  String waitHM(int h, int m) {
+    return '$h h $m min';
+  }
+
+  @override
+  String waitH(int h) {
+    return '$h h';
+  }
+
+  @override
+  String waitM(int m) {
+    return '$m min';
+  }
+
+  @override
+  String get agoJustNow => 'just now';
+
+  @override
+  String agoText(String time) {
+    return '$time ago';
+  }
+
+  @override
+  String statusWait(String wait) {
+    return 'About $wait unloading wait';
+  }
+
+  @override
+  String statusVehicles(int n) {
+    return '~$n vehicles waiting';
+  }
+
+  @override
+  String statusBuyers(int n) {
+    return 'Buyers: $n';
+  }
+
+  @override
+  String get statusOpen => 'Market open';
+
+  @override
+  String get statusClosed => 'Market closed';
+
+  @override
+  String statusBasedOn(int count, String ago) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reports',
+      one: '1 report',
+    );
+    return 'Based on $_temp0 · newest $ago';
+  }
+
+  @override
+  String get statusNoReports => 'No reports in the last 4 hours';
+
+  @override
+  String get statusNoReportsHint =>
+      'Are you at this mandi? Tell others how it is.';
+
+  @override
+  String get statusFromFarmers =>
+      'Told by farmers at the mandi. May not be exact.';
+
+  @override
+  String statusOfflineAt(String time) {
+    return 'Last loaded $time (offline)';
+  }
+
+  @override
+  String get statusLoadFailed => 'Couldn\'t load the live status.';
+
+  @override
+  String get reportNowButton => 'Report how it is now';
+
+  @override
+  String get reportFormTitle => 'How is it now?';
+
+  @override
+  String get reportCrowdQ => 'How crowded is it?';
+
+  @override
+  String get reportWaitQ => 'Unloading wait';
+
+  @override
+  String get reportVehiclesQ => 'Vehicles waiting';
+
+  @override
+  String get reportBuyersQ => 'Buyers buying now';
+
+  @override
+  String get reportOpenQ => 'Is the market open?';
+
+  @override
+  String get reportOpenYes => 'Open';
+
+  @override
+  String get reportOpenNo => 'Closed';
+
+  @override
+  String get notSure => 'Not sure';
+
+  @override
+  String get reportNoteLabel => 'Short note (optional)';
+
+  @override
+  String get reportNoteHint => 'e.g. Gate 2 is faster';
+
+  @override
+  String get reportSend => 'Send report';
+
+  @override
+  String get reportNeedCrowd => 'Choose how crowded it is.';
+
+  @override
+  String get reportNoteTooLong => 'Keep the note under 140 letters.';
+
+  @override
+  String get reportCheckingLocation => 'Checking that you\'re at the mandi…';
+
+  @override
+  String get reportSent => 'Thank you! Your report is shared.';
+
+  @override
+  String get reportPrivacy =>
+      'Others see only the values and the time — never your name or location.';
+
+  @override
+  String get reportOnlyAtMandi =>
+      'You can report only when you\'re at the mandi (within 2 km).';
+
+  @override
+  String errTooFar(String km) {
+    return 'You\'re about $km km away. You can report only when you\'re at the mandi (within 2 km).';
+  }
+
+  @override
+  String errTooSoon(int min) {
+    return 'You reported here a short while ago. You can report again in $min min.';
+  }
+
+  @override
+  String get errDailyLimit =>
+      'You\'ve sent 10 reports today, the most allowed. Please try again tomorrow.';
+
+  @override
+  String get errMandiUnverified =>
+      'This mandi\'s location isn\'t confirmed yet, so reports are off here.';
+
+  @override
+  String get errLocationDenied =>
+      'Allow location so we can check that you\'re at the mandi.';
+
+  @override
+  String get errLocationOff => 'Turn on location (GPS) and try again.';
+
+  @override
+  String get errLocationFailed =>
+      'Couldn\'t get your location. Step into the open and try again.';
+
+  @override
+  String get errOfflineReport =>
+      'You\'re offline. Reports can\'t be saved to send later — they\'d be out of date. Send it when you have internet.';
+
+  @override
+  String get errOfflinePost =>
+      'You\'re offline. Tips and votes can be sent only with internet.';
+
+  @override
+  String get errBadWords =>
+      'Please write politely — some words aren\'t allowed.';
+
+  @override
+  String get errPostLimit => 'You can write up to 3 tips a day.';
+
+  @override
+  String get errOwnReport => 'You can\'t vote on your own report.';
+
+  @override
+  String get errOwnPost => 'You can\'t report your own tip.';
+
+  @override
+  String get errReportExpired => 'This report is too old to vote on.';
+
+  @override
+  String get errRemoved => 'This was removed.';
+
+  @override
+  String recentReportsTitle(int count) {
+    return 'Recent reports ($count)';
+  }
+
+  @override
+  String reportWaitShort(String wait) {
+    return '$wait wait';
+  }
+
+  @override
+  String reportVehiclesShort(int n) {
+    return '$n vehicles';
+  }
+
+  @override
+  String reportBuyersShort(int n) {
+    return '$n buyers';
+  }
+
+  @override
+  String get stillRight => 'Still right?';
+
+  @override
+  String get voteYes => 'Yes, still right';
+
+  @override
+  String get voteNo => 'No, it has changed';
+
+  @override
+  String get voteNearOnly =>
+      'You can answer \"Still right?\" when you\'re at the mandi (within 2 km).';
+
+  @override
+  String get voteNeedLocation => 'Turn on location to answer \"Still right?\".';
+
+  @override
+  String get voteCheckLocation => 'Check my location';
+
+  @override
+  String get ownReportTag => 'Your report';
+
+  @override
+  String get voteThanks => 'Thanks! It helps others trust the reports.';
+
+  @override
+  String get postsTitle => 'Tips from farmers';
+
+  @override
+  String get postsEmpty =>
+      'No tips yet. Share something useful about this mandi.';
+
+  @override
+  String get writeTip => 'Write a tip';
+
+  @override
+  String get tipLabel => 'Your tip';
+
+  @override
+  String get tipHint => 'e.g. Buyers leave by 2 pm';
+
+  @override
+  String get tipTooShort => 'Write at least 5 letters.';
+
+  @override
+  String get tipCropLabel => 'Crop (optional)';
+
+  @override
+  String get tipAnyCrop => 'Any crop';
+
+  @override
+  String get tipPost => 'Post';
+
+  @override
+  String get tipPosted => 'Tip posted. Thank you!';
+
+  @override
+  String get tipRules =>
+      'Be polite. Up to 3 tips a day. Tips reported by 3 farmers are hidden.';
+
+  @override
+  String get tipMenu => 'More options';
+
+  @override
+  String get flagTip => 'Report this tip';
+
+  @override
+  String get flagWhy => 'What is wrong with it?';
+
+  @override
+  String get flagWrongInfo => 'Wrong information';
+
+  @override
+  String get flagAbusive => 'Abusive';
+
+  @override
+  String get flagSpam => 'Spam';
+
+  @override
+  String get flagOther => 'Other';
+
+  @override
+  String get flagDone => 'Thanks. Tips reported by 3 farmers are hidden.';
+
+  @override
+  String get flagHidden => 'Thanks. This tip is now hidden.';
+
+  @override
+  String get flaggedByYou => 'You reported this tip';
+
+  @override
+  String get yourTip => 'Your tip';
+
+  @override
+  String get deleteTip => 'Delete my tip';
+
+  @override
+  String get deleteTipConfirm => 'Delete this tip?';
+
+  @override
+  String get tipDeleted => 'Tip deleted.';
+
+  @override
+  String statusBadge(String word, String wait, String ago) {
+    return '$word · ~$wait wait · $ago';
+  }
+
+  @override
+  String statusBadgeNoWait(String word, String ago) {
+    return '$word · $ago';
+  }
+
+  @override
+  String notifMandiBusyTitle(String mandi) {
+    return '$mandi is busy';
+  }
+
+  @override
+  String notifMandiBusyBody(String wait, String vehicles, String date) {
+    return 'About $wait unloading wait now$vehicles. Your trip is on $date. Based on farmers\' reports.';
+  }
+
+  @override
+  String notifVehiclesPart(int n) {
+    return ' (~$n vehicles)';
+  }
+
+  @override
+  String get prefMandiBusy => 'Busy mandi on my trip day';
+
+  @override
+  String get prefMandiBusyDesc =>
+      'When farmers report a long unloading wait (2 h or more) at the mandi of your trip today or tomorrow.';
+
+  @override
+  String get channelMandiStatus => 'Mandi crowd';
+
+  @override
+  String get channelMandiStatusDesc => 'Long waits at the mandi of your trip';
+
+  @override
+  String get tripMandiStatusTitle => 'At the mandi now';
+
+  @override
+  String get vaTitle => 'Ask by voice';
+
+  @override
+  String get vaListening => 'Listening… speak now';
+
+  @override
+  String get vaTapMic => 'Tap the mic and ask your question';
+
+  @override
+  String get vaExample =>
+      'For example: \"Where should I sell 50 quintals of chilli?\"';
+
+  @override
+  String get vaTypeInstead => 'Type instead';
+
+  @override
+  String get vaTypeHint => 'Type your question';
+
+  @override
+  String get vaSend => 'Ask';
+
+  @override
+  String get vaHeard => 'You said';
+
+  @override
+  String get vaUnderstood => 'Understood';
+
+  @override
+  String get vaEditHint => 'Tap a chip to change it';
+
+  @override
+  String get vaThinking => 'Thinking…';
+
+  @override
+  String get vaOpenDetails => 'Open details';
+
+  @override
+  String get vaStop => 'Stop';
+
+  @override
+  String get vaReplay => 'Replay';
+
+  @override
+  String get vaAskAgainButton => 'Ask again';
+
+  @override
+  String get vaSpeechLanguage => 'Speech language';
+
+  @override
+  String vaChipQty(String qty) {
+    return '$qty q';
+  }
+
+  @override
+  String vaChipOffer(String price) {
+    return 'Offer $price';
+  }
+
+  @override
+  String vaChipDays(int days) {
+    return '$days days';
+  }
+
+  @override
+  String get vaEditQuantity => 'Quantity (quintals)';
+
+  @override
+  String get vaEditOffer => 'Trader\'s offer (₹ per quintal)';
+
+  @override
+  String get vaEditMandi => 'Mandi name';
+
+  @override
+  String get vaOk => 'OK';
+
+  @override
+  String get vaCancel => 'Cancel';
+
+  @override
+  String get vaIntentWhere => 'Where to sell';
+
+  @override
+  String get vaIntentPrice => 'Price';
+
+  @override
+  String get vaIntentOffer => 'Check offer';
+
+  @override
+  String get vaIntentWait => 'Sell or wait';
+
+  @override
+  String get vaIntentDues => 'My dues';
+
+  @override
+  String get vaIntentOpen => 'Open screen';
+
+  @override
+  String get vaIntentHelp => 'Help';
+
+  @override
+  String get vaIntentUnknown => 'Not sure';
+
+  @override
+  String get vaAskCrop => 'Which crop is it?';
+
+  @override
+  String get vaAskQuantity => 'How many quintals?';
+
+  @override
+  String get vaAskOffer => 'What price per quintal is the trader offering?';
+
+  @override
+  String get vaAskAgain => 'Sorry, I didn\'t understand. Please say it again.';
+
+  @override
+  String get vaGiveUp =>
+      'I couldn\'t get all the details. Open the screen to fill them in.';
+
+  @override
+  String vaWhere(
+    String qty,
+    String crop,
+    String variety,
+    String mandi,
+    String net,
+    String more,
+    String nearest,
+  ) {
+    return 'Best for $qty quintals of $crop ($variety): $mandi, about $net after costs. That is $more more than the nearest mandi, $nearest.';
+  }
+
+  @override
+  String vaWhereNearest(
+    String qty,
+    String crop,
+    String variety,
+    String mandi,
+    String net,
+  ) {
+    return 'Best for $qty quintals of $crop ($variety): $mandi, your nearest mandi, about $net after costs.';
+  }
+
+  @override
+  String vaWhereNone(String crop) {
+    return 'No recent $crop prices near you within the Compare distance.';
+  }
+
+  @override
+  String get vaNeedLocation =>
+      'I need your location to compare mandis. Set your village in Settings.';
+
+  @override
+  String get vaNoTransport =>
+      'Your transport choice is incomplete. Open Compare to set it.';
+
+  @override
+  String vaPrice(
+    String crop,
+    String variety,
+    String mandi,
+    String price,
+    String when,
+  ) {
+    return '$crop ($variety) at $mandi: $price per quintal, $when.';
+  }
+
+  @override
+  String get vaNearestNote => '(nearest mandi with a recent price)';
+
+  @override
+  String vaMandiNotFound(String name) {
+    return 'I couldn\'t find a mandi called \"$name\".';
+  }
+
+  @override
+  String vaNoPrice(String crop, String mandi) {
+    return 'No recent price for $crop at $mandi.';
+  }
+
+  @override
+  String vaNoPriceNear(String crop) {
+    return 'No recent $crop price near you.';
+  }
+
+  @override
+  String get vaWhenToday => 'today';
+
+  @override
+  String get vaWhenYesterday => 'yesterday';
+
+  @override
+  String vaOffer(
+    String offer,
+    String mandi,
+    String verdict,
+    String modal,
+    String when,
+  ) {
+    return 'Offer $offer at $mandi: $verdict. Latest price there: $modal per quintal, $when.';
+  }
+
+  @override
+  String vaOfferLess(String diff) {
+    return 'That is $diff less per quintal.';
+  }
+
+  @override
+  String vaOfferMore(String diff) {
+    return 'That is $diff more per quintal.';
+  }
+
+  @override
+  String vaOfferTotalLess(String qty, String total) {
+    return 'For $qty quintals: $total less.';
+  }
+
+  @override
+  String vaOfferTotalMore(String qty, String total) {
+    return 'For $qty quintals: $total more.';
+  }
+
+  @override
+  String vaOfferNoRef(String crop, String mandi) {
+    return 'No recent price for $crop at $mandi to compare the offer with.';
+  }
+
+  @override
+  String vaWait(String crop, String mandi, String headline) {
+    return '$crop at $mandi: $headline';
+  }
+
+  @override
+  String vaDues(String total, int count, int overdue) {
+    String _temp0 = intl.Intl.pluralLogic(
+      overdue,
+      locale: localeName,
+      other: '$overdue are overdue.',
+      one: '1 is overdue.',
+      zero: 'None is overdue.',
+    );
+    return 'Pending dues this season: $total from $count sales. $_temp0';
+  }
+
+  @override
+  String get vaDuesNone => 'No pending dues this season.';
+
+  @override
+  String get vaHelp =>
+      'You can ask: where to sell (\"Where should I sell 50 quintals of chilli?\"), the price at a mandi, whether a trader\'s offer is fair, whether to sell now or wait, and your pending dues.';
+
+  @override
+  String vaOpening(String screen) {
+    return 'Opening $screen.';
+  }
+
+  @override
+  String get vaDisclaimerEstimate =>
+      'Estimate only. Check at the mandi before you sell.';
+
+  @override
+  String get vaOfflineData => 'Offline: using saved data.';
+
+  @override
+  String get vaOfflineSpeech =>
+      'Voice input may not work offline. Type your question instead.';
+
+  @override
+  String get vaMicExplain =>
+      'MandiMitra uses the microphone only while you ask. Only the words you say, as text, are sent to understand the question.';
+
+  @override
+  String get vaAllowMic => 'Allow microphone';
+
+  @override
+  String get vaMicDenied =>
+      'Microphone permission is off. You can still type, or allow the microphone in phone Settings.';
+
+  @override
+  String get vaSttUnavailable =>
+      'Speech recognition is not available on this phone. Please type.';
+
+  @override
+  String get vaNoSpeech =>
+      'I didn\'t hear anything. Tap the mic and try again, or type.';
+
+  @override
+  String get vaTtsMissing =>
+      'No Telugu voice on this phone, so the answer is shown as text. Add Telugu in Google Speech Services to hear it.';
+
+  @override
+  String get vaError => 'Something went wrong. Please try again.';
+
+  @override
+  String get vaAnswerIn => 'Answer in';
+
+  @override
+  String get vaAnswerAuto => 'Same language as your question';
+
+  @override
+  String get vaTtsOpenSettings => 'Add Telugu voice';
+
+  @override
+  String vaWaitGainPerQ(Object mandi, Object crop, Object amount, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'in $days days',
+      one: 'by tomorrow',
+    );
+    return '$mandi: $crop — waiting may help: about $amount more per quintal $_temp0 (not certain).';
+  }
+
+  @override
+  String vaWaitGainTotal(
+    Object mandi,
+    Object crop,
+    Object amount,
+    Object qty,
+    int days,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'in $days days',
+      one: 'by tomorrow',
+    );
+    return '$mandi: $crop — waiting may help: about $amount more for $qty q $_temp0, after holding costs (not certain).';
+  }
+
+  @override
+  String get vaWhenDayBefore => 'the day before yesterday';
+
+  @override
+  String vaWhenOnDate(int day, String date) {
+    return 'on $date';
+  }
+
+  @override
+  String vaWaitRange(Object mandi, Object crop) {
+    return '$mandi: $crop — we can\'t say clearly whether the price will go up or down.';
+  }
+
+  @override
+  String vaWaitRangeAsked(int days) {
+    return 'For $days days we can\'t say clearly whether the price will go up or down.';
+  }
 }

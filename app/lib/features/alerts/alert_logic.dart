@@ -98,11 +98,10 @@ class MandiTarget extends NotifTarget {
   final bool forecast;
 
   @override
-  String get location => Uri(path: '/mandis/mandi/$mandiId', queryParameters: {
-        'crop': ?crop,
-        'variety': ?variety,
-        if (forecast) 'forecast': '1',
-      }).toString();
+  String get location {
+    final q = {'crop': ?crop, 'variety': ?variety, if (forecast) 'forecast': '1'};
+    return Uri(path: '/mandis/mandi/$mandiId', queryParameters: q.isEmpty ? null : q).toString();
+  }
 
   @override
   bool operator ==(Object other) =>
@@ -168,6 +167,9 @@ NotifTarget targetFor(String type, Map<String, dynamic> data) {
     case 'trip_cancelled':
       final id = _int(data['trip_id']);
       return id == null ? const InboxTarget() : TripTarget(id);
+    case 'mandi_busy':
+      final id = _int(data['mandi_id']);
+      return id == null ? const InboxTarget() : MandiTarget(id);
     case 'payment_due':
     case 'payment_overdue':
       final id = _str(data['sale_id']);
@@ -182,6 +184,7 @@ String channelFor(String type) => switch (type) {
       'price_alert' || 'price_summary' => 'price_alerts',
       'trip_request' || 'request_accepted' || 'request_rejected' || 'trip_cancelled' => 'pooling',
       'payment_due' || 'payment_overdue' => 'payments',
+      'mandi_busy' => 'mandi_status',
       _ => 'forecast_digest',
     };
 

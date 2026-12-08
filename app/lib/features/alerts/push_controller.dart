@@ -19,6 +19,7 @@ ChannelNames channelNames(AppLocalizations l) => ChannelNames({
       'pooling': (l.channelPooling, l.channelPoolingDesc),
       'payments': (l.channelPayments, l.channelPaymentsDesc),
       'forecast_digest': (l.channelForecastDigest, l.channelForecastDigestDesc),
+      'mandi_status': (l.channelMandiStatus, l.channelMandiStatusDesc),
     });
 
 /// Push permission, this phone's token on the server, and opening the right screen

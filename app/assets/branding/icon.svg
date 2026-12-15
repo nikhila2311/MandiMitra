@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- MandiMitra icon source (vector). PNGs are drawn by tool/make_icon.py. -->
+  <rect width="1024" height="1024" fill="#1B5E20"/>
+  <g transform="rotate(-45 512 512)">
+    <path d="M144 512 C 300 290, 724 290, 880 512 C 724 734, 300 734, 144 512 Z" fill="#FFFFFF"/>
+  </g>
+  <line x1="252" y1="772" x2="186" y2="838" stroke="#FFFFFF" stroke-width="33" stroke-linecap="round"/>
+  <text x="512" y="512" font-family="Noto Sans, sans-serif" font-weight="700" font-size="376"
+        fill="#1B5E20" text-anchor="middle" dominant-baseline="central">&#8377;</text>
+</svg>

@@ -1,0 +1,39 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets
+.env
+# Firebase app config (download from the Firebase console, see docs/push_setup.md)
+app/android/app/google-services.json
+app/ios/Runner/GoogleService-Info.plist
+.env.*
+!.env.example
+
+# Data caches / outputs
+data_pipeline/cache/
+data_pipeline/output/
+data_pipeline/backup/
+data_pipeline/logs/
+data_pipeline/models/
+data_pipeline/raw_history/*
+!data_pipeline/raw_history/.gitkeep
+
+# Flutter / Dart build dirs
+app/build/
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/android/.gradle/
+app/android/local.properties
+app/ios/Pods/
+*.iml
+.idea/
+
+# Local assistant config
+.env.example
+
+# Supabase CLI link state
+supabase/.temp/

@@ -1,0 +1,40 @@
+name: supabase-keepalive
+
+# Free Supabase projects pause after 7 days without activity. One tiny read a day
+# keeps the project awake. Uses the public (anon / publishable) key only; mandis is
+# readable by anon (001_init.sql policy "public read mandis"). A failed request fails
+# the job, so GitHub emails the repo owner.
+
+on:
+  schedule:
+    - cron: '0 6 * * *' # 06:00 UTC = 11:30 IST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read one mandi row
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SUPABASE_URL}" ] || [ -z "${SUPABASE_ANON_KEY}" ]; then
+            echo "::error::Add repository secrets SUPABASE_URL and SUPABASE_ANON_KEY"
+            exit 1
+          fi
+          body=$(curl --silent --show-error --fail-with-body \
+            --retry 3 --retry-delay 10 --retry-all-errors --max-time 30 \
+            -H "apikey: ${SUPABASE_ANON_KEY}" \
+            "${SUPABASE_URL%/}/rest/v1/mandis?select=id&limit=1")
+          # expect a JSON array with one row, e.g. [{"id":1}]
+          if ! echo "$body" | jq -e 'type == "array" and length == 1' > /dev/null; then
+            echo "::error::Unexpected response from Supabase: $body"
+            exit 1
+          fi
+          echo "Supabase is awake: $(date -u +%FT%TZ)"

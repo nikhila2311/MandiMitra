@@ -1,0 +1,2348 @@
+{
+  "@@locale": "en",
+  "appName": "MandiMitra",
+  "tagline": "Know where to sell, when to sell, and how much reaches your pocket.",
+  "continueWithGoogle": "Continue with Google",
+  "languageLabel": "Language",
+  "langTelugu": "తెలుగు",
+  "langEnglish": "English",
+  "loading": "Loading…",
+  "retry": "Try again",
+  "errNoInternet": "No internet connection. Please check your data or Wi-Fi and try again.",
+  "errSignInCancelled": "Sign-in was cancelled.",
+  "errSignInFailed": "Sign-in failed. Please try again.",
+  "errNotConfigured": "App is not configured. Missing env.json values.",
+  "errGeneric": "Something went wrong. Please try again.",
+  "profileSetupTitle": "Your details",
+  "editProfileTitle": "Edit profile",
+  "nameLabel": "Your name",
+  "nameRequired": "Please enter your name",
+  "villageLabel": "Village",
+  "villageRequired": "Please enter your village",
+  "stateLabel": "State",
+  "districtLabel": "District",
+  "districtRequired": "Please choose your district",
+  "stateAP": "Andhra Pradesh",
+  "stateTS": "Telangana",
+  "useMyLocation": "Use my location",
+  "locationSaved": "Location saved ({lat}, {lng})",
+  "@locationSaved": {
+    "placeholders": {
+      "lat": {
+        "type": "String"
+      },
+      "lng": {
+        "type": "String"
+      }
+    }
+  },
+  "locationDenied": "Location permission denied. You can still type your village.",
+  "locationOff": "Location is turned off. Turn it on, or just type your village.",
+  "locationFailed": "Could not get location. You can still type your village.",
+  "cropsLabel": "Crops you grow",
+  "cropsRequired": "Please choose at least one crop",
+  "save": "Save",
+  "saved": "Saved",
+  "saveFailed": "Could not save. Please check internet and try again.",
+  "cropRedChilli": "Red chilli",
+  "cropCotton": "Cotton",
+  "cropPaddy": "Paddy",
+  "cropGroundnut": "Groundnut",
+  "cropTomato": "Tomato",
+  "cropOnion": "Onion",
+  "navHome": "Home",
+  "navCompare": "Compare",
+  "navMandis": "Mandis",
+  "navPooling": "Pooling",
+  "navMySales": "My Sales",
+  "comingInModule": "Coming in Module {n}",
+  "@comingInModule": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "homeGreeting": "Namaste, {name}!",
+  "@homeGreeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "yourCrops": "Your crops",
+  "settingsTitle": "Settings",
+  "signOut": "Sign out",
+  "poolTitle": "Truck pooling",
+  "poolPostTrip": "I have a vehicle / I'm going — post a trip",
+  "poolFindTrip": "Find a shared trip",
+  "poolMyTrips": "My trips",
+  "poolMyRequests": "My requests",
+  "poolNoTrips": "You have not posted any trips yet.",
+  "poolNoRequests": "You have not asked to join any trip yet.",
+  "poolPendingCount": "{n} waiting",
+  "@poolPendingCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "tripStatusOpen": "Open",
+  "tripStatusFull": "Full",
+  "tripStatusCompleted": "Completed",
+  "tripStatusCancelled": "Cancelled",
+  "reqStatusPending": "Waiting",
+  "reqStatusAccepted": "Accepted",
+  "reqStatusRejected": "Not accepted",
+  "reqStatusCancelled": "Cancelled",
+  "postTripTitle": "Post a trip",
+  "fieldCrop": "Crop",
+  "fieldMyQuantity": "My quantity (quintals)",
+  "fieldMandi": "Destination mandi",
+  "chooseMandi": "Choose mandi",
+  "searchMandi": "Search mandi or district",
+  "noMandis": "No mandis found.",
+  "fieldDate": "Travel date",
+  "fieldWindow": "Time window",
+  "windowFrom": "From",
+  "windowTo": "To",
+  "fieldPickupVillage": "Pickup village",
+  "fieldVehicleType": "Vehicle",
+  "vehTractor": "Tractor",
+  "vehAuto": "Auto",
+  "vehMiniTruck": "Mini truck",
+  "vehLorry": "Lorry",
+  "vehOther": "Other",
+  "fieldCapacity": "Vehicle capacity (quintals)",
+  "fieldCost": "Vehicle cost (₹) — leave empty if not hired yet",
+  "fieldPhone": "Contact phone",
+  "phoneHint": "Shown only to people on a confirmed trip with you",
+  "fieldNotes": "Notes (optional)",
+  "postTripButton": "Post trip",
+  "tripPosted": "Trip posted",
+  "errQuantity": "Enter a quantity more than 0",
+  "errCapacity": "Enter the vehicle capacity",
+  "errCapacityBelow": "Capacity must be at least your own quantity",
+  "errWindow": "End time must be after start time",
+  "errCost": "Enter cost in whole rupees, or leave empty",
+  "errPhone": "Enter a 10-digit mobile number",
+  "errMandi": "Please choose a mandi",
+  "findRadius": "Pickup within {km} km",
+  "@findRadius": {
+    "placeholders": {
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "findSearch": "Search",
+  "findNoResults": "No matching trips yet. Try another date, a wider distance, or post your own trip.",
+  "findNeedLocation": "Add your location in your profile to see trips near you.",
+  "spaceLeft": "{q} q space left",
+  "@spaceLeft": {
+    "placeholders": {
+      "q": {
+        "type": "String"
+      }
+    }
+  },
+  "yourShare": "Your share about ₹{amount}",
+  "@yourShare": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "costNotFixed": "Vehicle cost not fixed yet",
+  "distanceKm": "{km} km",
+  "@distanceKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "quintals": "{q} q",
+  "@quintals": {
+    "placeholders": {
+      "q": {
+        "type": "String"
+      }
+    }
+  },
+  "tripTitle": "Trip",
+  "tripPostedBy": "Posted by {name}",
+  "@tripPostedBy": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "membersTitle": "On this trip",
+  "colName": "Name",
+  "colQuantity": "Quantity",
+  "colPickup": "Pickup",
+  "colShare": "Share (₹)",
+  "costSplitTitle": "Cost split (total ₹{total})",
+  "@costSplitTitle": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "ownerTag": "owner",
+  "requestTitle": "Ask to join",
+  "requestMessage": "Message (optional)",
+  "requestSend": "Send request",
+  "requestSent": "Request sent",
+  "requestWaiting": "Your request is waiting for the owner.",
+  "requestRejected": "The owner did not accept your request.",
+  "requestCancel": "Cancel my request",
+  "requestCancelledInfo": "You cancelled your request. You can send it again.",
+  "pendingTitle": "Requests waiting for you",
+  "noPending": "No new requests.",
+  "accept": "Accept",
+  "reject": "Reject",
+  "confirmedTitle": "Confirmed trip",
+  "confirmedHint": "Call each other to fix the exact pickup time.",
+  "call": "Call",
+  "phoneHidden": "Phone numbers are shared only after the owner accepts.",
+  "cancelTrip": "Cancel trip",
+  "cancelTripConfirm": "Cancel this trip? Pending requests will be turned down.",
+  "markCompleted": "Mark as completed",
+  "yes": "Yes",
+  "no": "No",
+  "errOwnTrip": "This is your own trip.",
+  "errTripNotOpen": "This trip is no longer taking requests.",
+  "errOverCapacity": "Not enough space left in the vehicle.",
+  "errNotAllowed": "You are not allowed to do that.",
+  "errTripClosed": "This trip is closed.",
+  "errNotFound": "Trip not found.",
+  "youTag": "you",
+  "tripHappenedQ": "Did this trip happen?",
+  "pricesTitle": "Mandi prices",
+  "allVarieties": "All varieties",
+  "sortNearest": "Nearest",
+  "sortHighest": "Highest price",
+  "freshToday": "today",
+  "freshYesterday": "yesterday",
+  "freshDaysOld": "{n} days old",
+  "@freshDaysOld": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "priceDate": "Price date: {date}",
+  "@priceDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "locationNotVerified": "location not verified",
+  "varietyCount": "{n, plural, =1{1 variety} other{{n} varieties}}",
+  "@varietyCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "lastUpdatedOffline": "Last updated: {time} (offline)",
+  "@lastUpdatedOffline": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "lastUpdatedFailed": "Last updated: {time} (could not refresh)",
+  "@lastUpdatedFailed": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "noPricesNearby": "No prices in the last 14 days for this crop near you. Try \"All varieties\" or another crop.",
+  "pricesNeedLocation": "Your location is not set, so distances are not shown. Add it in your profile.",
+  "perQuintal": "per quintal",
+  "minMaxRange": "Min–max {range}",
+  "@minMaxRange": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "openInMaps": "Open in maps",
+  "latestPricesTitle": "Latest prices (all crops)",
+  "noPricesAtMandi": "No prices at this mandi in the last 14 days.",
+  "chartTitle": "Last 30 days",
+  "chartLegend": "Line = modal price · shaded band = min–max",
+  "chartTapHint": "Tap a point to see that day's prices.",
+  "dayPrices": "{date}: modal {modal} · min–max {range}",
+  "@dayPrices": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "modal": {
+        "type": "String"
+      },
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "varietyLabel": "Variety",
+  "todaysPricesTitle": "Today's prices for your crops",
+  "nearestMandi": "Nearest: {mandi}",
+  "@nearestMandi": {
+    "placeholders": {
+      "mandi": {
+        "type": "String"
+      }
+    }
+  },
+  "bestWithin": "Best within {km} km: {mandi}",
+  "@bestWithin": {
+    "placeholders": {
+      "km": {
+        "type": "int"
+      },
+      "mandi": {
+        "type": "String"
+      }
+    }
+  },
+  "noPricesWithin": "No prices within {km} km in the last 14 days.",
+  "@noPricesWithin": {
+    "placeholders": {
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "seeAllMandis": "See all mandis",
+  "unverifiedSection": "Mandis without verified location ({n})",
+  "@unverifiedSection": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "radiusAll": "All AP+TS",
+  "radiusWithin": "{km} km",
+  "@radiusWithin": {
+    "placeholders": {
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "sortLabel": "Sort",
+  "distanceLabel": "Distance",
+  "noPricesInRadius": "No prices within {km} km in the last 14 days. Try a bigger distance.",
+  "@noPricesInRadius": {
+    "placeholders": {
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "offlineMode": "You are offline. Showing saved prices — they update when the internet is back.",
+  "errFirstLoginOffline": "MandiMitra needs an internet connection for the first sign-in. Please turn on mobile data or Wi-Fi.",
+  "mandiNotCached": "Prices for this mandi aren't saved on your phone. Connect to the internet to load them.",
+  "chartNotCached": "The 30-day chart for this variety isn't saved on your phone. Connect to the internet to load it.",
+  "searchNeedsInternet": "The mandi list isn't saved on your phone yet. Connect to the internet once to search mandis.",
+  "refreshNeedsInternet": "No internet — showing saved prices. Refreshing needs an internet connection.",
+  "chartEmptyFor": "No {crop} prices at {mandi} in the last 30 days.",
+  "@chartEmptyFor": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "mandi": {
+        "type": "String"
+      }
+    }
+  },
+  "chipNoData": "no data",
+  "compareTitle": "Compare mandis",
+  "compareQuantityLabel": "Quantity (quintals)",
+  "compareQuantityInvalid": "Enter quintals (more than 0)",
+  "compareEnterQuantity": "Enter the quantity to see your estimated net at each mandi.",
+  "compareFrom": "From: {place}",
+  "@compareFrom": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "compareCurrentLocation": "current location",
+  "compareUseProfileLocation": "Use my village",
+  "compareNeedLocation": "Your location is not set. Add it in your profile or use your current location.",
+  "compareGpsFailed": "Could not get your current location.",
+  "compareTransport": "Transport",
+  "transportFixed": "I'll enter transport cost",
+  "transportShared": "I'll share a truck",
+  "transportSharedVehicle": "Vehicle to share",
+  "fixedTransportLabel": "Transport cost (₹, total)",
+  "fixedTransportInvalid": "Enter the transport cost in rupees",
+  "editCosts": "Edit costs",
+  "editCostsTitle": "Selling costs",
+  "costsPlaceholderNote": "Placeholder values — edit to match your mandi.",
+  "costCommission": "Commission (%)",
+  "costMarketFee": "Market fee (%)",
+  "costHamali": "Hamali / loading (₹ per quintal)",
+  "costWeighing": "Weighing (₹ per quintal)",
+  "costMisc": "Other charges (₹ per quintal)",
+  "costRatePerKm": "{vehicle}: rate (₹ per km)",
+  "@costRatePerKm": {
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "costDefault": "Default: {value}",
+  "@costDefault": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "costsReset": "Reset to defaults",
+  "costInvalid": "Enter a number, 0 or more",
+  "costPctTooHigh": "At most 20%",
+  "estimateNote": "Estimate only. Final amount depends on grade, weighing, deductions and buyer offers.",
+  "bestReturn": "Best estimated return: {mandi}, {amount} more than {nearest}",
+  "@bestReturn": {
+    "placeholders": {
+      "mandi": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "nearest": {
+        "type": "String"
+      }
+    }
+  },
+  "bestIsNearest": "Best estimated return: {mandi}, the nearest mandi",
+  "@bestIsNearest": {
+    "placeholders": {
+      "mandi": {
+        "type": "String"
+      }
+    }
+  },
+  "moreThanNearest": "{amount} more than nearest",
+  "@moreThanNearest": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "lessThanNearest": "{amount} less than nearest",
+  "@lessThanNearest": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "sameAsNearest": "Same as nearest",
+  "nearestChip": "Nearest",
+  "extraTravel": "{time} more travel",
+  "@extraTravel": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "durationHoursMinutes": "{h} h {m} min",
+  "@durationHoursMinutes": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "durationMinutes": "{m} min",
+  "@durationMinutes": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "roadDistance": "{km} km",
+  "@roadDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "approxDistance": "{km} km (approx.)",
+  "@approxDistance": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "netEstimated": "Estimated net",
+  "netPerQuintal": "{amount} per quintal",
+  "@netPerQuintal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "priceOn": "{price}/q · {date}",
+  "@priceOn": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "priceAgeWarning": "{days} days old",
+  "@priceAgeWarning": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "netRange": "Could be {low} – {high} depending on grade (from min/max price)",
+  "@netRange": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "withOwnVehicle": "Hiring the whole vehicle: {amount}",
+  "@withOwnVehicle": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "showBreakdown": "Show breakdown",
+  "hideBreakdown": "Hide breakdown",
+  "bdGross": "Sale value ({qty} q × {price})",
+  "@bdGross": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "bdTransportTrips": "Transport ({n} trips)",
+  "@bdTransportTrips": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "bdTransportOneTrip": "Transport (1 trip)",
+  "bdTransportShared": "Transport (your share)",
+  "bdTransportFixed": "Transport (your amount)",
+  "bdHamali": "Hamali / loading",
+  "bdWeighing": "Weighing",
+  "bdMisc": "Other charges",
+  "bdCommission": "Commission ({pct}%)",
+  "@bdCommission": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "bdMarketFee": "Market fee ({pct}%)",
+  "@bdMarketFee": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "bdNet": "Net",
+  "findSharedTruck": "Find a shared truck to this mandi",
+  "noRecentTitle": "No recent price (not included)",
+  "noRecentLast": "last price {date}",
+  "@noRecentLast": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "compareDistanceNote": "Road distances from OpenRouteService. \"approx.\" = straight line × 1.3.",
+  "costRateNote": "Rate is per km from your village to the mandi (one way). The empty return trip is included in the rate.",
+  "travelByVehicle": "about {time} by {vehicle}",
+  "travelByRoad": "about {time} by road",
+  "@travelByVehicle": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "@travelByRoad": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "durationHours": "{h} h",
+  "@durationHours": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      }
+    }
+  },
+  "sharedTotalLoad": "Total load in the vehicle (q)",
+  "sharedTotalLoadDefault": "Default: {qty} q (vehicle full)",
+  "@sharedTotalLoadDefault": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "loadBelowQuantity": "Must be at least your {qty} q",
+  "@loadBelowQuantity": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "sharedShareNote": "Your share assumes {total} q in total. If fewer farmers join, your share is higher.",
+  "@sharedShareNote": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteAdd": "I have a quote for this mandi",
+  "quoteEdit": "Change my quote",
+  "quoteTitle": "Driver's quote to {mandi}",
+  "@quoteTitle": {
+    "placeholders": {
+      "mandi": {
+        "type": "String"
+      }
+    }
+  },
+  "quotePrice": "Total transport price (₹)",
+  "quotePriceInvalid": "Enter the price in rupees",
+  "quoteSharedHint": "You share this vehicle: your part = price × your q ÷ total load.",
+  "quoteRemove": "Remove quote",
+  "quoteUsed": "Your quote: {amount}",
+  "@quoteUsed": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteUsedShare": "Your quote: {amount}, your share {share}",
+  "@quoteUsedShare": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "share": {
+        "type": "String"
+      }
+    }
+  },
+  "bdTransportQuote": "Transport (your quote)",
+  "bdTransportQuoteShare": "Transport (your share of your quote)",
+  "cancel": "Cancel",
+  "addSale": "Add sale",
+  "allCrops": "All crops",
+  "checkOfferButton": "Check an offer",
+  "checkOfferHere": "Check a trader's offer here",
+  "checkOfferTitle": "Check an offer",
+  "clear": "Clear",
+  "dedCommission": "Commission",
+  "dedHamali": "Hamali (loading)",
+  "dedOther": "Other",
+  "dedWeighing": "Weighing",
+  "deductionAdd": "Add deduction",
+  "deductionsTitle": "Deductions",
+  "delete": "Delete",
+  "diffLessPerQ": "{per} less per quintal",
+  "@diffLessPerQ": {
+    "placeholders": {
+      "per": {
+        "type": "String"
+      }
+    }
+  },
+  "diffLessTotal": "{per} less per quintal = {total} less for {q} q",
+  "@diffLessTotal": {
+    "placeholders": {
+      "per": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "q": {
+        "type": "String"
+      }
+    }
+  },
+  "diffMorePerQ": "{per} more per quintal",
+  "@diffMorePerQ": {
+    "placeholders": {
+      "per": {
+        "type": "String"
+      }
+    }
+  },
+  "diffMoreTotal": "{per} more per quintal = {total} more for {q} q",
+  "@diffMoreTotal": {
+    "placeholders": {
+      "per": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "q": {
+        "type": "String"
+      }
+    }
+  },
+  "diffSame": "Same as the modal price",
+  "filterAll": "All",
+  "gradeDiffers": "Your grade differs from the reference grade ({grade}). Grade affects price.",
+  "@gradeDiffers": {
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      }
+    }
+  },
+  "homeOfferHint": "Compare a trader's price with recent mandi prices.",
+  "homeOfferQuestion": "Got an offer from a trader?",
+  "markPaid": "Mark as paid",
+  "nearbyMedian": "Nearby mandis (50 km): middle price {price} ({count, plural, =1{1 mandi} other{{count} mandis}})",
+  "@nearbyMedian": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nearbyNone": "No other mandi within 50 km has a recent price.",
+  "noMandiMatch": "No mandi matches.",
+  "noRecentPriceHere": "No recent price for this variety here",
+  "noRecentPriceNearby": "No mandi near you has a recent price for this variety. Choose a mandi to compare.",
+  "notSynced": "Not synced yet",
+  "notSyncedCount": "{count, plural, =1{1 record} other{{count} records}} not synced yet: saved on this phone, will upload when online.",
+  "@notSyncedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "offerChecklist": "Before deciding, check grade, moisture, weighing, deductions and payment terms.",
+  "offerEnterPrice": "Enter the trader's offer to compare.",
+  "offerGrade": "Grade (optional)",
+  "offerInfoOnly": "This is price information, not advice. The decision is yours.",
+  "offerMandi": "Mandi: {name}",
+  "@offerMandi": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "offerOfflinePrices": "Offline: using saved prices.",
+  "offerPriceLabel": "Trader's offer (₹ per quintal)",
+  "offerQuantity": "Quantity (quintals)",
+  "overdue": "Overdue",
+  "overdueCount": "{count, plural, =1{1 sale} other{{count} sales}} with payment overdue",
+  "@overdueCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "overdueSince": "Overdue since {date}",
+  "@overdueSince": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "partPayment": "Record part payment",
+  "partPaymentAmount": "Amount received now",
+  "partPaymentTitle": "Part payment",
+  "payPaid": "Paid",
+  "payPartial": "Partial",
+  "payPending": "Pending",
+  "paymentTitle": "Payment",
+  "pickMandi": "Choose mandi",
+  "recordOffer": "Record this offer / sale",
+  "refAt": "at {mandi} ({variety}, {grade})",
+  "@refAt": {
+    "placeholders": {
+      "mandi": {
+        "type": "String"
+      },
+      "variety": {
+        "type": "String"
+      },
+      "grade": {
+        "type": "String"
+      }
+    }
+  },
+  "refModal": "Usual (modal) price: {price}",
+  "@refModal": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "refRange": "Lowest – highest: {range}",
+  "@refRange": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "refStale": "Price from {date}: prices may have changed.",
+  "@refStale": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "remove": "Remove",
+  "saleAmountPaid": "Amount received so far",
+  "saleBalance": "Still to get: {amount}",
+  "@saleBalance": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "saleCrop": "Crop",
+  "saleDateLabel": "Date: {date}",
+  "@saleDateLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "saleDeleteBody": "This removes the record from this phone and your account.",
+  "saleDeleteTitle": "Delete this record?",
+  "saleDue": "Payment due: {date}",
+  "@saleDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "saleDueNone": "Payment due date (optional)",
+  "saleEditTitle": "Edit record",
+  "saleFinalPrice": "Final price (₹ per quintal)",
+  "saleFinalRequired": "Enter the final price",
+  "saleFixErrors": "Please fix the marked fields.",
+  "saleMandiText": "Mandi not in the list? Type its name",
+  "saleNet": "Net: {net} ({gross} − {ded} deductions)",
+  "@saleNet": {
+    "placeholders": {
+      "net": {
+        "type": "String"
+      },
+      "gross": {
+        "type": "String"
+      },
+      "ded": {
+        "type": "String"
+      }
+    }
+  },
+  "saleNetShort": "Net {amount}",
+  "@saleNetShort": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "saleNetUnknown": "Net: enter quantity and final price",
+  "saleNewTitle": "Record offer / sale",
+  "saleNotes": "Notes",
+  "salePaidInvalid": "Enter a valid amount",
+  "salePaidTooMuch": "More than the net amount",
+  "saleQtyRequired": "Enter quantity in quintals",
+  "saleReference": "Mandi price when checked: {price} ({date})",
+  "@saleReference": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "saleSaved": "Saved on this phone.",
+  "saleTrader": "Trader name",
+  "saleTraderPrivate": "Optional. Only you can see this.",
+  "saleVariety": "Variety",
+  "salesEmpty": "No sales yet. Check an offer or add a sale.",
+  "salesNoneForFilter": "Nothing matches this filter.",
+  "seasonKharif": "Kharif {year}",
+  "@seasonKharif": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonRabi": "Rabi {year}",
+  "@seasonRabi": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonSummer": "Summer {year}",
+  "@seasonSummer": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "seasonPending": "Pending dues",
+  "seasonQtySold": "Quantity sold",
+  "seasonReceived": "Total received",
+  "share": "Share",
+  "shareDate": "Date",
+  "shareFinalPrice": "Price",
+  "shareIncludeTrader": "Include trader name",
+  "shareIntro": "Share a short summary (WhatsApp etc.).",
+  "shareMandi": "Mandi",
+  "shareNet": "Net received",
+  "shareOfferPrice": "Offer",
+  "sharePayment": "Payment",
+  "shareQuantity": "Quantity",
+  "shareSummary": "Share summary",
+  "shareTitle": "MandiMitra – sale summary",
+  "stageOffer": "Offer",
+  "stageSold": "Sold",
+  "syncLater": "Couldn't upload now. Saved on this phone; will retry when online.",
+  "syncNow": "Sync now",
+  "trendDown": "Last 7 days: down {amount}",
+  "@trendDown": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "trendFlat": "Last 7 days: steady",
+  "trendUp": "Last 7 days: up {amount}",
+  "@trendUp": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "unitQ": "q",
+  "verdictBelowTypical": "Below typical",
+  "verdictFair": "Fair or better",
+  "verdictSlightlyBelow": "Slightly below",
+  "verdictVeryLow": "Very low: below the lowest price recorded",
+  "netChangedAsk": "Net changed to {amount}. Update amount received to match?",
+  "signOutUnsynced": "{count, plural, =1{1 sale isn't} other{{count} sales aren't}} saved online yet. Connect to the internet first, or sign out anyway (they'll be deleted).",
+  "signOutAnyway": "Sign out anyway",
+  "@netChangedAsk": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@signOutUnsynced": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fcTitle": "Sell now or wait?",
+  "fcLatestPrice": "Latest price {price} ({date})",
+  "@fcLatestPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fcInDays": "{days, plural, =1{Tomorrow} other{In {days} days}}",
+  "@fcInDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "fcRange": "{low} – {high}",
+  "@fcRange": {
+    "placeholders": {
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "fcMiddle": "middle {mid}",
+  "@fcMiddle": {
+    "placeholders": {
+      "mid": {
+        "type": "String"
+      }
+    }
+  },
+  "fcTested": "Model tested on the last 6 months: typical error ±{error}/q ({pct}% of the time the real price fell inside this range)",
+  "@fcTested": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "fcWaitMayHelp": "Waiting may help: about +{amount} {days, plural, =1{by tomorrow} other{in {days} days}} (not certain)",
+  "@fcWaitMayHelp": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "fcSellReasonable": "Selling now looks reasonable",
+  "fcUncertain": "Uncertain — prices could go either way",
+  "fcSellNowMoney": "Selling now — you need the money now",
+  "fcRangeOnly": "Likely range only — no clear up or down trend",
+  "fcNoForecastShort": "No reliable forecast",
+  "fcDisclaimer": "Price forecasts are estimates, not guarantees. Decide based on your own situation.",
+  "fcSpoilageWarning": "{crop} spoils quickly. Even a few days of waiting can cost weight and quality.",
+  "@fcSpoilageWarning": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "fcPerQuintal": "{amount} per quintal",
+  "@fcPerQuintal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "fcGainLine": "After holding costs ({cost}): {amount}",
+  "@fcGainLine": {
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "fcHoldingCosts": "Holding costs",
+  "fcHoldingSummary": "Storage {storage}/q/day · spoilage {pct}%/day",
+  "@fcHoldingSummary": {
+    "placeholders": {
+      "storage": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "fcEditCosts": "Change holding costs",
+  "fcStorageLabel": "Storage cost (₹ per quintal per day)",
+  "fcSpoilageLabel": "Spoilage (% of value lost per day)",
+  "fcNeedMoney": "I need the money now",
+  "fcDefaultsNote": "Starting values are rough guesses. Change them to your real costs.",
+  "fcUseDefaults": "Use starting values",
+  "fcSavedForecast": "Saved forecast from {date} (no internet)",
+  "@fcSavedForecast": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fcMadeOn": "Forecast made on {date}",
+  "@fcMadeOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fcLegend": "Bar = likely range · dot = middle · line = latest price",
+  "fcNotSaved": "Forecast not saved on this phone. Connect to the internet to load it.",
+  "fcShowDetails": "Show forecast details",
+  "fcHideDetails": "Hide forecast details",
+  "fcLoadFailed": "Forecast could not be loaded. Please try again later.",
+  "fcReasonNotReliable": "No reliable forecast: our tests show {crop} prices can't be forecast reliably yet.",
+  "@fcReasonNotReliable": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "fcReasonHistory": "No reliable forecast: not enough price history for {crop} at this mandi yet.",
+  "@fcReasonHistory": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "fcReasonStale": "No reliable forecast: the last forecast here ({date}) is out of date — this mandi has not reported prices recently.",
+  "@fcReasonStale": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fcReasonNoVariety": "No reliable forecast: no {crop} variety is known at this mandi.",
+  "@fcReasonNoVariety": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "fcRowNotReliable": "No reliable forecast this far ahead",
+  "fcHeadSellReasonable": "No clear benefit in waiting — selling now looks reasonable",
+  "fcSteady": "Price has been steady at {price} recently; small changes are possible.",
+  "@fcSteady": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "compareNoneWithin": "No {crop} prices within {km} km in the last 14 days.",
+  "@compareNoneWithin": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "km": {
+        "type": "int"
+      }
+    }
+  },
+  "compareNoneAll": "No {crop} prices anywhere in AP or Telangana in the last 14 days.",
+  "@compareNoneAll": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "compareFartherQ": "Compare farther mandis?",
+  "compareWiden": "Show {range}",
+  "@compareWiden": {
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "alertsTitle": "Alerts",
+  "inboxTab": "Inbox",
+  "myAlertsTab": "My price alerts",
+  "notifSettingsTitle": "Notification settings",
+  "openInbox": "Notifications",
+  "unreadCount": "{count} unread",
+  "@unreadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "inboxEmpty": "No notifications yet. Price alerts, pooling replies and payment reminders will appear here.",
+  "inboxToday": "Today",
+  "inboxYesterday": "Yesterday",
+  "markAllRead": "Mark all read",
+  "inboxSaved": "Showing notifications saved on this phone.",
+  "rulesEmpty": "No price alerts yet. Add one and we'll tell you when the price is right.",
+  "addAlert": "Add price alert",
+  "ruleLimitMsg": "You can have up to 10 alerts. Delete one to add another.",
+  "ruleCount": "{count} of 10 alerts",
+  "@ruleCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ruleAbove": "{crop} goes above {price}",
+  "@ruleAbove": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleBelow": "{crop} goes below {price}",
+  "@ruleBelow": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleChange": "{crop} changes by {pct}% or more",
+  "@ruleChange": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleAtMandi": "at {mandi}",
+  "@ruleAtMandi": {
+    "placeholders": {
+      "mandi": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleWithinKm": "any mandi within {km} km",
+  "@ruleWithinKm": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleOnOff": "Alert on or off",
+  "newAlertTitle": "New price alert",
+  "editAlertTitle": "Edit price alert",
+  "ruleWhereLabel": "Where",
+  "ruleOneMandi": "One mandi",
+  "ruleNearMe": "Any mandi near me",
+  "ruleChooseMandi": "Choose mandi",
+  "ruleChangeMandi": "Change",
+  "ruleWhenLabel": "Tell me when the price",
+  "ruleTypeAbove": "Goes above",
+  "ruleTypeBelow": "Goes below",
+  "ruleTypeChange": "Changes by %",
+  "rulePriceField": "Price (₹ per quintal)",
+  "rulePctField": "Change (%)",
+  "ruleAtThresholdNote": "An alert also comes when the price is exactly this amount.",
+  "ruleChangeHint": "Compared with the previous price at that mandi, up or down.",
+  "ruleLatestPrice": "Latest price here: {price}",
+  "@ruleLatestPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "ruleCheckedDaily": "We check prices every evening after the new prices come in.",
+  "ruleSave": "Save alert",
+  "ruleDelete": "Delete alert",
+  "ruleDeleteConfirm": "Delete this alert?",
+  "ruleSaved": "Alert saved.",
+  "ruleSavedOffline": "Saved on this phone. It goes online when you're connected.",
+  "errThresholdMissing": "Enter a number",
+  "errThresholdInvalid": "Enter a number above 0",
+  "errPriceTooHigh": "That price is too high",
+  "errPctRange": "Enter 0.5 to 100",
+  "errNeedWhere": "Choose a mandi or a distance",
+  "errNeedLocation": "Add your village location in your profile to use 'near me'.",
+  "alertMeButton": "Alert me when price goes above/below…",
+  "alertMeTooltip": "Price alert for this mandi",
+  "prefPriceAlerts": "Price alerts",
+  "prefPriceAlertsDesc": "When one of your price alerts matches.",
+  "prefDigest": "Best mandi today",
+  "prefDigestDesc": "Each evening: best price within 100 km compared with your nearest mandi.",
+  "prefForecast": "Sell-or-wait estimates",
+  "prefForecastDesc": "Only when waiting may help, for your crops within 100 km. Estimates, not promises.",
+  "prefPooling": "Truck pooling",
+  "prefPoolingDesc": "Trip requests, replies and cancelled trips.",
+  "prefPayments": "Payment reminders",
+  "prefPaymentsDesc": "A day before the due date, then every 3 days while overdue.",
+  "prefOffNote": "A type that is off still goes to your inbox, without a sound.",
+  "quietHours": "Quiet hours",
+  "quietHoursDesc": "Price, estimate, best-mandi and busy-mandi messages wait in the inbox. Pooling and payments still ring.",
+  "quietFrom": "From",
+  "quietTo": "To",
+  "pushBlocked": "Notifications are off for MandiMitra on this phone. Turn them on in phone Settings > Apps > MandiMitra > Notifications.",
+  "pushAllow": "Allow notifications",
+  "settingsAlerts": "Price alerts & inbox",
+  "channelPriceAlerts": "Price alerts",
+  "channelPriceAlertsDesc": "Your price alerts",
+  "channelPooling": "Pooling",
+  "channelPoolingDesc": "Trip requests and replies",
+  "channelPayments": "Payments",
+  "channelPaymentsDesc": "Payment due reminders",
+  "channelForecastDigest": "Forecast & digest",
+  "channelForecastDigestDesc": "Sell-or-wait estimates and best mandi today",
+  "notifPriceAlertTitle": "{crop} price alert",
+  "@notifPriceAlertTitle": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPriceAbove": "{mandi}: {crop} {price}/q — at or above your {threshold}.",
+  "@notifPriceAbove": {
+    "placeholders": {
+      "mandi": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "threshold": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPriceBelow": "{mandi}: {crop} {price}/q — at or below your {threshold}.",
+  "@notifPriceBelow": {
+    "placeholders": {
+      "mandi": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "threshold": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPriceChangeTitle": "{crop} price change",
+  "@notifPriceChangeTitle": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPriceUp": "{mandi}: {crop} {price}/q, up {pct}% from {prev}.",
+  "@notifPriceUp": {
+    "placeholders": {
+      "mandi": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      },
+      "prev": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPriceDown": "{mandi}: {crop} {price}/q, down {pct}% from {prev}.",
+  "@notifPriceDown": {
+    "placeholders": {
+      "mandi": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      },
+      "prev": {
+        "type": "String"
+      }
+    }
+  },
+  "notifMoreMandis": "(+{count} more mandis)",
+  "@notifMoreMandis": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifSummaryTitle": "More price alerts",
+  "notifSummaryBody": "{count} more alerts matched today.",
+  "@notifSummaryBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifDigestTitle": "Best mandis today (within 100 km)",
+  "notifDigestLine": "{crop}: {best} {price} ({km} km); nearest {nearest} {nprice} ({nkm} km)",
+  "@notifDigestLine": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "best": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "km": {
+        "type": "String"
+      },
+      "nearest": {
+        "type": "String"
+      },
+      "nprice": {
+        "type": "String"
+      },
+      "nkm": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDigestSame": "{crop}: nearest mandi {best} is best, {price} ({km} km)",
+  "@notifDigestSame": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "best": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDigestNote": "After a rough transport cost estimate.",
+  "notifForecastTitle": "Waiting may help (estimate)",
+  "notifForecastBody": "{crop} at {mandi}: price may be {low}–{high} in {days} days (estimate; today {today}). Not a guarantee.",
+  "@notifForecastBody": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "mandi": {
+        "type": "String"
+      },
+      "low": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      },
+      "today": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPayDueTitle": "Payment due tomorrow",
+  "notifPayDueTrader": "{trader} owes you {amount} for {crop} (due {date}).",
+  "@notifPayDueTrader": {
+    "placeholders": {
+      "trader": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPayDueNoTrader": "You are owed {amount} for {crop} (due {date}).",
+  "@notifPayDueNoTrader": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPayOverdueTitle": "Payment overdue",
+  "notifPayOverdueBody": "{amount} for {crop} is {days} days overdue (due {date}).",
+  "@notifPayOverdueBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifTripRequestTitle": "New pooling request",
+  "notifTripRequestBody": "{name} wants to send {qty} q to {mandi} on {date}.",
+  "@notifTripRequestBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "qty": {
+        "type": "String"
+      },
+      "mandi": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifAcceptedTitle": "Request accepted",
+  "notifAcceptedBody": "{owner} will take your {qty} q to {mandi} on {date}.",
+  "@notifAcceptedBody": {
+    "placeholders": {
+      "owner": {
+        "type": "String"
+      },
+      "qty": {
+        "type": "String"
+      },
+      "mandi": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifRejectedTitle": "Request declined",
+  "notifRejectedBody": "{owner} can't take your load to {mandi} on {date}.",
+  "@notifRejectedBody": {
+    "placeholders": {
+      "owner": {
+        "type": "String"
+      },
+      "mandi": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifCancelledTitle": "Trip cancelled",
+  "notifCancelledBody": "{owner} cancelled the trip to {mandi} on {date}.",
+  "@notifCancelledBody": {
+    "placeholders": {
+      "owner": {
+        "type": "String"
+      },
+      "mandi": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifAFarmer": "A farmer",
+  "notifTripOwner": "The trip owner",
+  "notifUpdate": "New update",
+  "chartGrade": "Grade: {grade}",
+  "@chartGrade": {
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      }
+    }
+  },
+  "chartGradeMixed": "Grade: FAQ where reported, otherwise the median of grades",
+  "statusTitle": "Live status",
+  "crowdLow": "Low crowd",
+  "crowdMedium": "Medium crowd",
+  "crowdHigh": "High crowd",
+  "crowdVeryHigh": "Very high crowd",
+  "crowdChoiceLow": "Low",
+  "crowdChoiceMedium": "Medium",
+  "crowdChoiceHigh": "High",
+  "crowdChoiceVeryHigh": "Very high",
+  "badgeLow": "Not busy",
+  "badgeMedium": "Some crowd",
+  "badgeHigh": "Busy",
+  "badgeVeryHigh": "Very busy",
+  "waitHM": "{h} h {m} min",
+  "@waitHM": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      },
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "waitH": "{h} h",
+  "@waitH": {
+    "placeholders": {
+      "h": {
+        "type": "int"
+      }
+    }
+  },
+  "waitM": "{m} min",
+  "@waitM": {
+    "placeholders": {
+      "m": {
+        "type": "int"
+      }
+    }
+  },
+  "agoJustNow": "just now",
+  "agoText": "{time} ago",
+  "@agoText": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "statusWait": "About {wait} unloading wait",
+  "@statusWait": {
+    "placeholders": {
+      "wait": {
+        "type": "String"
+      }
+    }
+  },
+  "statusVehicles": "~{n} vehicles waiting",
+  "@statusVehicles": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "statusBuyers": "Buyers: {n}",
+  "@statusBuyers": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "statusOpen": "Market open",
+  "statusClosed": "Market closed",
+  "statusBasedOn": "Based on {count, plural, =1{1 report} other{{count} reports}} · newest {ago}",
+  "@statusBasedOn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "statusNoReports": "No reports in the last 4 hours",
+  "statusNoReportsHint": "Are you at this mandi? Tell others how it is.",
+  "statusFromFarmers": "Told by farmers at the mandi. May not be exact.",
+  "statusOfflineAt": "Last loaded {time} (offline)",
+  "@statusOfflineAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "statusLoadFailed": "Couldn't load the live status.",
+  "reportNowButton": "Report how it is now",
+  "reportFormTitle": "How is it now?",
+  "reportCrowdQ": "How crowded is it?",
+  "reportWaitQ": "Unloading wait",
+  "reportVehiclesQ": "Vehicles waiting",
+  "reportBuyersQ": "Buyers buying now",
+  "reportOpenQ": "Is the market open?",
+  "reportOpenYes": "Open",
+  "reportOpenNo": "Closed",
+  "notSure": "Not sure",
+  "reportNoteLabel": "Short note (optional)",
+  "reportNoteHint": "e.g. Gate 2 is faster",
+  "reportSend": "Send report",
+  "reportNeedCrowd": "Choose how crowded it is.",
+  "reportNoteTooLong": "Keep the note under 140 letters.",
+  "reportCheckingLocation": "Checking that you're at the mandi…",
+  "reportSent": "Thank you! Your report is shared.",
+  "reportPrivacy": "Others see only the values and the time — never your name or location.",
+  "reportOnlyAtMandi": "You can report only when you're at the mandi (within 2 km).",
+  "errTooFar": "You're about {km} km away. You can report only when you're at the mandi (within 2 km).",
+  "@errTooFar": {
+    "placeholders": {
+      "km": {
+        "type": "String"
+      }
+    }
+  },
+  "errTooSoon": "You reported here a short while ago. You can report again in {min} min.",
+  "@errTooSoon": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "errDailyLimit": "You've sent 10 reports today, the most allowed. Please try again tomorrow.",
+  "errMandiUnverified": "This mandi's location isn't confirmed yet, so reports are off here.",
+  "errLocationDenied": "Allow location so we can check that you're at the mandi.",
+  "errLocationOff": "Turn on location (GPS) and try again.",
+  "errLocationFailed": "Couldn't get your location. Step into the open and try again.",
+  "errOfflineReport": "You're offline. Reports can't be saved to send later — they'd be out of date. Send it when you have internet.",
+  "errOfflinePost": "You're offline. Tips and votes can be sent only with internet.",
+  "errBadWords": "Please write politely — some words aren't allowed.",
+  "errPostLimit": "You can write up to 3 tips a day.",
+  "errOwnReport": "You can't vote on your own report.",
+  "errOwnPost": "You can't report your own tip.",
+  "errReportExpired": "This report is too old to vote on.",
+  "errRemoved": "This was removed.",
+  "recentReportsTitle": "Recent reports ({count})",
+  "@recentReportsTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportWaitShort": "{wait} wait",
+  "@reportWaitShort": {
+    "placeholders": {
+      "wait": {
+        "type": "String"
+      }
+    }
+  },
+  "reportVehiclesShort": "{n} vehicles",
+  "@reportVehiclesShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "reportBuyersShort": "{n} buyers",
+  "@reportBuyersShort": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "stillRight": "Still right?",
+  "voteYes": "Yes, still right",
+  "voteNo": "No, it has changed",
+  "voteNearOnly": "You can answer \"Still right?\" when you're at the mandi (within 2 km).",
+  "voteNeedLocation": "Turn on location to answer \"Still right?\".",
+  "voteCheckLocation": "Check my location",
+  "ownReportTag": "Your report",
+  "voteThanks": "Thanks! It helps others trust the reports.",
+  "postsTitle": "Tips from farmers",
+  "postsEmpty": "No tips yet. Share something useful about this mandi.",
+  "writeTip": "Write a tip",
+  "tipLabel": "Your tip",
+  "tipHint": "e.g. Buyers leave by 2 pm",
+  "tipTooShort": "Write at least 5 letters.",
+  "tipCropLabel": "Crop (optional)",
+  "tipAnyCrop": "Any crop",
+  "tipPost": "Post",
+  "tipPosted": "Tip posted. Thank you!",
+  "tipRules": "Be polite. Up to 3 tips a day. Tips reported by 3 farmers are hidden.",
+  "tipMenu": "More options",
+  "flagTip": "Report this tip",
+  "flagWhy": "What is wrong with it?",
+  "flagWrongInfo": "Wrong information",
+  "flagAbusive": "Abusive",
+  "flagSpam": "Spam",
+  "flagOther": "Other",
+  "flagDone": "Thanks. Tips reported by 3 farmers are hidden.",
+  "flagHidden": "Thanks. This tip is now hidden.",
+  "flaggedByYou": "You reported this tip",
+  "yourTip": "Your tip",
+  "deleteTip": "Delete my tip",
+  "deleteTipConfirm": "Delete this tip?",
+  "tipDeleted": "Tip deleted.",
+  "statusBadge": "{word} · ~{wait} wait · {ago}",
+  "@statusBadge": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      },
+      "wait": {
+        "type": "String"
+      },
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "statusBadgeNoWait": "{word} · {ago}",
+  "@statusBadgeNoWait": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      },
+      "ago": {
+        "type": "String"
+      }
+    }
+  },
+  "notifMandiBusyTitle": "{mandi} is busy",
+  "@notifMandiBusyTitle": {
+    "placeholders": {
+      "mandi": {
+        "type": "String"
+      }
+    }
+  },
+  "notifMandiBusyBody": "About {wait} unloading wait now{vehicles}. Your trip is on {date}. Based on farmers' reports.",
+  "@notifMandiBusyBody": {
+    "placeholders": {
+      "wait": {
+        "type": "String"
+      },
+      "vehicles": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "notifVehiclesPart": " (~{n} vehicles)",
+  "@notifVehiclesPart": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "prefMandiBusy": "Busy mandi on my trip day",
+  "prefMandiBusyDesc": "When farmers report a long unloading wait (2 h or more) at the mandi of your trip today or tomorrow.",
+  "channelMandiStatus": "Mandi crowd",
+  "channelMandiStatusDesc": "Long waits at the mandi of your trip",
+  "tripMandiStatusTitle": "At the mandi now",
+  "vaTitle": "Ask by voice",
+  "vaListening": "Listening… speak now",
+  "vaTapMic": "Tap the mic and ask your question",
+  "vaExample": "For example: \"Where should I sell 50 quintals of chilli?\"",
+  "vaTypeInstead": "Type instead",
+  "vaTypeHint": "Type your question",
+  "vaSend": "Ask",
+  "vaHeard": "You said",
+  "vaUnderstood": "Understood",
+  "vaEditHint": "Tap a chip to change it",
+  "vaThinking": "Thinking…",
+  "vaOpenDetails": "Open details",
+  "vaStop": "Stop",
+  "vaReplay": "Replay",
+  "vaAskAgainButton": "Ask again",
+  "vaSpeechLanguage": "Speech language",
+  "vaChipQty": "{qty} q",
+  "@vaChipQty": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      }
+    }
+  },
+  "vaChipOffer": "Offer {price}",
+  "@vaChipOffer": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "vaChipDays": "{days} days",
+  "@vaChipDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "vaEditQuantity": "Quantity (quintals)",
+  "vaEditOffer": "Trader's offer (₹ per quintal)",
+  "vaEditMandi": "Mandi name",
+  "vaOk": "OK",
+  "vaCancel": "Cancel",
+  "vaIntentWhere": "Where to sell",
+  "vaIntentPrice": "Price",
+  "vaIntentOffer": "Check offer",
+  "vaIntentWait": "Sell or wait",
+  "vaIntentDues": "My dues",
+  "vaIntentOpen": "Open screen",
+  "vaIntentHelp": "Help",
+  "vaIntentUnknown": "Not sure",
+  "vaAskCrop": "Which crop is it?",
+  "vaAskQuantity": "How many quintals?",
+  "vaAskOffer": "What price per quintal is the trader offering?",
+  "vaAskAgain": "Sorry, I didn't understand. Please say it again.",
+  "vaGiveUp": "I couldn't get all the details. Open the screen to fill them in.",
+  "vaWhere": "Best for {qty} quintals of {crop} ({variety}): {mandi}, about {net} after costs. That is {more} more than the nearest mandi, {nearest}.",
+  "@vaWhere": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      },
+      "variety": {
+        "type": "String"
+      },
+      "mandi": {
+        "type": "String"
+      },
+      "net": {
+        "type": "String"
+      },
+      "more": {
+        "type": "String"
+      },
+      "nearest": {
+        "type": "String"
+      }
+    }
+  },
+  "vaWhereNearest": "Best for {qty} quintals of {crop} ({variety}): {mandi}, your nearest mandi, about {net} after costs.",
+  "@vaWhereNearest": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      },
+      "crop": {
+        "type": "String"
+      },
+      "variety": {
+        "type": "String"
+      },
+      "mandi": {
+        "type": "String"
+      },
+      "net": {
+        "type": "String"
+      }
+    }
+  },
+  "vaWhereNone": "No recent {crop} prices near you within the Compare distance.",
+  "@vaWhereNone": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "vaNeedLocation": "I need your location to compare mandis. Set your village in Settings.",
+  "vaNoTransport": "Your transport choice is incomplete. Open Compare to set it.",
+  "vaPrice": "{crop} ({variety}) at {mandi}: {price} per quintal, {when}.",
+  "@vaPrice": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "variety": {
+        "type": "String"
+      },
+      "mandi": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "vaNearestNote": "(nearest mandi with a recent price)",
+  "vaMandiNotFound": "I couldn't find a mandi called \"{name}\".",
+  "@vaMandiNotFound": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "vaNoPrice": "No recent price for {crop} at {mandi}.",
+  "@vaNoPrice": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "mandi": {
+        "type": "String"
+      }
+    }
+  },
+  "vaNoPriceNear": "No recent {crop} price near you.",
+  "@vaNoPriceNear": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "vaWhenToday": "today",
+  "vaWhenYesterday": "yesterday",
+  "vaOffer": "Offer {offer} at {mandi}: {verdict}. Latest price there: {modal} per quintal, {when}.",
+  "@vaOffer": {
+    "placeholders": {
+      "offer": {
+        "type": "String"
+      },
+      "mandi": {
+        "type": "String"
+      },
+      "verdict": {
+        "type": "String"
+      },
+      "modal": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "vaOfferLess": "That is {diff} less per quintal.",
+  "@vaOfferLess": {
+    "placeholders": {
+      "diff": {
+        "type": "String"
+      }
+    }
+  },
+  "vaOfferMore": "That is {diff} more per quintal.",
+  "@vaOfferMore": {
+    "placeholders": {
+      "diff": {
+        "type": "String"
+      }
+    }
+  },
+  "vaOfferTotalLess": "For {qty} quintals: {total} less.",
+  "@vaOfferTotalLess": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "vaOfferTotalMore": "For {qty} quintals: {total} more.",
+  "@vaOfferTotalMore": {
+    "placeholders": {
+      "qty": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "vaOfferNoRef": "No recent price for {crop} at {mandi} to compare the offer with.",
+  "@vaOfferNoRef": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "mandi": {
+        "type": "String"
+      }
+    }
+  },
+  "vaWait": "{crop} at {mandi}: {headline}",
+  "@vaWait": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "mandi": {
+        "type": "String"
+      },
+      "headline": {
+        "type": "String"
+      }
+    }
+  },
+  "vaDues": "Pending dues this season: {total} from {count} sales. {overdue, plural, =0{None is overdue.} =1{1 is overdue.} other{{overdue} are overdue.}}",
+  "@vaDues": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "overdue": {
+        "type": "int"
+      }
+    }
+  },
+  "vaDuesNone": "No pending dues this season.",
+  "vaHelp": "You can ask: where to sell (\"Where should I sell 50 quintals of chilli?\"), the price at a mandi, whether a trader's offer is fair, whether to sell now or wait, and your pending dues.",
+  "vaOpening": "Opening {screen}.",
+  "@vaOpening": {
+    "placeholders": {
+      "screen": {
+        "type": "String"
+      }
+    }
+  },
+  "vaDisclaimerEstimate": "Estimate only. Check at the mandi before you sell.",
+  "vaOfflineData": "Offline: using saved data.",
+  "vaOfflineSpeech": "Voice input may not work offline. Type your question instead.",
+  "vaMicExplain": "MandiMitra uses the microphone only while you ask. Only the words you say, as text, are sent to understand the question.",
+  "vaAllowMic": "Allow microphone",
+  "vaMicDenied": "Microphone permission is off. You can still type, or allow the microphone in phone Settings.",
+  "vaSttUnavailable": "Speech recognition is not available on this phone. Please type.",
+  "vaNoSpeech": "I didn't hear anything. Tap the mic and try again, or type.",
+  "vaTtsMissing": "No Telugu voice on this phone, so the answer is shown as text. Add Telugu in Google Speech Services to hear it.",
+  "vaError": "Something went wrong. Please try again.",
+  "vaAnswerIn": "Answer in",
+  "vaAnswerAuto": "Same language as your question",
+  "vaTtsOpenSettings": "Add Telugu voice",
+  "vaWaitGainPerQ": "{mandi}: {crop} — waiting may help: about {amount} more per quintal {days, plural, =1{by tomorrow} other{in {days} days}} (not certain).",
+  "@vaWaitGainPerQ": {
+    "placeholders": {
+      "mandi": {},
+      "crop": {},
+      "amount": {},
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "vaWaitGainTotal": "{mandi}: {crop} — waiting may help: about {amount} more for {qty} q {days, plural, =1{by tomorrow} other{in {days} days}}, after holding costs (not certain).",
+  "@vaWaitGainTotal": {
+    "placeholders": {
+      "mandi": {},
+      "crop": {},
+      "amount": {},
+      "qty": {},
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "vaWhenDayBefore": "the day before yesterday",
+  "vaWhenOnDate": "on {date}",
+  "@vaWhenOnDate": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "vaWaitRange": "{mandi}: {crop} — we can't say clearly whether the price will go up or down.",
+  "vaWaitRangeAsked": "For {days} days we can't say clearly whether the price will go up or down.",
+  "@vaWaitRange": {
+    "placeholders": {
+      "mandi": {},
+      "crop": {}
+    }
+  },
+  "@vaWaitRangeAsked": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "welcomeSkip": "Skip",
+  "welcomeNext": "Next",
+  "welcomePage": "Page {n} of {total}",
+  "@welcomePage": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "welcome1Title": "Sell where you get the most money",
+  "welcome1Body": "MandiMitra compares nearby mandis by the money that reaches your hand: after transport, commission and other costs.",
+  "welcome2Title": "Prices, forecasts and alerts",
+  "welcome2Body": "Daily mandi prices, careful price forecasts, a fair-price check for trader offers, shared trucks with other farmers, and alerts when your price arrives. Ask by voice in Telugu or English.",
+  "welcome3Title": "Choose your language",
+  "welcomePermsTitle": "We ask for a permission only when you use the feature that needs it:",
+  "welcomePermLocation": "Location: to measure the road distance to mandis",
+  "welcomePermNotif": "Notifications: for the price and payment alerts you set",
+  "welcomePermMic": "Microphone: to ask questions by voice",
+  "permLocationTitle": "Use your location?",
+  "permLocationBody": "MandiMitra uses your location only to measure the distance to mandis. Other farmers never see it.",
+  "permNotifTitle": "Allow notifications?",
+  "permNotifBody": "We send only the alerts you set: prices, payments due and pooling requests. You can turn them off any time in Settings.",
+  "permContinue": "Continue",
+  "permNotNow": "Not now",
+  "aboutTitle": "About & privacy",
+  "aboutIntro": "MandiMitra helps farmers in Andhra Pradesh and Telangana decide where and when to sell red chilli, cotton, paddy, groundnut, tomato and onion.",
+  "aboutStoredTitle": "What we store and why",
+  "aboutStoredBody": "• Google sign-in: your Google account's email and name, to sign you in.\n• Profile (name, village, district, crops, language, costs): to compare mandis from your village.\n• My Sales: your own record of sales and payments due.\n• Pooling trips and requests, and the phone number you give for a trip: shown only to farmers on that trip.\n• Alert rules and notifications: to send the alerts you set.\n• Device token: to deliver notifications to this phone.\n• Mandi status reports and posts: shown to others without your name.",
+  "aboutSharedTitle": "What we share",
+  "aboutSharedBody": "• We never sell your data and show no ads.\n• Mandi reports and posts are anonymous.\n• Voice questions: only the text of your question goes to Google Gemini to understand it, never the audio, your name, phone number or location. Prices and amounts in answers come from MandiMitra's own data.\n• Road distances: mandi and village coordinates go to OpenRouteService.\n• Speech to text is done by your phone's speech recogniser (Android / Google). MandiMitra itself never records or stores audio.",
+  "aboutSourcesTitle": "Data sources",
+  "aboutSourcesBody": "• Mandi prices: Agmarknet via data.gov.in, Open Government Data License – India.\n• Map data: © OpenStreetMap contributors.\n• Road distances: OpenRouteService / HeiGIT.\n• Voice understanding: Google Gemini.",
+  "aboutEstimates": "Estimates only: prices, costs, net amounts and forecasts are estimates to help you decide. Check at the mandi before you sell.",
+  "aboutVersion": "Version {version}",
+  "@aboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutLicences": "Open-source licences",
+  "deleteAccount": "Delete my account",
+  "deleteAccountTitle": "Delete your account?",
+  "deleteAccountBody": "This permanently deletes your profile, sales, trips and requests, phone numbers, alert rules, notifications, mandi reports and posts. Your open trips are cancelled and the farmers on them are told. This cannot be undone.",
+  "deleteAccountConfirm": "Delete forever",
+  "deleteAccountOffline": "You need the internet to delete your account.",
+  "deleteAccountDone": "Your account was deleted.",
+  "a11yDecrease": "Decrease",
+  "a11yIncrease": "Increase"
+}
